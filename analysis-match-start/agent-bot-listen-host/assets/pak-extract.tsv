@@ -1,0 +1,13 @@
+pak_version	11
+index_offset	12745339699
+index_size	4304576
+index_sha1_match	true
+mount_point	../../../
+declared_file_count	135882
+directory_sha1_match	true
+entry	2261528	OP_BattleGameModeBP.uasset	8155	9495210fcc917fa06036acb8f412f169feeb62fc6c86fdba5c343f90389c4200
+entry	2261556	OP_BattleGameModeBP.uexp	1350	7e9bddbca59107cf8ab9ecb37ab930b7a414d8727dd000ba3b049407e13284b5
+entry	2261572	OP_GameMode_NewAgora.uasset	4364	62feede92b327173199d615b19d81228d7fba5f3c36fae9d93dcb773b7a6383b
+entry	2261600	OP_GameMode_NewAgora.uexp	412	2c48bc0c191241ae91f5c0e57700980040adf4281fa95cf2a525e9a73447cf5d
+entry	2261616	OP_GameModeBP.uasset	4185	5ef9514411b8dcba153ba3e632eaf6426d09c59ed333366f2d77f4f96dc70cae
+entry	2261644	OP_GameModeBP.uexp	678	2c1aed83c0938f13bf54e8a7f25555e4b3248e4c2c22cc841c29390e120a71d2

@@ -1,0 +1,1256 @@
+row_index	row_name	property_offset	name	type	array_index	size	extras	value_i32	value_float	value_string	value_object	value_hex
+-1	<datatable>	0	RowStruct	ObjectProperty	0	4	,tag_guid_flag=0	-15			-14/OPMapTableRow	f1ffffff
+0	1	53	MapID	NameProperty	0	8	,tag_guid_flag=0			NewAltarOfPower		c200000000000000
+0	1	86	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5b00000000000000
+0	1	127	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_AltarOfPower_Name		f900000000000000
+0	1	160	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Loading_Screen_Story_Desc_002		e900000000000000
+0	1	193	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/AltarOfPower/NewAltarOfPower_2.NewAltarOfPower_2'		0b01000000000000
+0	1	226	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+0	1	259	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7300000000000000
+0	1	300	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+0	1	326	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+0	1	360	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+0	1	394	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+0	1	428	StartGold	IntProperty	0	4	,tag_guid_flag=0	1500				dc050000
+0	1	457	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+0	1	486	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+0	1	515	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	6				06000000
+0	1	544	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+0	1	573	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+0	1	606	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+0	1	639	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+0	1	668	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+0	1	697	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+0	1	726	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+0	1	755	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003300
+0	1	804	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+0	1	833	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+0	1	862	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+0	1	891	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+0	1	920	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+0	1	961	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+0	1	1002	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+0	1	1035	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+0	1	1076	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+0	1	1109	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+0	1	1150	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+0	1	1179	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+0	1	1220	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+0	1	1253	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+0	1	1294	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+0	1	1335	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+0	1	1368	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+0	1	1409	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+0	1	1450	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+0	1	1483	SkillSlotToLock	ArrayProperty	0	44	inner=EnumProperty,tag_guid_flag=0					0500000088000000000000008e000000000000008f0000000000000090000000000000008400000000000000
+0	1	1560	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+0	1	1601	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+0	1	1642	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+0	1	1675	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+0	1	1716	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+0	1	1757	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+0	1	1790	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+0	1	1831	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+0	1	1864	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+0	1	1905	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+0	1	1938	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+0	1	1991	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+0	1	2024	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+0	1	2053	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+1	2	2098	MapID	NameProperty	0	8	,tag_guid_flag=0			NewAltarOfPower		c200000000000000
+1	2	2131	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5b00000000000000
+1	2	2172	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_AltarOfPower_Name		f900000000000000
+1	2	2205	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Loading_Screen_Story_Desc_002		e900000000000000
+1	2	2238	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/AltarOfPower/NewAltarOfPower_2.NewAltarOfPower_2'		0b01000000000000
+1	2	2271	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+1	2	2304	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7500000000000000
+1	2	2345	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+1	2	2371	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+1	2	2405	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+1	2	2439	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+1	2	2473	StartGold	IntProperty	0	4	,tag_guid_flag=0	1500				dc050000
+1	2	2502	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+1	2	2531	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+1	2	2560	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	6				06000000
+1	2	2589	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+1	2	2618	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+1	2	2651	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+1	2	2684	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+1	2	2713	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+1	2	2742	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+1	2	2771	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+1	2	2800	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003300
+1	2	2849	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+1	2	2878	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+1	2	2907	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+1	2	2936	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+1	2	2965	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+1	2	3006	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+1	2	3047	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+1	2	3080	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+1	2	3121	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+1	2	3154	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+1	2	3195	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+1	2	3224	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+1	2	3265	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+1	2	3298	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+1	2	3339	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+1	2	3380	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+1	2	3413	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+1	2	3454	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+1	2	3495	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+1	2	3528	SkillSlotToLock	ArrayProperty	0	44	inner=EnumProperty,tag_guid_flag=0					0500000088000000000000008e000000000000008f0000000000000090000000000000008400000000000000
+1	2	3605	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+1	2	3646	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+1	2	3687	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+1	2	3720	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+1	2	3761	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+1	2	3802	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+1	2	3835	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+1	2	3876	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+1	2	3909	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+1	2	3950	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+1	2	3983	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+1	2	4036	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+1	2	4069	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+1	2	4098	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+2	3	4143	MapID	NameProperty	0	8	,tag_guid_flag=0			NewAltarOfPower		c200000000000000
+2	3	4176	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5b00000000000000
+2	3	4217	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_AltarOfPower_Name		f900000000000000
+2	3	4250	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Loading_Screen_Story_Desc_002		e900000000000000
+2	3	4283	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/AltarOfPower/NewAltarOfPower_2.NewAltarOfPower_2'		0b01000000000000
+2	3	4316	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+2	3	4349	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7800000000000000
+2	3	4390	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+2	3	4416	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+2	3	4450	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+2	3	4484	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+2	3	4518	StartGold	IntProperty	0	4	,tag_guid_flag=0	1500				dc050000
+2	3	4547	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+2	3	4576	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+2	3	4605	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	6				06000000
+2	3	4634	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+2	3	4663	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+2	3	4696	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+2	3	4729	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+2	3	4758	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+2	3	4787	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+2	3	4816	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+2	3	4845	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003300
+2	3	4894	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+2	3	4923	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+2	3	4952	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+2	3	4981	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+2	3	5010	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+2	3	5051	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+2	3	5092	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+2	3	5125	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+2	3	5166	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+2	3	5199	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+2	3	5240	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+2	3	5269	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+2	3	5310	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+2	3	5343	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+2	3	5384	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+2	3	5425	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+2	3	5458	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+2	3	5499	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+2	3	5540	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+2	3	5573	SkillSlotToLock	ArrayProperty	0	44	inner=EnumProperty,tag_guid_flag=0					0500000088000000000000008e000000000000008f0000000000000090000000000000008400000000000000
+2	3	5650	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+2	3	5691	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+2	3	5732	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+2	3	5765	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+2	3	5806	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+2	3	5847	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+2	3	5880	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+2	3	5921	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+2	3	5954	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+2	3	5995	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+2	3	6028	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+2	3	6081	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+2	3	6114	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+2	3	6143	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+3	4	6188	MapID	NameProperty	0	8	,tag_guid_flag=0			NewAltarOfPower		c200000000000000
+3	4	6221	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5b00000000000000
+3	4	6262	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_AltarOfPower_Name		f900000000000000
+3	4	6295	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Loading_Screen_Story_Desc_002		e900000000000000
+3	4	6328	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/AltarOfPower/NewAltarOfPower_2.NewAltarOfPower_2'		0b01000000000000
+3	4	6361	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+3	4	6394	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7100000000000000
+3	4	6435	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+3	4	6461	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+3	4	6495	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+3	4	6529	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+3	4	6563	StartGold	IntProperty	0	4	,tag_guid_flag=0	1500				dc050000
+3	4	6592	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+3	4	6621	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+3	4	6650	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	6				06000000
+3	4	6679	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+3	4	6708	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+3	4	6741	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+3	4	6774	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+3	4	6803	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+3	4	6832	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+3	4	6861	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+3	4	6890	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003300
+3	4	6939	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+3	4	6968	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+3	4	6997	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+3	4	7026	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+3	4	7055	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+3	4	7096	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+3	4	7137	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+3	4	7170	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+3	4	7211	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+3	4	7244	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+3	4	7285	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+3	4	7314	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+3	4	7355	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+3	4	7388	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+3	4	7429	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+3	4	7470	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+3	4	7503	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+3	4	7544	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+3	4	7585	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+3	4	7618	SkillSlotToLock	ArrayProperty	0	44	inner=EnumProperty,tag_guid_flag=0					0500000088000000000000008e000000000000008f0000000000000090000000000000008400000000000000
+3	4	7695	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+3	4	7736	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+3	4	7777	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+3	4	7810	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+3	4	7851	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+3	4	7892	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+3	4	7925	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+3	4	7966	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+3	4	7999	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+3	4	8040	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+3	4	8073	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+3	4	8126	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+3	4	8159	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+3	4	8188	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+4	5	8233	MapID	NameProperty	0	8	,tag_guid_flag=0			Legacy_NewAgora		b200000000000000
+4	5	8266	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5f00000000000000
+4	5	8307	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_NewAgora_Name		fb00000000000000
+4	5	8340	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_001_Desc		ec00000000000000
+4	5	8373	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/NewAgora/Legacy_NewAgora.Legacy_NewAgora'		0d01000000000000
+4	5	8406	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+4	5	8439	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7300000000000000
+4	5	8480	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+4	5	8506	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+4	5	8540	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+4	5	8574	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+4	5	8608	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+4	5	8637	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+4	5	8666	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+4	5	8695	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+4	5	8724	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+4	5	8753	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+4	5	8786	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+4	5	8819	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+4	5	8848	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+4	5	8877	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+4	5	8906	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+4	5	8935	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+4	5	8984	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+4	5	9013	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+4	5	9042	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+4	5	9071	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+4	5	9100	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+4	5	9141	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+4	5	9182	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+4	5	9215	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+4	5	9256	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+4	5	9289	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+4	5	9330	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+4	5	9359	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+4	5	9400	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+4	5	9433	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+4	5	9474	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+4	5	9515	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+4	5	9548	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+4	5	9589	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+4	5	9630	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+4	5	9663	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+4	5	9700	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+4	5	9741	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+4	5	9782	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+4	5	9815	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+4	5	9856	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+4	5	9897	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+4	5	9930	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+4	5	9971	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+4	5	10004	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+4	5	10045	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+4	5	10078	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+4	5	10131	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+4	5	10164	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+4	5	10193	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+5	6	10238	MapID	NameProperty	0	8	,tag_guid_flag=0			Legacy_NewAgora		b200000000000000
+5	6	10271	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5f00000000000000
+5	6	10312	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_NewAgora_Name		fb00000000000000
+5	6	10345	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_001_Desc		ec00000000000000
+5	6	10378	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/NewAgora/Legacy_NewAgora.Legacy_NewAgora'		0d01000000000000
+5	6	10411	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+5	6	10444	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7500000000000000
+5	6	10485	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+5	6	10511	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+5	6	10545	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+5	6	10579	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+5	6	10613	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+5	6	10642	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+5	6	10671	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+5	6	10700	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+5	6	10729	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+5	6	10758	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+5	6	10791	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+5	6	10824	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+5	6	10853	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+5	6	10882	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+5	6	10911	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+5	6	10940	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+5	6	10989	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+5	6	11018	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+5	6	11047	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+5	6	11076	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+5	6	11105	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+5	6	11146	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+5	6	11187	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+5	6	11220	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+5	6	11261	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+5	6	11294	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+5	6	11335	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+5	6	11364	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+5	6	11405	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+5	6	11438	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+5	6	11479	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+5	6	11520	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+5	6	11553	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+5	6	11594	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+5	6	11635	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+5	6	11668	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+5	6	11705	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+5	6	11746	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+5	6	11787	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+5	6	11820	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+5	6	11861	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+5	6	11902	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+5	6	11935	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+5	6	11976	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+5	6	12009	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+5	6	12050	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+5	6	12083	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+5	6	12136	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+5	6	12169	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+5	6	12198	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+6	7	12243	MapID	NameProperty	0	8	,tag_guid_flag=0			Legacy_NewAgora		b200000000000000
+6	7	12276	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5f00000000000000
+6	7	12317	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_NewAgora_Name		fb00000000000000
+6	7	12350	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_001_Desc		ec00000000000000
+6	7	12383	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/NewAgora/Legacy_NewAgora.Legacy_NewAgora'		0d01000000000000
+6	7	12416	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+6	7	12449	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7800000000000000
+6	7	12490	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+6	7	12516	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+6	7	12550	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+6	7	12584	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+6	7	12618	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+6	7	12647	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+6	7	12676	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+6	7	12705	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+6	7	12734	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+6	7	12763	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+6	7	12796	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+6	7	12829	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+6	7	12858	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+6	7	12887	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+6	7	12916	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+6	7	12945	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+6	7	12994	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+6	7	13023	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+6	7	13052	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+6	7	13081	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+6	7	13110	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+6	7	13151	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+6	7	13192	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+6	7	13225	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+6	7	13266	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+6	7	13299	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+6	7	13340	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+6	7	13369	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+6	7	13410	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+6	7	13443	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+6	7	13484	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+6	7	13525	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+6	7	13558	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+6	7	13599	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+6	7	13640	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+6	7	13673	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+6	7	13710	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+6	7	13751	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+6	7	13792	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+6	7	13825	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+6	7	13866	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+6	7	13907	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+6	7	13940	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+6	7	13981	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+6	7	14014	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+6	7	14055	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+6	7	14088	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+6	7	14141	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+6	7	14174	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+6	7	14203	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+7	8	14248	MapID	NameProperty	0	8	,tag_guid_flag=0			Legacy_NewAgora		b200000000000000
+7	8	14281	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5f00000000000000
+7	8	14322	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_NewAgora_Name		fb00000000000000
+7	8	14355	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_001_Desc		ec00000000000000
+7	8	14388	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/NewAgora/Legacy_NewAgora.Legacy_NewAgora'		0d01000000000000
+7	8	14421	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+7	8	14454	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7100000000000000
+7	8	14495	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+7	8	14521	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+7	8	14555	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+7	8	14589	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+7	8	14623	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+7	8	14652	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+7	8	14681	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+7	8	14710	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+7	8	14739	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+7	8	14768	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+7	8	14801	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+7	8	14834	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+7	8	14863	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+7	8	14892	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+7	8	14921	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+7	8	14950	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+7	8	14999	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+7	8	15028	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+7	8	15057	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+7	8	15086	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+7	8	15115	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+7	8	15156	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+7	8	15197	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+7	8	15230	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+7	8	15271	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+7	8	15304	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+7	8	15345	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+7	8	15374	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+7	8	15415	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+7	8	15448	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+7	8	15489	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+7	8	15530	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+7	8	15563	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+7	8	15604	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+7	8	15645	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+7	8	15678	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+7	8	15715	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+7	8	15756	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+7	8	15797	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+7	8	15830	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+7	8	15871	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+7	8	15912	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+7	8	15945	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+7	8	15986	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+7	8	16019	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+7	8	16060	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+7	8	16093	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+7	8	16146	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+7	8	16179	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+7	8	16208	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+8	9	16253	MapID	NameProperty	0	8	,tag_guid_flag=0			Training_P		e500000000000000
+8	9	16286	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					6300000000000000
+8	9	16327	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_Training_Name		fc00000000000000
+8	9	16360	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Lobby_TrainingMode_TitleMsg		eb00000000000000
+8	9	16393	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/Training/Training_P.Training_P'		1301000000000000
+8	9	16426	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+8	9	16459	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7600000000000000
+8	9	16500	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+8	9	16526	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+8	9	16560	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+8	9	16594	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+8	9	16628	StartGold	IntProperty	0	4	,tag_guid_flag=0	10000				10270000
+8	9	16657	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+8	9	16686	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+8	9	16715	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+8	9	16744	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+8	9	16773	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			20		1b00000000000000
+8	9	16806	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	16839	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+8	9	16868	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+8	9	16897	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+8	9	16926	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+8	9	16955	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+8	9	17004	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+8	9	17033	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+8	9	17062	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+8	9	17091	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+8	9	17120	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+8	9	17161	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+8	9	17202	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+8	9	17235	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4500000000000000
+8	9	17276	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	17309	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+8	9	17350	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+8	9	17379	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+8	9	17420	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	17453	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9300000000000000
+8	9	17494	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+8	9	17535	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	17568	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9800000000000000
+8	9	17609	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+8	9	17650	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	17683	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+8	9	17720	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+8	9	17761	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+8	9	17802	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	17835	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+8	9	17876	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+8	9	17917	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	17950	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+8	9	17991	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	18024	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+8	9	18065	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	18098	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+8	9	18151	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+8	9	18184	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+8	9	18213	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+9	10	18258	MapID	NameProperty	0	8	,tag_guid_flag=0			TrainingMap		e600000000000000
+9	10	18291	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					6300000000000000
+9	10	18332	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Lobby_TopMenu_Play_SubMenu_Training		ea00000000000000
+9	10	18365	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Lobby_TrainingMode_TitleMsg		eb00000000000000
+9	10	18398	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/Training/TrainingMap.TrainingMap'		1401000000000000
+9	10	18431	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+9	10	18464	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7600000000000000
+9	10	18505	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+9	10	18531	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+9	10	18565	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+9	10	18599	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+9	10	18633	StartGold	IntProperty	0	4	,tag_guid_flag=0	10000				10270000
+9	10	18662	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+9	10	18691	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+9	10	18720	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+9	10	18749	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+9	10	18778	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			20		1b00000000000000
+9	10	18811	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	18844	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+9	10	18873	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+9	10	18902	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+9	10	18931	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+9	10	18960	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+9	10	19009	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+9	10	19038	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+9	10	19067	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+9	10	19096	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+9	10	19125	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+9	10	19166	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+9	10	19207	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+9	10	19240	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4500000000000000
+9	10	19281	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	19314	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+9	10	19355	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+9	10	19384	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+9	10	19425	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	19458	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9300000000000000
+9	10	19499	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+9	10	19540	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	19573	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9800000000000000
+9	10	19614	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+9	10	19655	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	19688	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+9	10	19725	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+9	10	19766	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+9	10	19807	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	19840	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+9	10	19881	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+9	10	19922	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	19955	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+9	10	19996	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	20029	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+9	10	20070	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	20103	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+9	10	20156	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+9	10	20189	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+9	10	20218	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+10	11	20263	MapID	NameProperty	0	8	,tag_guid_flag=0			LV_Agolith_P		b500000000000000
+10	11	20296	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5a00000000000000
+10	11	20337	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_Agolith_Name		f800000000000000
+10	11	20370	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_001_Desc		ec00000000000000
+10	11	20403	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/Agolith/LV_Agolith_P.LV_Agolith_P'		0a01000000000000
+10	11	20436	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+10	11	20469	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7300000000000000
+10	11	20510	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+10	11	20536	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+10	11	20570	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+10	11	20604	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+10	11	20638	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+10	11	20667	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+10	11	20696	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+10	11	20725	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	2				02000000
+10	11	20754	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+10	11	20783	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+10	11	20816	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+10	11	20849	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+10	11	20878	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+10	11	20907	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+10	11	20936	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+10	11	20965	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+10	11	21014	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+10	11	21043	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	-3			-9/UI_Team_A	fdffffff
+10	11	21072	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	-5			-11/UI_Team_B	fbffffff
+10	11	21101	MapNameEN	StrProperty	0	19	,tag_guid_flag=0			AGNIS OF LIGHT		0f00000041474e4953204f46204c4947485400
+10	11	21145	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+10	11	21186	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+10	11	21227	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+10	11	21260	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+10	11	21301	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+10	11	21334	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+10	11	21375	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+10	11	21404	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+10	11	21445	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+10	11	21478	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+10	11	21519	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+10	11	21560	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+10	11	21593	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+10	11	21634	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+10	11	21675	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+10	11	21708	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+10	11	21745	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+10	11	21786	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+10	11	21827	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+10	11	21860	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+10	11	21901	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+10	11	21942	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+10	11	21975	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+10	11	22016	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+10	11	22049	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+10	11	22090	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+10	11	22123	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+10	11	22176	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+10	11	22209	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+10	11	22238	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+11	12	22283	MapID	NameProperty	0	8	,tag_guid_flag=0			LV_Agolith_P		b500000000000000
+11	12	22316	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5a00000000000000
+11	12	22357	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_Agolith_Name		f800000000000000
+11	12	22390	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_001_Desc		ec00000000000000
+11	12	22423	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/Agolith/LV_Agolith_P.LV_Agolith_P'		0a01000000000000
+11	12	22456	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+11	12	22489	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7400000000000000
+11	12	22530	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+11	12	22556	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+11	12	22590	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+11	12	22624	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+11	12	22658	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+11	12	22687	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+11	12	22716	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+11	12	22745	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	2				02000000
+11	12	22774	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+11	12	22803	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+11	12	22836	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+11	12	22869	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+11	12	22898	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+11	12	22927	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+11	12	22956	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+11	12	22985	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+11	12	23034	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+11	12	23063	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	-3			-9/UI_Team_A	fdffffff
+11	12	23092	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	-5			-11/UI_Team_B	fbffffff
+11	12	23121	MapNameEN	StrProperty	0	19	,tag_guid_flag=0			AGNIS OF LIGHT		0f00000041474e4953204f46204c4947485400
+11	12	23165	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+11	12	23206	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+11	12	23247	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+11	12	23280	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+11	12	23321	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+11	12	23354	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+11	12	23395	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+11	12	23424	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+11	12	23465	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+11	12	23498	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+11	12	23539	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+11	12	23580	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+11	12	23613	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+11	12	23654	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+11	12	23695	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+11	12	23728	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+11	12	23765	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+11	12	23806	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+11	12	23847	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+11	12	23880	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+11	12	23921	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+11	12	23962	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+11	12	23995	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+11	12	24036	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+11	12	24069	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+11	12	24110	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+11	12	24143	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+11	12	24196	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+11	12	24229	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+11	12	24258	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+12	13	24303	MapID	NameProperty	0	8	,tag_guid_flag=0			LV_Agolith_P		b500000000000000
+12	13	24336	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5a00000000000000
+12	13	24377	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_Agolith_Name		f800000000000000
+12	13	24410	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_001_Desc		ec00000000000000
+12	13	24443	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/Agolith/LV_Agolith_P.LV_Agolith_P'		0a01000000000000
+12	13	24476	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+12	13	24509	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7100000000000000
+12	13	24550	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+12	13	24576	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+12	13	24610	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+12	13	24644	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+12	13	24678	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+12	13	24707	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+12	13	24736	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+12	13	24765	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	2				02000000
+12	13	24794	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+12	13	24823	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+12	13	24856	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+12	13	24889	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+12	13	24918	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+12	13	24947	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+12	13	24976	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+12	13	25005	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+12	13	25054	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+12	13	25083	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	-3			-9/UI_Team_A	fdffffff
+12	13	25112	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	-5			-11/UI_Team_B	fbffffff
+12	13	25141	MapNameEN	StrProperty	0	19	,tag_guid_flag=0			AGNIS OF LIGHT		0f00000041474e4953204f46204c4947485400
+12	13	25185	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+12	13	25226	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+12	13	25267	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+12	13	25300	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+12	13	25341	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+12	13	25374	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+12	13	25415	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+12	13	25444	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+12	13	25485	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+12	13	25518	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+12	13	25559	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+12	13	25600	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+12	13	25633	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+12	13	25674	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+12	13	25715	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+12	13	25748	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+12	13	25785	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+12	13	25826	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+12	13	25867	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+12	13	25900	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+12	13	25941	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+12	13	25982	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+12	13	26015	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+12	13	26056	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+12	13	26089	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+12	13	26130	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+12	13	26163	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+12	13	26216	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+12	13	26249	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+12	13	26278	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+13	14	26323	MapID	NameProperty	0	8	,tag_guid_flag=0			Tutorial01		e700000000000000
+13	14	26356	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					6400000000000000
+13	14	26397	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_Tutorial_Name		fd00000000000000
+13	14	26430	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_001_Desc		ec00000000000000
+13	14	26463	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/Tutorial/Tutorial01.Tutorial01'		1501000000000000
+13	14	26496	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+13	14	26529	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7700000000000000
+13	14	26570	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+13	14	26596	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+13	14	26630	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+13	14	26664	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+13	14	26698	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+13	14	26727	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+13	14	26756	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+13	14	26785	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+13	14	26814	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+13	14	26843	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+13	14	26876	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	26909	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+13	14	26938	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+13	14	26967	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+13	14	26996	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+13	14	27025	Num_Players	ArrayProperty	0	10	inner=StrProperty,tag_guid_flag=0					01000000020000003100
+13	14	27068	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+13	14	27097	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+13	14	27126	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+13	14	27155	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+13	14	27184	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+13	14	27225	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+13	14	27266	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+13	14	27299	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4500000000000000
+13	14	27340	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	27373	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+13	14	27414	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+13	14	27443	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+13	14	27484	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	27517	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+13	14	27558	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+13	14	27599	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	27632	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9800000000000000
+13	14	27673	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+13	14	27714	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	27747	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+13	14	27784	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+13	14	27825	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+13	14	27866	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	27899	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+13	14	27940	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+13	14	27981	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	28014	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+13	14	28055	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	28088	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+13	14	28129	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	28162	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+13	14	28215	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+13	14	28248	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+13	14	28277	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+14	15	28322	MapID	NameProperty	0	8	,tag_guid_flag=0			Tutorial02		e800000000000000
+14	15	28355	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					6500000000000000
+14	15	28396	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_Tutorial_Name		fd00000000000000
+14	15	28429	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_001_Desc		ec00000000000000
+14	15	28462	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/Tutorial/Tutorial02.Tutorial02'		1601000000000000
+14	15	28495	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+14	15	28528	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7700000000000000
+14	15	28569	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+14	15	28595	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+14	15	28629	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+14	15	28663	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+14	15	28697	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+14	15	28726	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+14	15	28755	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+14	15	28784	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+14	15	28813	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+14	15	28842	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+14	15	28875	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	28908	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+14	15	28937	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+14	15	28966	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+14	15	28995	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+14	15	29024	Num_Players	ArrayProperty	0	10	inner=StrProperty,tag_guid_flag=0					01000000020000003100
+14	15	29067	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+14	15	29096	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+14	15	29125	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+14	15	29154	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+14	15	29183	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+14	15	29224	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+14	15	29265	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+14	15	29298	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4500000000000000
+14	15	29339	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	29372	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+14	15	29413	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+14	15	29442	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+14	15	29483	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	29516	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+14	15	29557	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+14	15	29598	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	29631	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9800000000000000
+14	15	29672	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+14	15	29713	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	29746	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+14	15	29783	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+14	15	29824	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+14	15	29865	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	29898	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+14	15	29939	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+14	15	29980	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	30013	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+14	15	30054	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	30087	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+14	15	30128	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	30161	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+14	15	30214	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+14	15	30247	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+14	15	30276	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+15	16	30321	MapID	NameProperty	0	8	,tag_guid_flag=0			Monolith		c000000000000000
+15	16	30354	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					6000000000000000
+15	16	30395	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_Monolith_Name		fa00000000000000
+15	16	30428	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_002_Desc		ed00000000000000
+15	16	30461	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/Monolith/Monolith.Monolith'		0c01000000000000
+15	16	30494	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+15	16	30527	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7300000000000000
+15	16	30568	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+15	16	30594	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+15	16	30628	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+15	16	30662	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+15	16	30696	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+15	16	30725	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+15	16	30754	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+15	16	30783	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	6				06000000
+15	16	30812	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+15	16	30841	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+15	16	30874	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+15	16	30907	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+15	16	30936	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+15	16	30965	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+15	16	30994	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+15	16	31023	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+15	16	31072	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+15	16	31101	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+15	16	31130	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+15	16	31159	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+15	16	31188	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+15	16	31229	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+15	16	31270	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+15	16	31303	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+15	16	31344	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+15	16	31377	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+15	16	31418	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+15	16	31447	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+15	16	31488	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+15	16	31521	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+15	16	31562	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+15	16	31603	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+15	16	31636	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+15	16	31677	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+15	16	31718	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+15	16	31751	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+15	16	31788	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+15	16	31829	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+15	16	31870	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+15	16	31903	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+15	16	31944	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+15	16	31985	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+15	16	32018	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+15	16	32059	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+15	16	32092	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+15	16	32133	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+15	16	32166	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+15	16	32219	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+15	16	32252	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+15	16	32281	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+16	17	32326	MapID	NameProperty	0	8	,tag_guid_flag=0			Monolith		c000000000000000
+16	17	32359	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					6000000000000000
+16	17	32400	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Maps_Monolith_Name		fa00000000000000
+16	17	32433	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_002_Desc		ed00000000000000
+16	17	32466	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/Monolith/Monolith.Monolith'		0c01000000000000
+16	17	32499	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_01.T_image_Map_01'		df00000000000000
+16	17	32532	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7300000000000000
+16	17	32573	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+16	17	32599	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+16	17	32633	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+16	17	32667	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+16	17	32701	StartGold	IntProperty	0	4	,tag_guid_flag=0	500				f4010000
+16	17	32730	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+16	17	32759	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+16	17	32788	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	6				06000000
+16	17	32817	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		300.0			00009643
+16	17	32846	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			10		0e00000000000000
+16	17	32879	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+16	17	32912	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+16	17	32941	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+16	17	32970	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+16	17	32999	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+16	17	33028	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+16	17	33077	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+16	17	33106	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+16	17	33135	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+16	17	33164	MapNameEN	StrProperty	0	4	,tag_guid_flag=0					00000000
+16	17	33193	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+16	17	33234	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+16	17	33275	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+16	17	33308	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+16	17	33349	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+16	17	33382	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+16	17	33423	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+16	17	33452	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+16	17	33493	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+16	17	33526	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+16	17	33567	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+16	17	33608	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+16	17	33641	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+16	17	33682	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+16	17	33723	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+16	17	33756	SkillSlotToLock	ArrayProperty	0	4	inner=EnumProperty,tag_guid_flag=0					00000000
+16	17	33793	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5300000000000000
+16	17	33834	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+16	17	33875	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+16	17	33908	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+16	17	33949	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+16	17	33990	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+16	17	34023	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+16	17	34064	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+16	17	34097	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+16	17	34138	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+16	17	34171	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+16	17	34224	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+16	17	34257	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+16	17	34286	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+17	18	34331	MapID	NameProperty	0	8	,tag_guid_flag=0			RocketTest_P2		ce00000000000000
+17	18	34364	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5c00000000000000
+17	18	34405	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B01_Name		ef00000000000000
+17	18	34438	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B01_Desc_A		ee00000000000000
+17	18	34471	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/RocketTest/RocketTest_P2.RocketTest_P2'		0e01000000000000
+17	18	34504	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_02.T_image_Map_02'		e000000000000000
+17	18	34537	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7300000000000000
+17	18	34578	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+17	18	34604	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					03
+17	18	34638	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					03
+17	18	34672	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+17	18	34706	StartGold	IntProperty	0	4	,tag_guid_flag=0	1400				78050000
+17	18	34735	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+17	18	34764	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+17	18	34793	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	6				06000000
+17	18	34822	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		0.0			00000000
+17	18	34851	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			11		1100000000000000
+17	18	34884	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+17	18	34917	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+17	18	34946	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+17	18	34975	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+17	18	35004	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+17	18	35033	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+17	18	35082	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+17	18	35111	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	-4			-10/UI_Team_A1	fcffffff
+17	18	35140	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	-6			-12/UI_Team_B1	faffffff
+17	18	35169	MapNameEN	StrProperty	0	13	,tag_guid_flag=0			Red Moon		09000000526564204d6f6f6e00
+17	18	35207	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4b00000000000000
+17	18	35248	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+17	18	35289	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+17	18	35322	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4100000000000000
+17	18	35363	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			102		1000000000000000
+17	18	35396	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+17	18	35437	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+17	18	35466	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4700000000000000
+17	18	35507	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+17	18	35540	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+17	18	35581	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9500000000000000
+17	18	35622	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+17	18	35655	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+17	18	35696	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+17	18	35737	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+17	18	35770	SkillSlotToLock	ArrayProperty	0	44	inner=EnumProperty,tag_guid_flag=0					0500000088000000000000008e000000000000008f0000000000000090000000000000008400000000000000
+17	18	35847	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5200000000000000
+17	18	35888	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+17	18	35929	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+17	18	35962	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+17	18	36003	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6f00000000000000
+17	18	36044	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			-2		0000000000000000
+17	18	36077	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+17	18	36118	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+17	18	36151	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6800000000000000
+17	18	36192	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+17	18	36225	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+17	18	36278	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+17	18	36311	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+17	18	36340	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+18	20	36385	MapID	NameProperty	0	8	,tag_guid_flag=0			RocketTest_P4		d000000000000000
+18	20	36418	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					6100000000000000
+18	20	36459	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B03_Name		f300000000000000
+18	20	36492	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B03_Desc		f200000000000000
+18	20	36525	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/RocketTest/RocketTest_P4.RocketTest_P4'		1001000000000000
+18	20	36558	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_04.T_image_Map_04'		e200000000000000
+18	20	36591	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7300000000000000
+18	20	36632	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+18	20	36658	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+18	20	36692	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+18	20	36726	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+18	20	36760	StartGold	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+18	20	36789	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+18	20	36818	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+18	20	36847	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+18	20	36876	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		0.0			00000000
+18	20	36905	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			12		1200000000000000
+18	20	36938	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+18	20	36971	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+18	20	37000	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+18	20	37029	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+18	20	37058	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+18	20	37087	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+18	20	37136	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+18	20	37165	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+18	20	37194	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+18	20	37223	MapNameEN	StrProperty	0	26	,tag_guid_flag=0			MURDOCK SNIPING ARENA		160000004d5552444f434b20534e4950494e47204152454e4100
+18	20	37274	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4c00000000000000
+18	20	37315	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3b00000000000000
+18	20	37356	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+18	20	37389	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4400000000000000
+18	20	37430	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			25		1f00000000000000
+18	20	37463	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3e00000000000000
+18	20	37504	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+18	20	37533	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4900000000000000
+18	20	37574	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+18	20	37607	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+18	20	37648	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9600000000000000
+18	20	37689	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+18	20	37722	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+18	20	37763	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5600000000000000
+18	20	37804	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			1001		0f00000000000000
+18	20	37837	SkillSlotToLock	ArrayProperty	0	180	inner=EnumProperty,tag_guid_flag=0					1600000079000000000000008b0000000000000087000000000000007b000000000000008300000000000000850000000000000088000000000000008d00000000000000900000000000000084000000000000007f000000000000007a0000000000000089000000000000008c000000000000008a000000000000007d000000000000008600000000000000800000000000000081000000000000007e000000000000007c000000000000008200000000000000
+18	20	38050	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5200000000000000
+18	20	38091	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					4f00000000000000
+18	20	38132	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+18	20	38165	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3900000000000000
+18	20	38206	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6e00000000000000
+18	20	38247	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+18	20	38280	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+18	20	38321	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+18	20	38354	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6900000000000000
+18	20	38395	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+18	20	38428	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+18	20	38481	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+18	20	38514	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+18	20	38543	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+19	21	38588	MapID	NameProperty	0	8	,tag_guid_flag=0			RocketTest_P3		cf00000000000000
+19	21	38621	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5d00000000000000
+19	21	38662	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B02_Name		f100000000000000
+19	21	38695	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B02_Desc		f000000000000000
+19	21	38728	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/RocketTest/RocketTest_P3.RocketTest_P3'		0f01000000000000
+19	21	38761	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_03.T_image_Map_03'		e100000000000000
+19	21	38794	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7300000000000000
+19	21	38835	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+19	21	38861	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+19	21	38895	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					00
+19	21	38929	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+19	21	38963	StartGold	IntProperty	0	4	,tag_guid_flag=0	10000				10270000
+19	21	38992	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+19	21	39021	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+19	21	39050	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+19	21	39079	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		0.0			00000000
+19	21	39108	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			13		1300000000000000
+19	21	39141	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			15		1500000000000000
+19	21	39174	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+19	21	39203	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+19	21	39232	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+19	21	39261	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+19	21	39290	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+19	21	39339	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-19			-8/UMGHUD_Conquest_C	edffffff
+19	21	39368	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+19	21	39397	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+19	21	39426	MapNameEN	StrProperty	0	15	,tag_guid_flag=0			DOMINATION		0b000000444f4d494e4154494f4e00
+19	21	39466	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4c00000000000000
+19	21	39507	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3c00000000000000
+19	21	39548	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			3,3		2100000000000000
+19	21	39581	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4200000000000000
+19	21	39622	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+19	21	39655	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3e00000000000000
+19	21	39696	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	480				e0010000
+19	21	39725	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+19	21	39766	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+19	21	39799	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+19	21	39840	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9600000000000000
+19	21	39881	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+19	21	39914	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+19	21	39955	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+19	21	39996	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+19	21	40029	SkillSlotToLock	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000088000000000000008400000000000000
+19	21	40082	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5200000000000000
+19	21	40123	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					4f00000000000000
+19	21	40164	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+19	21	40197	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+19	21	40238	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6e00000000000000
+19	21	40279	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+19	21	40312	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+19	21	40353	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+19	21	40386	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6900000000000000
+19	21	40427	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+19	21	40460	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+19	21	40513	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+19	21	40546	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+19	21	40575	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+20	22	40620	MapID	NameProperty	0	8	,tag_guid_flag=0			RocketTest_P5		d100000000000000
+20	22	40653	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					5e00000000000000
+20	22	40694	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B04_Name		f500000000000000
+20	22	40727	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B04_Desc		f400000000000000
+20	22	40760	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/RocketTest/RocketTest_P5.RocketTest_P5'		1201000000000000
+20	22	40793	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_05.T_image_Map_05'		e300000000000000
+20	22	40826	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7300000000000000
+20	22	40867	UseSpell	BoolProperty	0	0	tag_value=1,tag_guid_flag=0					
+20	22	40893	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					12
+20	22	40927	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					00
+20	22	40961	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+20	22	40995	StartGold	IntProperty	0	4	,tag_guid_flag=0	10000				10270000
+20	22	41024	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+20	22	41053	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+20	22	41082	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	3				03000000
+20	22	41111	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		0.0			00000000
+20	22	41140	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			13		1300000000000000
+20	22	41173	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			15		1500000000000000
+20	22	41206	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+20	22	41235	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+20	22	41264	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+20	22	41293	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+20	22	41322	Num_Players	ArrayProperty	0	16	inner=StrProperty,tag_guid_flag=0					02000000020000003100020000003500
+20	22	41371	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-19			-8/UMGHUD_Conquest_C	edffffff
+20	22	41400	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+20	22	41429	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+20	22	41458	MapNameEN	StrProperty	0	15	,tag_guid_flag=0			DOMINATION		0b000000444f4d494e4154494f4e00
+20	22	41498	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4c00000000000000
+20	22	41539	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3c00000000000000
+20	22	41580	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			3,3		2100000000000000
+20	22	41613	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4200000000000000
+20	22	41654	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+20	22	41687	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3e00000000000000
+20	22	41728	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	480				e0010000
+20	22	41757	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4800000000000000
+20	22	41798	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+20	22	41831	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+20	22	41872	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9600000000000000
+20	22	41913	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+20	22	41946	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+20	22	41987	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5500000000000000
+20	22	42028	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+20	22	42061	SkillSlotToLock	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000088000000000000008400000000000000
+20	22	42114	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5200000000000000
+20	22	42155	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					4f00000000000000
+20	22	42196	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+20	22	42229	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3800000000000000
+20	22	42270	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6e00000000000000
+20	22	42311	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+20	22	42344	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6b00000000000000
+20	22	42385	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+20	22	42418	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6900000000000000
+20	22	42459	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+20	22	42492	GameDefeatType	ArrayProperty	0	20	inner=EnumProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+20	22	42545	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+20	22	42578	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+20	22	42607	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.12			8fc2f53d
+21	23	42652	MapID	NameProperty	0	8	,tag_guid_flag=0			LV_Sdown_P_final		b600000000000000
+21	23	42685	MapCode	EnumProperty	0	8	enum=EOfficialMapType,tag_guid_flag=0					6200000000000000
+21	23	42726	MapNameLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B06_Name		f700000000000000
+21	23	42759	MapDescLocalID	NameProperty	0	8	,tag_guid_flag=0			UI.Map_B06_Desc		f600000000000000
+21	23	42792	LevelFile	NameProperty	0	8	,tag_guid_flag=0			World'/Game/Maps/RocketTest/RocketTest_P4.RocketTest_P6'		1101000000000000
+21	23	42825	MapThumbnailPath	NameProperty	0	8	,tag_guid_flag=0			Texture2D'/Game/UI/Resource/Texture/T_image_Map_06.T_image_Map_06'		e400000000000000
+21	23	42858	GameModeToUse	EnumProperty	0	8	enum=ESelectedGameModeType,tag_guid_flag=0					7200000000000000
+21	23	42899	UseSpell	BoolProperty	0	0	tag_value=0,tag_guid_flag=0					
+21	23	42925	StartLevel	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+21	23	42959	StartSkillPoint	ByteProperty	0	1	enum=None,tag_guid_flag=0					01
+21	23	42993	MaxTeamLimit	ByteProperty	0	1	enum=None,tag_guid_flag=0					05
+21	23	43027	StartGold	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+21	23	43056	GenGoldStartTime	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+21	23	43085	GenGoldInterval	FloatProperty	0	4	,tag_guid_flag=0		1.0			0000803f
+21	23	43114	GenGoldPerInterval	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+21	23	43143	InhibitorRespawnDelay	FloatProperty	0	4	,tag_guid_flag=0		0.0			00000000
+21	23	43172	WorldManagerID	NameProperty	0	8	,tag_guid_flag=0			14		1400000000000000
+21	23	43205	TeamManagerID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+21	23	43238	Afk_Check_Time	IntProperty	0	4	,tag_guid_flag=0	90				5a000000
+21	23	43267	Afk_Escape_Time	IntProperty	0	4	,tag_guid_flag=0	30				1e000000
+21	23	43296	Surrender_Enable_Time	IntProperty	0	4	,tag_guid_flag=0	600				58020000
+21	23	43325	Surrender_Enable_Retry_Time	IntProperty	0	4	,tag_guid_flag=0	120				78000000
+21	23	43354	Num_Players	ArrayProperty	0	23	inner=StrProperty,tag_guid_flag=0					0300000002000000310002000000350003000000313000
+21	23	43410	IngameHUDPath	ObjectProperty	0	4	,tag_guid_flag=0	-18			-7/UMGHUD_C	eeffffff
+21	23	43439	StartSequence_Dawn	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+21	23	43468	StartSequence_Dusk	ObjectProperty	0	4	,tag_guid_flag=0	0				00000000
+21	23	43497	MapNameEN	StrProperty	0	19	,tag_guid_flag=0			The District 9		0f000000546865204469737472696374203900
+21	23	43541	HeroSpawnZoneSelectionRule	EnumProperty	0	8	enum=EHeroSpawnZoneSelectionType,tag_guid_flag=0					4d00000000000000
+21	23	43582	GameTeamRule	EnumProperty	0	8	enum=EGameTeamRule,tag_guid_flag=0					3c00000000000000
+21	23	43623	GameTeamRuleValue	NameProperty	0	8	,tag_guid_flag=0			2,5		1a00000000000000
+21	23	43656	GameWinType	EnumProperty	0	8	enum=EGameWinType,tag_guid_flag=0					4300000000000000
+21	23	43697	GameWinValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+21	23	43730	GameTimeCountdownType	EnumProperty	0	8	enum=EGameTimeCountdownType,tag_guid_flag=0					3f00000000000000
+21	23	43771	GameTimeCountdownValue	IntProperty	0	4	,tag_guid_flag=0	0				00000000
+21	23	43800	HeroSelectionType	EnumProperty	0	8	enum=EHeroSelectionType,tag_guid_flag=0					4900000000000000
+21	23	43841	HeroSelectionValue	NameProperty	0	8	,tag_guid_flag=0			5		2300000000000000
+21	23	43874	TeamScoreType	EnumProperty	0	8	enum=ETeamScoreType,tag_guid_flag=0					9200000000000000
+21	23	43915	VictoryCameraType	EnumProperty	0	8	enum=EVictoryCameraType,tag_guid_flag=0					9600000000000000
+21	23	43956	VictoryCameraValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+21	23	43989	VictoryHandlingType	EnumProperty	0	8	enum=EVictoryHandlingType,tag_guid_flag=0					9900000000000000
+21	23	44030	ModeSelectionType	EnumProperty	0	8	enum=EModeSelectionType,tag_guid_flag=0					5700000000000000
+21	23	44071	ModeSelectionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+21	23	44104	SkillSlotToLock	ArrayProperty	0	28	inner=EnumProperty,tag_guid_flag=0					03000000880000000000000090000000000000008400000000000000
+21	23	44165	LaneSelectionType	EnumProperty	0	8	enum=ELaneSelectionType,tag_guid_flag=0					5200000000000000
+21	23	44206	ItemShopType	EnumProperty	0	8	enum=EItemShopType,tag_guid_flag=0					5000000000000000
+21	23	44247	ItemShopValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+21	23	44280	GameResultType	EnumProperty	0	8	enum=EGameResultType,tag_guid_flag=0					3900000000000000
+21	23	44321	ResurrectType	EnumProperty	0	8	enum=EResurrectType,tag_guid_flag=0					6e00000000000000
+21	23	44362	ResurrectValue	NameProperty	0	8	,tag_guid_flag=0			20		1b00000000000000
+21	23	44395	ResurrectPostProcessType	EnumProperty	0	8	enum=EResurrectPostProcessType,tag_guid_flag=0					6c00000000000000
+21	23	44436	ResurrectPostProcessValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+21	23	44469	ResurrectPositionType	EnumProperty	0	8	enum=EResurrectPositionType,tag_guid_flag=0					6700000000000000
+21	23	44510	ResurrectPositionValue	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+21	23	44543	GameDefeatType	ArrayProperty	0	28	inner=EnumProperty,tag_guid_flag=0					03000000330000000000000036000000000000003400000000000000
+21	23	44604	UseSkillSlotGroupID	NameProperty	0	8	,tag_guid_flag=0			None		c300000000000000
+21	23	44637	HeroKillExpRateFinish	FloatProperty	0	4	,tag_guid_flag=0		0.0			00000000
+21	23	44666	HeroKillExpRateAssist	FloatProperty	0	4	,tag_guid_flag=0		0.0			00000000

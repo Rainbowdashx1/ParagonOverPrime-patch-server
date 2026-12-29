@@ -1,0 +1,13 @@
+pak_version	11
+index_offset	12745339699
+index_size	4304576
+index_sha1_match	true
+mount_point	../../../
+declared_file_count	135882
+directory_sha1_match	true
+entry	3969316	Menu_MatchMakingMenu.uasset	6864	9d469d3fd7618a7a0d259b2e6e40880941a137d02f5627b8815df733ff540faf
+entry	3969344	Menu_MatchMakingMenu.uexp	4016	2fdca04703380ad48b27f74f8193a7691facf4a6acbbb41a567faab88c007d20
+entry	3967428	LobbyMainFlow.uasset	24815	cbff246126be38eabb98294d7c0b77570aa1453f770bad4e4c6dad552c22ad77
+entry	3967456	LobbyMainFlow.uexp	46934	4c1f8ba5c122915dc29b94d4eb152a9c92e8355d115e5ceeb15f5aba80b460d1
+entry	3967532	LobbyMainHomeFlow.uasset	16062	ec7b237f1851a174f948d302562e56e10276a248341f161517abbfd6f6fb6272
+entry	3967560	LobbyMainHomeFlow.uexp	16228	2499ff911e53a4837ba471c73197b1cbb0507b83a21ac17cf1822227a25dee48

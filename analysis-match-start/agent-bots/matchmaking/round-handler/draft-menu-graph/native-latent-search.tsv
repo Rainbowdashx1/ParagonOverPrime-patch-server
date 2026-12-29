@@ -1,0 +1,16 @@
+kind	from_address	target_address	encoding	query	bytes_or_text
+string	1455561b0	1455561b0	ascii-substring	LatentActionInfo	.rdata
+string	145556088	145556088	utf16le-substring	LatentActionInfo	.rdata
+string	145556178	145556178	ascii-substring	Linkage	.rdata
+string	145556188	145556188	ascii-substring	ExecutionFunction	.rdata
+string	1455561a0	1455561a0	ascii-substring	CallbackTarget	.rdata
+rip	1407c9acc	145556088	utf16le-substring:LatentActionInfo		48 8D 15 B5 C5 D8 04
+rip	1407c9acd	145556088	utf16le-substring:LatentActionInfo		8D 15 B5 C5 D8 04
+rip	1407c9e50	145556088	utf16le-substring:LatentActionInfo		4C 8D 05 31 C2 D8 04
+rip	1407c9e51	145556088	utf16le-substring:LatentActionInfo		8D 05 31 C2 D8 04
+rip	143b61fce	145556088	utf16le-substring:LatentActionInfo		4C 8D 05 B3 40 9F 01
+rip	143b61fcf	145556088	utf16le-substring:LatentActionInfo		8D 05 B3 40 9F 01
+pointer	1455560b0	145556178	ascii-substring:Linkage		78 61 55 45 01 00 00 00
+pointer	145556100	145556188	ascii-substring:ExecutionFunction		88 61 55 45 01 00 00 00
+pointer	145556128	1455561a0	ascii-substring:CallbackTarget		A0 61 55 45 01 00 00 00
+pointer	145e80368	1455561b0	ascii-substring:LatentActionInfo		B0 61 55 45 01 00 00 00

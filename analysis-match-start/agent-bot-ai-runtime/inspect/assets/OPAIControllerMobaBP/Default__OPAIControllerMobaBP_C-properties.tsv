@@ -1,0 +1,15 @@
+offset	name	type	size	value	object_index	extra
+7710	UberGraphFrame	StructProperty	8	bf00000000000000		struct=PointerToUberGraphFrame,guid=00000000000000000000000000000000
+7767	BTAgentLinner	ObjectProperty	4	BTAgentMobaLinner (BehaviorTree)	-9	
+7796	BTAgentJungler	ObjectProperty	4	BTAgentMobaJungler (BehaviorTree)	-8	
+7825	BBAgent	ObjectProperty	4	BBFighter (BlackboardData)	-11	
+7854	PingSystemComponent	ObjectProperty	4	PingSystemForPlayerAI	12	
+7883	bStartAILogicOnPossess	BoolProperty	0			tag_value=1
+7909	bAllowStrafe	BoolProperty	0			tag_value=1
+7935	bWantsPlayerState	BoolProperty	0			tag_value=1
+7961	PathFollowingComponent	ObjectProperty	4	PathFollowingComponent	11	
+7990	ActionsComp	ObjectProperty	4	ActionsComp	13	
+8019	TransformComponent	ObjectProperty	4	TransformComponent0	14	
+8048	PrimaryActorTick	StructProperty	34			struct=ActorTickFunction,guid=00000000000000000000000000000000
+8131	RootComponent	ObjectProperty	4	TransformComponent0	14	
+metadata	property_count	13	remaining_bytes	0

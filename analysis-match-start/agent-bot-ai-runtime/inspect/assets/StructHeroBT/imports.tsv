@@ -1,0 +1,6 @@
+index	class_package	class_name	outer	object_name
+0	/Script/CoreUObject	Class	-3	BehaviorTree
+1	/Script/CoreUObject	Class	-4	UserDefinedStruct
+2	/Script/CoreUObject	Package	0	/Script/AIModule
+3	/Script/CoreUObject	Package	0	/Script/Engine
+4	/Script/Engine	UserDefinedStruct	-4	Default__UserDefinedStruct

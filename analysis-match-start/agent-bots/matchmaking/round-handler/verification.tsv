@@ -1,0 +1,19 @@
+check	result	evidence
+component_creation_export	pass	1417506f0.c:258-262,341; OP_GameStateBP_NewAgora exports/CDO; component-research INFORME
+field_replication_map	pass	fields-and-rpc.tsv; native descriptors; no CPF_Net for GS+0x280/+0x368, RH+0x118, bans or PlayerArray
+replayout_scalar_commands	pass	RoundStartTimerCountdown command3 and RoundStatus command4; vectors.tsv; real codec roundtrip
+sync_rpc_receivers	pass	141bc0710 -> 14168be50 writes manager+0x178; 141bc0910 -> 14168bf00 copies InList to RH+0x248
+countdown_jump_table	pass	countdown-jump-table.tsv; 86 states decoded; 0/10/20/25/50/60/70/80/85 targets checked
+native_activation_route	pass	141676820.c; countdown tail; 1416883e0.c:50-58; 70->80->optional85->90
+installed_countdowns	pass	DefaultOPDataSettings.ini:16-18; pak index/directory SHA1 match and extracted size5445
+vs_ai_map_values	pass	vs-ai-map-selection.tsv; Legacy_NewAgora row7, VS_AI3, EHST_None0
+original_patched_identity	pass	pe-byte-validation.tsv 28/28 true; funclet4/4; receivers3/3; implementations3/3
+vector_roundtrips	pass	rust-vector-validation.tsv; 26/26 boolean checks; vector_count44; actual server/src/unreal.rs codecs
+artifact_shapes	pass	artifact-validation.tsv; all 21 checks pass; required decompiled bodies status ok
+draft_state_schema	pass	draft-state-info-properties.tsv 12 fields; player-set2 fields; pending Current_Order identified
+draft_state_full_vector	open_documented	Producer141674ac0-141674fbb and writer141bbdc70-141bbdd89; no full RPC21 runtime-reference vector
+joinbattle_blueprint_guard	open_documented	DraftMenu exact callbacks and button exports identified; ExecuteUbergraph body not decompiled
+production_untouched	pass	No game.rs/main.rs/unreal.rs or other production file edited
+probe_cleanup	pass	server/target/round-handler-* sources, executables and PDB removed; pak tmp indexes removed
+background_tasks	pass	TaskList active_background_tasks=0
+ui_downloads	not_run	No client/UI execution or downloads; local installed assets only

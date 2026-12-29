@@ -1,0 +1,16 @@
+check	result
+hashero_va	0x1414ec750
+is_disabled_call_preserved	0x1414ec79d -> 0x14153f010
+test_al_al_preserved	true
+branch_va	0x1414ec7a4
+branch_bytes	EB 0F
+branch_target	0x1414ec7b5
+fallthrough_to_false_return	false
+inventory_id_comparison_preserved	true
+inventory_membership_result_preserved	true
+rotation_guard_preserved	true
+collection_unlock_nop_preserved	true
+oplist_present	false
+oplog_preserved	true
+oprev_preserved	true
+status	ok

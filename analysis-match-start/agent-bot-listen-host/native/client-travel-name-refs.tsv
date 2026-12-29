@@ -1,0 +1,6 @@
+kind	from	target	function_start	function_end	bytes
+rip	1407da5a6	1455ad600			48 8D 15 53 30 DD 04
+rip	1407da5a7	1455ad600			8D 15 53 30 DD 04
+pointer	1455b5528	1455ae2b0			B0 E2 5A 45 01 00 00 00
+pointer	1455b7b80	1455ae2b0			B0 E2 5A 45 01 00 00 00
+pointer	145e8fe90	1455ae2b0			B0 E2 5A 45 01 00 00 00

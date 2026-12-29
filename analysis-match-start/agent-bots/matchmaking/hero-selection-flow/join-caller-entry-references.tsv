@@ -1,0 +1,3 @@
+kind	from_address	target_address	instruction_or_pointer
+jump	141764952	141771220	E9 C9 C8 00 00
+jump	141b49005	14188c710	E9 06 37 D4 FF

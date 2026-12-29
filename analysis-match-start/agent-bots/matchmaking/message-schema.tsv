@@ -1,0 +1,38 @@
+message	direction	field	json_type	presence_or_default	effect	evidence
+mm_request	C->S	Protocol	string	fixed mm_request	Matchmaking request constructor	analysis-scan/decompiled-outgoing/1414fb5c0.c:95-96
+mm_request	C->S	is_rank	boolean	required by constructor	false forced for VS_AI	1414fb5c0.c:99-107; agent-bots/decompiled-ui-gates/1414ebb60.c:281-309
+mm_request	C->S	num_players	number	required by constructor	5 for current Map_VS_AI fallback	1414fb5c0.c:111-120; agent-bots/decompiled-map-key/1414e3fa0.c
+mm_request	C->S	map	string	required by constructor	LV_Agolith_P for current fallback	1414fb5c0.c:123-133; agent-bots/runtime-map-config.tsv
+mm_request	C->S	region	string	required by constructor	Runtime selected region	1414fb5c0.c:135-146
+mm_request	C->S	extend	boolean	required by constructor	Current extension preference	1414fb5c0.c:149-160
+mm_request	C->S	matchingType	string	required; decimal string	VS_AI sends "3"	1414fb5c0.c:163-176
+mm_request	C->S	language_code/sound_language_code	string	required by constructor	Runtime language values	1414fb5c0.c:183-212
+mm_request	C->S	pid	absent	not generated	Simple send; no ACK callback	1414fb5c0.c:227-229
+mm_request_extend_region	C->S	extend	boolean	required by constructor	Sent immediately after mm_request and on changes	1414fb5c0.c:229; 1414fb4e0.c:18-33
+mm_is_extend_region	S->C	mm_is_extend_region	object	presence required for this branch	Extension update container	141507050.c:3677-3699
+mm_is_extend_region	S->C	extend	boolean	read from object	Updates preference/UI in applicable states	141507050.c:3704-3735
+mm_matched	S->C	mm_matched	object	presence required	Opens JustMatched/accept phase; starts wait-for-DS timer	141507050.c:2751-2776,3059-3077
+mm_matched	S->C	num_players	number	getter default 0; include operationally	TotalPlayers at match data +0x2c	141507050.c:2780-2793,3062
+mm_matched	S->C	wait_time	number	optional; default 20	WaitingTimeSecond at +0x40; acceptance deadline candidate	141507050.c:2795-2824,3065
+mm_matched	S->C	num_spectators	number	optional; default 0	TotalSpectators at +0x30	141507050.c:2829-2865,3066
+mm_matched	S->C	map	string	optional; default empty	Stored match map at +0x60	141507050.c:2866-2917,3068-3070
+mm_matched	S->C	is_rank	boolean	optional; default false	IsRankMatch at +0x70	141507050.c:2918-2955,3074
+mm_matched	S->C	region	string	optional; default empty	Stored region at +0x78	141507050.c:2957-3007,3075
+mm_matched	S->C	is_spectator	presence marker	optional; value not read	Presence stored at +0x48; omit for normal VS_AI player	141507050.c:3009-3023,3067
+mm_matched	S->C	matchingType	number	optional; default 0	Stored at +0x88; use 3	141507050.c:3024-3059
+mm_matched	S->C	ip/port	not read	absent	Cannot start endpoint travel by itself	141507050.c:2757-3077
+mm_accept	C->S	Protocol	string	fixed; no other fields	Real user accept notification	1414fb450.c:13-16; decompiled-accept-deny/141a04910.c:14-20
+mm_decline	C->S	Protocol	string	fixed; no other fields	Real user deny notification	1414fb490.c:13-18; decompiled-accept-deny/141a083a0.c:22-44
+mm_remove	C->S	Protocol	string	fixed; no other fields	Cancel matchmaking; no pid/ACK	1414ec180.c:38-42; 1414e8c40.c:63-72
+mm_update	S->C	mm_update	object	presence required	Progress container	141507050.c:3192-3217
+mm_update	S->C	accepted	number	getter default 0; include	AcceptedPlayers at +0x34	141507050.c:3219-3232,3270-3290
+mm_update	S->C	declined	number	optional; default 0	DeclinedPlayers at +0x38	141507050.c:3234-3269,3281-3290
+mm_num_in_queue	S->C	mm_num_in_queue	object	presence required	Queue progress container	141507050.c:3101-3133
+mm_num_in_queue	S->C	num	number	getter default 0	PlayersInQueue at +0x3c	141507050.c:3135-3148,3165
+mm_num_in_queue	S->C	num_spectator	number	getter default 0	PlayersInSpectator at +0x44	141507050.c:3150-3166
+mm_timeout	S->C	mm_timeout	presence marker	original type unknown	Cleanup, EMMSE_WaitingTimeOut and cancel message	141507050.c:2694-2740
+mm_server_full	S->C	mm_server_full	presence marker	original type unknown	Clears state and emits EMMSE_MatchMakerServerFull	141507050.c:3307-3340
+force_join	S->C	force_join	object	presence required	Cleanup then lobby endpoint handler	141507050.c:3351-3358; analysis-match-start/INFORME.md:142-156
+force_join	S->C	ip	string	operationally required	Endpoint host	analysis-match-start/INFORME.md:142-156
+force_join	S->C	port	number	operationally required	Endpoint port	analysis-match-start/INFORME.md:142-156
+force_join	S->C	match_type	number	optional default 0; use 3	VS_AI loading/rejoin state	analysis-match-start/INFORME.md:142-156

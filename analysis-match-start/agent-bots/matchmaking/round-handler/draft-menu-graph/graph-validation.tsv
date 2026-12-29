@@ -1,0 +1,7 @@
+check	total	valid	pass
+jump_if_not_targets	31	31	true
+jump_or_push_targets	26	26	true
+latent_linkage_targets	8	8	true
+switch_case_targets	16	16	true
+switch_end_targets	8	8	true
+thunk_entrypoints	32	32	true

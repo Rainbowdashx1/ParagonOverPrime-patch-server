@@ -1,0 +1,21 @@
+check	result	evidence
+ghidra_assets_noanalysis_readOnly	PASS	ghidra-assets-final.log
+pak_index_and_directory_sha1	PASS	assets/pak-extract.tsv
+blueprint_child_properties	PASS	inspect/OPAIControllerMobaBP/class-child-metadata.tsv; ghidra-blueprint.log
+native_rpc_parameters	PASS	native/player-state-rpc-parameters.tsv; ghidra-text.log
+position_enum_values	PASS	native/position-enum/values.tsv
+ftext_from_string_history	PASS	text/decompiled-constructors/141c89720.c; text/decompiled-history-base/141cebba0.c
+java_vectors	25/25	wire-vectors.tsv; ghidra-vectors.log
+rust_java_vector_comparison	25/25	rust-probe.log
+two_plans_packetized	18/18	rust-probe.log
+explicit_subobject_export	PASS	rust-probe.log; server/src/bot_replication.rs
+invalid_inputs_rejected	27/27	rust-probe.log
+cargo_fmt	PASS	cargo fmt --all -- --check
+rustfmt_module	PASS	rustfmt --edition 2024 --check src/bot_replication.rs
+cargo_test_offline	PASS_0_tests	cargo test --offline --target-dir target/explicit-bot-cargo-check
+cargo_build_offline	PASS	cargo build --offline --target-dir target/explicit-bot-cargo-check
+probe_sources_removed	PASS	server/target/explicit-bot-probe absent
+probe_binaries_targets_removed	PASS	server/target/explicit-bot-probe-build and explicit-bot-cargo-check absent
+client_ui	NOT_RUN	prohibited by task
+service_deploy_restart	NOT_RUN	prohibited by task
+visual_draft	PENDING	requires integration and user validation

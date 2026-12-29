@@ -1,0 +1,14 @@
+check	status	detail
+json_schema	ok	common_steps=2; variants=3; required fields and pid/ack validated
+message-schema.tsv	ok	rows=23; columns=6
+address-map.tsv	ok	rows=29; columns=3
+decoded-mm-strings.tsv	ok	rows=138; columns=3
+decoded-force-join-strings.tsv	ok	rows=22; columns=3
+fname-neighborhood-strings.tsv	ok	rows=6; columns=4
+force-join-string-references.tsv	ok	rows=16; columns=4
+linear-disassembly.tsv	ok	rows=128; columns=4
+travel-thunks.tsv	ok	rows=39; columns=4
+client-travel-arguments.tsv	ok	rows=60; columns=4
+decompiled-core/summary.tsv	ok	functions=5
+decompiled-travel/summary.tsv	ok	functions=4
+decompiled-json-followup/summary.tsv	ok	functions=1

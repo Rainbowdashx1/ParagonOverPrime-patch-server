@@ -1,0 +1,19 @@
+PE C:/Users/Pablo/overprime-revival/client-patched/ParagonClient-Win64-Shipping.exe
+  PASS HasSkin_ProductDisabled VA=0x1414eccee RVA=0x14eccee raw=0x14ec2ee bytes=[90, 90]
+  PASS Karma_PC159_level VA=0x1417722c0 RVA=0x17722c0 raw=0x17718c0 bytes=[90, 90]
+  PASS Karma_draft_level VA=0x141877eda RVA=0x1877eda raw=0x18774da bytes=[EB, 08]
+  PASS Karma_collection_level VA=0x1419968fc RVA=0x19968fc raw=0x1995efc bytes=[EB, 08]
+PE E:/SteamLibrary/steamapps/common/Overprime/Overprime/Binaries/Win64/ParagonClient-Win64-Shipping.exe
+  PASS HasSkin_ProductDisabled VA=0x1414eccee RVA=0x14eccee raw=0x14ec2ee bytes=[90, 90]
+  PASS Karma_PC159_level VA=0x1417722c0 RVA=0x17722c0 raw=0x17718c0 bytes=[90, 90]
+  PASS Karma_draft_level VA=0x141877eda RVA=0x1877eda raw=0x18774da bytes=[EB, 08]
+  PASS Karma_collection_level VA=0x1419968fc RVA=0x19968fc raw=0x1995efc bytes=[EB, 08]
+MODEL PASS HeroGroupID=0 absent: catalog=0 default=0 cards=0
+MODEL PASS HasSkin=false keeps non-default card 1002004: catalog=3 cards=3 owned_flags=[true,false,true]
+MODEL PASS valid hero with every skin disabled: catalog=3 cards=0
+MODEL PASS valid hero with no HeroSkinData rows: catalog=3 cards=0; no base inserted
+MODEL PASS Karma PS valid + 15 rows/Positions=[] + level bypass at LV0: icons=15 locked=0
+MODEL PASS Karma same rows without level bypass at LV0: icons=15 locked=15
+MODEL PASS Karma controls: invalid_PC/PS=0 icons; empty_SpellDataMap=0 icons
+MODEL PASS Karma position mismatch locks an already-created icon: icons=1 locked=1
+CUSTOM_DRAFT_COSMETICS_STD_PROBE=PASS

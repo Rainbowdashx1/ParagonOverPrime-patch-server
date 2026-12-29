@@ -1,0 +1,11 @@
+offset	name	type	size	value	object_index	extra
+14855	UberGraphFrame	StructProperty	8	8401000000000000		struct=PointerToUberGraphFrame,guid=00000000000000000000000000000000
+14912	BGMoviePlayer	ObjectProperty	4	Murdock (BinkMediaPlayer)	-2	
+14941	BanCheckHeroID	NameProperty	8	1041		
+14974	LobbyFlowDataTable	ObjectProperty	4	LobbyFlowTable (DataTable)	-56	
+15003	LobbyPopupFlowDataTable	ObjectProperty	4	LobbyPoupFlowTable (DataTable)	-57	
+15032	OPUserAttendancePopup	ObjectProperty	4	Popup_Event_Starter_C (WidgetBlueprintGeneratedClass)	-207	
+15061	bIsFocusable	BoolProperty	0			tag_value=1
+15087	bHasScriptImplementedTick	BoolProperty	0			tag_value=0
+15113	bHasScriptImplementedPaint	BoolProperty	0			tag_value=0
+metadata	property_count	9	remaining_bytes	0

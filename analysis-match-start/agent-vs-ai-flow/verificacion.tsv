@@ -1,0 +1,13 @@
+check	result	evidence
+artifact_set	pass	13 required files present before this report
+capture_prefix	pass	38 analyzed lines preserved with SHA256 a8fb244bfaa1c10f6a597c50eef5e9e7c0d636bfe64a0e2835a7e360d17404ad
+live_capture_intermediate	pass	intermediate SHA256 0750f7af8c08d9749ea65062051585041d56045eb12b0af164289c744127a203 identifies 47 lines including later heartbeats
+json_parse	pass	3 JSON documents parsed with server json.rs
+jsonl_parse	pass	61 logical messages parsed after outer string decode
+tsv_shape	pass	5 TSV files have stable column counts
+source_hashes	pass	8 SHA256 values match current production inputs
+front_results	pass	8 recorded checks all pass
+config_results	pass	4 recorded checks all pass
+probe_cleanup	pass	server/target/agent-vs-ai-flow-probe is absent including sources, builds and runtime state
+original_services	pass	five original overprime-local-server processes remain with unchanged command lines; no temporary process remains
+final_hashes	pass	eight production/source/snapshot SHA256 values recomputed after cleanup match source-sha256.tsv

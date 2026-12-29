@@ -1,0 +1,6 @@
+value	enum_name	string_address	table_entry	evidence
+0	ESlateVisibility::Visible	1451820e0	145182090	slate-visibility-raw.tsv; native-slate-visibility-search.tsv
+1	ESlateVisibility::Collapsed	145182100	1451820a0	slate-visibility-raw.tsv; native-slate-visibility-search.tsv
+2	ESlateVisibility::Hidden	145182120	1451820b0	slate-visibility-raw.tsv; native-slate-visibility-search.tsv
+3	ESlateVisibility::HitTestInvisible	145182140	1451820c0	slate-visibility-raw.tsv; native-slate-visibility-search.tsv
+4	ESlateVisibility::SelfHitTestInvisible	145182168	1451820d0	slate-visibility-raw.tsv; native-slate-visibility-search.tsv

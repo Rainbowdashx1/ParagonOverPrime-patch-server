@@ -1,0 +1,44 @@
+name: build-release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Test, build and package
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ github.event.release.tag_name || github.ref_name }}
+        run: ./scripts/build-release.ps1 -Version $env:RELEASE_VERSION
+
+      - name: Upload release executables
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          $assets = Get-ChildItem ./dist -File
+          gh release upload $env:RELEASE_TAG $assets.FullName --clobber
+
+      - name: Upload manual-build artifacts
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ParagonOverPrime-${{ github.ref_name }}-windows-x86_64
+          path: |
+            dist/*.exe
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          retention-days: 7

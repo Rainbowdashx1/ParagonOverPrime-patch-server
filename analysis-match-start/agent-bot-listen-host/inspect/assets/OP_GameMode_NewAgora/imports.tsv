@@ -1,0 +1,43 @@
+index	class_package	class_name	outer	object_name
+0	/Script/Engine	BlueprintGeneratedClass	-28	OP_BattleGameModeBP_C
+1	/Script/Engine	BlueprintGeneratedClass	-29	OP_GameModeBP_C
+2	/Script/Engine	BlueprintGeneratedClass	-30	OP_GameStateBP_NewAgora_C
+3	/Script/Engine	BlueprintGeneratedClass	-32	Default__BlueprintGeneratedClass
+4	/Script/CoreUObject	Class	-31	Object
+5	/Script/CoreUObject	Class	-32	BlueprintGeneratedClass
+6	/Script/CoreUObject	Class	-32	InheritableComponentHandler
+7	/Script/CoreUObject	Class	-32	SceneComponent
+8	/Script/CoreUObject	Class	-32	SCS_Node
+9	/Script/CoreUObject	Class	-32	SimpleConstructionScript
+10	/Script/Engine	InheritableComponentHandler	-32	Default__InheritableComponentHandler
+11	/Game/InGame/Core/GameMode/OP_BattleGameModeBP	OP_BattleGameModeBP_C	-28	Default__OP_BattleGameModeBP_C
+12	/Game/InGame/Core/GameMode/OP_GameStateBP_NewAgora	OP_GameStateBP_NewAgora_C	-30	Default__OP_GameStateBP_NewAgora_C
+13	/Script/Overprime	OPAbnormalStateComponent	-13	World Abnormal State Component
+14	/Script/Overprime	OPDamageSystem	-13	Damage System
+15	/Script/Overprime	OPDirectionComponent	-13	World Direction Component
+16	/Script/Overprime	OPGameEventDispatcher	-13	Game Event Dispatcher
+17	/Script/Overprime	OPGimmickManager	-13	World Gimmick Manager
+18	/Script/Overprime	OPLoadingManagerComponent	-13	OP Loading Manager Component
+19	/Script/Overprime	OPRoundHandlerComponent	-13	Round Handler
+20	/Script/Overprime	OPSkillColliderManager	-13	Skill Collider Manager
+21	/Script/Overprime	OPSkillComponent	-13	World Skill Component
+22	/Script/Overprime	OPSpawnerManager	-13	Spawner Manager
+23	/Script/Overprime	OPTimerManager	-13	OP Timer Manager Component
+24	/Script/Overprime	OPUnitManager	-13	Unit Manager
+25	/Script/Overprime	OPVolumeManager	-13	Volume Manager
+26	/Script/Overprime	OPWaypointManager	-13	Waypoint Manager
+27	/Script/CoreUObject	Package	0	/Game/InGame/Core/GameMode/OP_BattleGameModeBP
+28	/Script/CoreUObject	Package	0	/Game/InGame/Core/GameMode/OP_GameModeBP
+29	/Script/CoreUObject	Package	0	/Game/InGame/Core/GameMode/OP_GameStateBP_NewAgora
+30	/Script/CoreUObject	Package	0	/Script/CoreUObject
+31	/Script/CoreUObject	Package	0	/Script/Engine
+32	/Script/Overprime	PSCoolTimeManager	-13	World Cooltime Manager
+33	/Script/Overprime	PSInventoryManager	-13	World Inventory Manager
+34	/Script/Engine	SceneComponent	-1	DefaultSceneRoot_GEN_VARIABLE
+35	/Script/Engine	SceneComponent	-2	DefaultSceneRoot_GEN_VARIABLE
+36	/Script/Engine	SceneComponent	-3	DefaultSceneRoot_GEN_VARIABLE
+37	/Script/Engine	SceneComponent	-32	Default__SceneComponent
+38	/Script/Engine	SCS_Node	-32	Default__SCS_Node
+39	/Script/Engine	SimpleConstructionScript	-32	Default__SimpleConstructionScript
+40	/Script/Overprime	UnitBase	-13	World Unit Component
+41	/Script/Overprime	UnitStatComponent	-13	World Stat Component

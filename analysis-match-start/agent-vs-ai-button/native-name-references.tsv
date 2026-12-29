@@ -1,0 +1,49 @@
+kind	from	target	function_start	function_end	bytes
+rip	140691b96	144dcf8c0			48 8D 15 23 DD 73 04
+rip	140691b97	144dcf8c0			8D 15 23 DD 73 04
+rip	1406922e2	144dcf8c0	1406922d0	14069230a	4C 8D 05 D7 D5 73 04
+rip	1406922e3	144dcf8c0	1406922d0	14069230a	8D 05 D7 D5 73 04
+pointer	144ae5378	144ae4670			70 46 AE 44 01 00 00 00
+pointer	144ae70b0	144ae4670			70 46 AE 44 01 00 00 00
+pointer	144d257d0	144d25900			00 59 D2 44 01 00 00 00
+pointer	144dce808	144dce590			90 E5 DC 44 01 00 00 00
+pointer	144dce818	144dce5a0			A0 E5 DC 44 01 00 00 00
+pointer	144dceda8	144dcda10			10 DA DC 44 01 00 00 00
+pointer	144dcedb8	144dcda28			28 DA DC 44 01 00 00 00
+pointer	144dcedc8	144dcda48			48 DA DC 44 01 00 00 00
+pointer	144dcedd8	144dcda60			60 DA DC 44 01 00 00 00
+pointer	144dcee38	144dcdab8			B8 DA DC 44 01 00 00 00
+pointer	144dcee88	144dce5b8			B8 E5 DC 44 01 00 00 00
+pointer	144dceea8	144dcdb18			18 DB DC 44 01 00 00 00
+pointer	144dceeb8	144dcdb38			38 DB DC 44 01 00 00 00
+pointer	144dceed8	144dcdb50			50 DB DC 44 01 00 00 00
+pointer	144dcef08	144dcdb68			68 DB DC 44 01 00 00 00
+pointer	144dcef70	144d25900			00 59 D2 44 01 00 00 00
+pointer	144dcf0f0	144dcf618			18 F6 DC 44 01 00 00 00
+pointer	144dd1158	144dce590			90 E5 DC 44 01 00 00 00
+pointer	144dd1168	144dce5a0			A0 E5 DC 44 01 00 00 00
+pointer	144dd63b0	144dcda10			10 DA DC 44 01 00 00 00
+pointer	144dd63c0	144dcda28			28 DA DC 44 01 00 00 00
+pointer	144dd63d0	144dcda48			48 DA DC 44 01 00 00 00
+pointer	144dd63e0	144dcda60			60 DA DC 44 01 00 00 00
+pointer	144dd6430	144dcdab8			B8 DA DC 44 01 00 00 00
+pointer	144dd6490	144dcdb18			18 DB DC 44 01 00 00 00
+pointer	144dd64a0	144dcdb38			38 DB DC 44 01 00 00 00
+pointer	144dd64b0	144dcdb50			50 DB DC 44 01 00 00 00
+pointer	144dd64c0	144dcdb68			68 DB DC 44 01 00 00 00
+pointer	144df7c58	144df6468			68 64 DF 44 01 00 00 00
+pointer	144dfbe20	144df6468			68 64 DF 44 01 00 00 00
+pointer	145d60a20	144ae4670			70 46 AE 44 01 00 00 00
+pointer	145db6ea0	144dce590			90 E5 DC 44 01 00 00 00
+pointer	145db6ef0	144dce5a0			A0 E5 DC 44 01 00 00 00
+pointer	145db7ec0	144dcda10			10 DA DC 44 01 00 00 00
+pointer	145db7f10	144dcda28			28 DA DC 44 01 00 00 00
+pointer	145db7f60	144dcda48			48 DA DC 44 01 00 00 00
+pointer	145db7fb0	144dcda60			60 DA DC 44 01 00 00 00
+pointer	145db8190	144dcdab8			B8 DA DC 44 01 00 00 00
+pointer	145db8320	144dce5b8			B8 E5 DC 44 01 00 00 00
+pointer	145db83c0	144dcdb18			18 DB DC 44 01 00 00 00
+pointer	145db8410	144dcdb38			38 DB DC 44 01 00 00 00
+pointer	145db84b0	144dcdb50			50 DB DC 44 01 00 00 00
+pointer	145db85a0	144dcdb68			68 DB DC 44 01 00 00 00
+pointer	145dbc0a0	144df6468			68 64 DF 44 01 00 00 00

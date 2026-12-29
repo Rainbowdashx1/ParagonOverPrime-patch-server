@@ -1,0 +1,12 @@
+index	stored_offset	logical_offset	end_stored	end_logical	opcode	mnemonic	depth	detail
+0	0	0	11	15	0x46	LocalFinalFunction	0	function=1:export0:ExecuteUbergraph_OP_BattleGameModeBP
+1	5	9	10	14	0x1d	IntConst	1	value=119 (0x00000077)
+2	10	14	11	15	0x16	EndFunctionParms	1	
+3	11	15	13	17	0x04	Return	0	
+4	12	16	13	17	0x0b	Nothing	1	
+5	13	17	14	18	0x53	EndOfScript	0	
+summary	stored_consumed	14
+summary	logical_consumed	18
+summary	expected_stored	14
+summary	expected_logical	18
+summary	root_count	3

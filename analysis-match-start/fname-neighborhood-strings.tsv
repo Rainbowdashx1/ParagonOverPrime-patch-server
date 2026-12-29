@@ -1,0 +1,7 @@
+address	encoding	block	value
+1455ad630	ascii	.rdata	bLockOutgoing
+1455ad640	ascii	.rdata	ViewTargetTransitionParams
+1455ad600	utf16le	.rdata	ClientTravelInternal
+1455ad660	utf16le	.rdata	TViewTarget
+1455ad678	utf16le	.rdata	ClientUnmutePlayer
+1455ad6a0	utf16le	.rdata	ClientUpdateLevelStreamingStatus

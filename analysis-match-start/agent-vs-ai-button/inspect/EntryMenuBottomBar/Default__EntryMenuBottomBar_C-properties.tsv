@@ -1,0 +1,11 @@
+offset	name	type	size	value	object_index	extra
+35274	UberGraphFrame	StructProperty	8	0002000000000000		struct=PointerToUberGraphFrame,guid=00000000000000000000000000000000
+35331	Home	EnumProperty	8	1e01000000000000		enum=ELobbyFlowType
+35372	Play	EnumProperty	8	1f01000000000000		enum=ELobbyFlowType
+35413	customLobbyFlowType	EnumProperty	8	1d01000000000000		enum=ELobbyFlowType
+35454	HomeLobbyFlowType	EnumProperty	8	1e01000000000000		enum=ELobbyFlowType
+35495	bIsFocusable	BoolProperty	0			tag_value=1
+35521	bHasScriptImplementedTick	BoolProperty	0			tag_value=0
+35547	bHasScriptImplementedPaint	BoolProperty	0			tag_value=0
+35573	Visibility	EnumProperty	8	4201000000000000		enum=ESlateVisibility
+metadata	property_count	9	remaining_bytes	0

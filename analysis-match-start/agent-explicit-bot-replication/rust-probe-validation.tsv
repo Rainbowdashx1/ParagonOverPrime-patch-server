@@ -1,0 +1,17 @@
+metric	value
+java_vector_layers	25
+java_vector_match	25
+plans	2
+steps_per_plan	9
+packetized_bunches	18
+maximum_packet_bytes	1024
+wrap_open_sequence	1023
+wrap_rpc_sequences	0,1,2,3,4
+wrap_next_sequence	5
+draft_roster_order	Team2,Team1
+mapped_second_bot	moba=true,player_state=true
+explicit_component_export	PingSystemForPlayerAI flags03 outer02
+invalid_inputs_rejected	27
+probe_result	PASS
+probe_source_retained	false
+probe_binary_retained	false

@@ -1,0 +1,13 @@
+pak_version	11
+index_offset	12745339699
+index_size	4304576
+index_sha1_match	true
+mount_point	../../../
+declared_file_count	135882
+directory_sha1_match	true
+entry	3966912	LobbyGameStartFlow.uasset	25692	7f65e7e16abd6f74abd7fe1d5c0058ca7e200b479fd76435ad540a235c579593
+entry	3966940	LobbyGameStartFlow.uexp	57693	de1528c6ded96f650b0953e06b33d170c864b2edb0b4bbf25dcc7a9758f27d08
+entry	3966964	SelectMode_map.uasset	17139	7f544a59c7bdd3a96ba1da503ff40643fdd2dcc38db92af743670a004f8feb3b
+entry	3966992	SelectMode_map.uexp	25115	7dcec97918fff81e6d36e0e11c4cd6029ea2da60921c0cb402e8ff3bddb7c9fe
+entry	3967016	SeletMode_Screen.uasset	44676	dd072c92b3396ad6743bfa44b5491f2562631cfba8a7ed1b88560e98048b4721
+entry	3967044	SeletMode_Screen.uexp	114397	90d1e4e7fbe1f8bff95965162ca5d790c84e05571b436c8f5fbc2e87a2a3ae2b

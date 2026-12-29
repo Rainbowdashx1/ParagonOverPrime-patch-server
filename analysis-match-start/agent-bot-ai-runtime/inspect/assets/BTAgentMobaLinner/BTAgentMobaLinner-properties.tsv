@@ -1,0 +1,5 @@
+offset	name	type	size	value	object_index	extra
+0	RootNode	ObjectProperty	4	BTComposite_Selector	68	
+29	BlackboardAsset	ObjectProperty	4	BBFighter (BlackboardData)	-2	
+58	RootDecorators	ArrayProperty	8	010000008d000000		inner=ObjectProperty
+metadata	property_count	3	remaining_bytes	4

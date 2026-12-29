@@ -1,0 +1,21 @@
+address	value	block	preview
+144c56ee0	0x144c56fd0	.rdata	ESelectedGameModeType::ESGMT_None
+144c56ee8	0x0		
+144c56ef0	0x144c56ff8	.rdata	ESelectedGameModeType::ESGMT_Normal
+144c56ef8	0x1		
+144c56f00	0x144c57020	.rdata	ESelectedGameModeType::ESGMT_Single
+144c56f08	0x2		
+144c56f10	0x144c57048	.rdata	ESelectedGameModeType::ESGMT_VS_AI
+144c56f18	0x3		
+144e3e7d0	0x6554646574726f53		
+144e3e7d8	0x316d61		
+144e3e7e0	0x6554646574726f53		
+144e3e7e8	0x326d61		
+144e3e7f0	0x141bbacd0	.text	
+144e3e7f8	0x141a7f670	.text	
+144e3e800	0x520050004f0055		
+144e3e808	0x64006e0075006f		
+144e3e810	0x64006e00610048		
+144e3e818	0x4300720065006c		
+144e3e820	0x6f0070006d006f		
+144e3e828	0x74006e0065006e		

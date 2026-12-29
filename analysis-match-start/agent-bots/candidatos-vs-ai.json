@@ -1,0 +1,74 @@
+{
+  "notes": {
+    "scope": "Batalla contra la IA / EMT_VS_AI=3; entrenamiento=4 y tutorial=6 usan otra ruta.",
+    "wire": "Los objetos son JSON lógico antes del framing y cifrado de sesión.",
+    "request_values": "map=LV_Agolith_P y num_players=5 proceden del valor por defecto Map_VS_AI=LV_Agolith_P,5 y del split nativo. Game.ini:295 tiene Map_VS_AI vacío, por lo que el fallback está activo en esta instalación. matchingType se serializa como string decimal.",
+    "runtime_fields": "region e idiomas deben conservar los valores runtime del cliente; es-419 es el idioma observado al entrar, no una captura de mm_request.",
+    "mm_matched": "Candidato para una futura máquina de estados; no se añadió a la plantilla activa ni se afirma que mm_request y force_join inmediatos reproduzcan el fanout original.",
+    "endpoint": "ip/port son placeholders de despliegue. force_join.match_type=3 conserva VS_AI en loading/travel.",
+    "custom_rooms": "Team1List/Team2List/IsReady/IsBot/BotHeroId/BotPosition son esquema custom_ls, no campos de mm_request ni datos exigidos por el botón VS_AI."
+  },
+  "lobby_response_vs_ai": {
+    "Protocol": "lobby_response",
+    "lobby_response": 0,
+    "matchmaking_setting": {
+      "type": {"normal": true, "rank": false},
+      "region_realms": [[1, "Local"]],
+      "region_ips": {"Local": ["{ip}"]},
+      "maps": [
+        {
+          "key": "LV_Agolith_P",
+          "use": true,
+          "lock": false,
+          "numplayers": [5],
+          "match_type": 3
+        }
+      ]
+    }
+  },
+  "expected_mm_request": {
+    "Protocol": "mm_request",
+    "is_rank": false,
+    "num_players": 5,
+    "map": "LV_Agolith_P",
+    "region": "Local",
+    "extend": false,
+    "matchingType": "3",
+    "language_code": "es-419",
+    "sound_language_code": "RUNTIME_NOT_CAPTURED"
+  },
+  "expected_mm_request_extend_region": {
+    "Protocol": "mm_request_extend_region",
+    "extend": false
+  },
+  "protocol_shaped_mm_matched_candidate": {
+    "Protocol": "mm_matched",
+    "mm_matched": {
+      "num_players": 5,
+      "map": "LV_Agolith_P",
+      "is_rank": false,
+      "region": "Local",
+      "matchingType": 3
+    }
+  },
+  "expected_mm_accept": {
+    "Protocol": "mm_accept"
+  },
+  "force_join_candidate_after_matchmaking": {
+    "force_join": {
+      "ip": "GAME_SERVER_IP",
+      "port": 7777,
+      "match_type": 3
+    }
+  },
+  "active_auto_join_probe_response": {
+    "Protocol": "custom_ls_gameStart_Not",
+    "custom_ls_gameStart_Not": true,
+    "UseDediServer": true,
+    "force_join": {
+      "ip": "{game_ip}",
+      "port": 7777,
+      "match_type": 3
+    }
+  }
+}

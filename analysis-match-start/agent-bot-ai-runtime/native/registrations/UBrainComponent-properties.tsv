@@ -1,0 +1,3 @@
+index	descriptor	name	raw_type	type	array_dim	offset	flags	net	auxiliary	class_info	property_table	declared_count
+0	0x1456aa2f0	BlackboardComp	0x12	18	1	0xb8	0x20080000082008	false	0x143e07fe0	0x1456aa380	0x1456aa350	2
+1	0x1456aa320	AIOwner	0x12	18	1	0xc0	0x20080000002000	false	0x143dfe9b0	0x1456aa380	0x1456aa350	2

@@ -1,0 +1,280 @@
+{
+  "kind": "observation_only_native_runtime_probe",
+  "base_sha256": "585d9ccb699e772d67b49871a87f4f8ec9bc5820520df7964b6bdf7c434a8cee",
+  "candidate_sha256": "52adeea141cee11a099ac10994e647dd34b0bd397fe4b72ec6e83bd6873782c4",
+  "candidate_path": "C:\\Users\\Pablo\\overprime-revival\\server\\target\\agent-runtime-probe-integration\\ParagonClient-Win64-Shipping-runtime-probe.exe",
+  "candidate_size": 107014536,
+  "cli": "patch_client --input C:/Users/Pablo/overprime-revival/server/target/agent-direct-tabs-integration/ParagonClient-Win64-Shipping-direct-tabs.exe --output C:/Users/Pablo/overprime-revival/server/target/agent-runtime-probe-integration/ParagonClient-Win64-Shipping-runtime-probe.exe --update-collection-runtime-probe",
+  "selective_mode": "--update-collection-runtime-probe",
+  "base_required": "585d9ccb699e772d67b49871a87f4f8ec9bc5820520df7964b6bdf7c434a8cee",
+  "oplog": {
+    "name": ".oplog",
+    "raw": 107001344,
+    "rva": 109916160,
+    "va": 5478625280,
+    "raw_size": 2560,
+    "virtual_size": 2288,
+    "characteristics": "0xe0000020",
+    "blob_sha256": "d054c3181b99fa77384929a86f7260c0d4ffc8f8feae8cf6598a78aa2bea443d",
+    "size_of_image": 109920256,
+    "size_of_code": 72053248,
+    "relocations_verified": 52,
+    "external_branches_verified": 15
+  },
+  "certificate": {
+    "original_offset_preserved": 106990080,
+    "copy_moved_from": 107001344,
+    "copy_offset": 107003904,
+    "size": 10632,
+    "ends_at_eof": true,
+    "authenticode_signature_validated": false
+  },
+  "checksum": {
+    "stored": 107056928,
+    "computed": 107056928,
+    "valid": true
+  },
+  "changed_existing_positions": 60,
+  "changed_existing_ranges_half_open": [
+    "0x206-0x207",
+    "0x21d-0x21e",
+    "0x251-0x252",
+    "0x258-0x25a",
+    "0x2a9-0x2aa",
+    "0x470-0x476",
+    "0x478-0x47a",
+    "0x47d-0x480",
+    "0x481-0x482",
+    "0x485-0x488",
+    "0x494-0x495",
+    "0x497-0x498",
+    "0x19344c9-0x19344cb",
+    "0x1934526-0x193452a",
+    "0x19345bf-0x19345c3",
+    "0x19345da-0x19345de",
+    "0x1934db6-0x1934dba",
+    "0x1934dbe-0x1934dc2",
+    "0x197d47e-0x197d484",
+    "0x197f891-0x197f895",
+    "0x198012e-0x1980133"
+  ],
+  "existing_sections_unchanged": true,
+  "oprev_vista256_preserved": true,
+  "existing_selection_lifecycle_onboarding_aspectos_gesto_stubs_preserved": true,
+  "all_existing_prefix_differences_explained": true,
+  "hooks": [
+    {
+      "raw": 26428709,
+      "opcode": "0xe8",
+      "target": "0x1468d3000"
+    },
+    {
+      "raw": 26736784,
+      "opcode": "0xe8",
+      "target": "0x1468d3050"
+    },
+    {
+      "raw": 26428616,
+      "opcode": "0xe9",
+      "target": "0x1468d30a0"
+    },
+    {
+      "raw": 26428862,
+      "opcode": "0xe8",
+      "target": "0x1468d30d0"
+    },
+    {
+      "raw": 26430909,
+      "opcode": "0xe8",
+      "target": "0x1468d3120"
+    },
+    {
+      "raw": 26428889,
+      "opcode": "0xe8",
+      "target": "0x1468d3180"
+    },
+    {
+      "raw": 26430901,
+      "opcode": "0xe8",
+      "target": "0x1468d31d0"
+    },
+    {
+      "raw": 26738990,
+      "opcode": "0xe8",
+      "target": "0x1468d3230"
+    },
+    {
+      "raw": 26727550,
+      "opcode": "0xe8",
+      "target": "0x1468d3290"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "name": "selection_pre",
+      "hook_va": "0x141934f25",
+      "coverage": "pre"
+    },
+    {
+      "id": 2,
+      "name": "selection_post",
+      "hook_va": "0x141934f25",
+      "coverage": "post"
+    },
+    {
+      "id": 3,
+      "name": "lifecycle_pre",
+      "hook_va": "0x141980290",
+      "coverage": "pre"
+    },
+    {
+      "id": 4,
+      "name": "lifecycle_post",
+      "hook_va": "0x141980290",
+      "coverage": "post"
+    },
+    {
+      "id": 5,
+      "name": "vista_direct",
+      "hook_va": "0x141934ec8",
+      "coverage": "entry then tail-jump"
+    },
+    {
+      "id": 6,
+      "name": "aspectos_open_pre",
+      "hook_va": "0x141934fbe",
+      "coverage": "pre"
+    },
+    {
+      "id": 7,
+      "name": "aspectos_open_post",
+      "hook_va": "0x141934fbe",
+      "coverage": "post"
+    },
+    {
+      "id": 8,
+      "name": "aspectos_receiver",
+      "hook_va": "0x1419357bd",
+      "coverage": "entry then tail-jump"
+    },
+    {
+      "id": 9,
+      "name": "gesto_open_pre",
+      "hook_va": "0x141934fd9",
+      "coverage": "pre"
+    },
+    {
+      "id": 10,
+      "name": "gesto_open_post",
+      "hook_va": "0x141934fd9",
+      "coverage": "post"
+    },
+    {
+      "id": 11,
+      "name": "gesto_receiver",
+      "hook_va": "0x1419357b5",
+      "coverage": "entry then tail-jump"
+    },
+    {
+      "id": 12,
+      "name": "aspectos_hero_guard",
+      "hook_va": "0x141980b2e",
+      "coverage": "guard; CMP flags replayed/preserved"
+    },
+    {
+      "id": 13,
+      "name": "gesto_hero_guard",
+      "hook_va": "0x14197de7e",
+      "coverage": "guard; MOV RCX,[RAX]/MOV [RSI],RCX replayed"
+    }
+  ],
+  "record": {
+    "magic": "OPRP0002",
+    "size": 256,
+    "sequence": "atomic qword in .oplog; starts at 1",
+    "sample_mask": "bitfield distinguishes not_sampled, null pointers and raw zero IDs",
+    "fields": [
+      "hook/context",
+      "widget+0x284",
+      "inventory+0x28/+0x30",
+      "list+0x278/panel",
+      "settings+0x50",
+      "firstHero",
+      "owner/delegate data,count,capacity",
+      "view/skin/emotion pointers and raw IDs +0x260/+0x264",
+      "emitted/previous HeroID",
+      "currentIndex/requested tab",
+      "guard pending-local pointer/value"
+    ]
+  },
+  "log_path": "C:\\Users\\Pablo\\overprime-revival\\analysis-lobby-data\\agent-selection-runtime-probe\\direct-tabs\\probe.bin",
+  "decoder": "C:\\Users\\Pablo\\overprime-revival\\analysis-lobby-data\\agent-selection-runtime-probe\\direct-tabs\\decode_probe_log.py",
+  "decode_command": "python C:/Users/Pablo/overprime-revival/analysis-lobby-data/agent-selection-runtime-probe/direct-tabs/decode_probe_log.py C:/Users/Pablo/overprime-revival/analysis-lobby-data/agent-selection-runtime-probe/direct-tabs/probe.bin",
+  "build_time_blob": {
+    "path": "C:\\Users\\Pablo\\overprime-revival\\analysis-lobby-data\\agent-selection-runtime-probe\\direct-tabs\\runtime-probe-blob.hex",
+    "sha256": "d054c3181b99fa77384929a86f7260c0d4ffc8f8feae8cf6598a78aa2bea443d",
+    "included_with_include_str": true
+  },
+  "validation": {
+    "independent_pe_diff": "passed",
+    "ghidra_real_candidate": {
+      "program": "ParagonClient-Win64-Shipping-runtime-probe.exe",
+      "oplog_va": "0x1468d3000",
+      "oplog_mapped_size": "0x1000",
+      "oplog_raw_size": "0xa00",
+      "oplog_permissions": "initialized read write execute",
+      "hooks_verified": "9",
+      "relocations_verified": "52",
+      "external_branches_verified": "15",
+      "status": "ok; real candidate imported without auto-analysis; read-only validation"
+    },
+    "decoder_synthetic_records": 13,
+    "decoder_null_zero_distinction": "passed",
+    "rustfmt_patch_client": "passed",
+    "cargo_fmt_check": "passed",
+    "cargo_check_offline_patch_client": "passed",
+    "cargo_test_offline_patch_client": "passed; 0 unit tests",
+    "cargo_build_offline_patch_client": "passed",
+    "rejection_tests": [
+      {
+        "case": "wrong_base",
+        "rejected": true,
+        "message": "error: unexpected runtime-probe input SHA-256: 1082d8438c04310c077ecd680bfc0b85f25cc0717d652b9604e7040df91b13d7; expected 585d9ccb699e772d67b49871a87f4f8ec9bc5820520df7964b6bdf7c434a8cee"
+      },
+      {
+        "case": "idempotence",
+        "rejected": true,
+        "message": "error: collection runtime probe is already applied; refusing idempotent update"
+      },
+      {
+        "case": "input_equals_output",
+        "rejected": true,
+        "message": "error: input and output must be different files"
+      },
+      {
+        "case": "incompatible_onboarding",
+        "rejected": true,
+        "message": "error: --update-collection-runtime-probe accepts no other patch option; use only --input/--output/--overwrite with the exact direct-tabs base"
+      },
+      {
+        "case": "incompatible_direct_tabs",
+        "rejected": true,
+        "message": "error: --update-collection-runtime-probe accepts no other patch option; use only --input/--output/--overwrite with the exact direct-tabs base"
+      }
+    ]
+  },
+  "setters_or_selection_logic_added": false,
+  "first_hero_helper_read_only_validated": true,
+  "authenticode_signature_validated": false,
+  "deployed": false,
+  "ui_or_services_executed": false,
+  "visual_validated": false,
+  "limits": [
+    "No runtime/UI execution has validated the probe or its timing impact.",
+    "Vista and receiver hooks intentionally log entry only; their original stubs own branch/stack exits.",
+    "No log file can mean no hook executed or CreateFileW failed; verify directory permissions and do not infer a guard from absence alone.",
+    "A pre event without post means the original stub did not return or the process ended; it is not a guard identification by itself.",
+    "Lifecycle samples list/inventory/delegate but has no demonstrated back-pointer to Collection_Hero; widget+0x284 is sampled in parent-widget events."
+  ]
+}

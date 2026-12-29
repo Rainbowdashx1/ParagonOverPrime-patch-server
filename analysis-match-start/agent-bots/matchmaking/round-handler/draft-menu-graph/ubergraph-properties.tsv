@@ -1,0 +1,166 @@
+metadata	inherited	0
+metadata	super_index	0
+metadata	function_count	0
+metadata	property_count	145
+property_path	depth	start	type	name	inherited	array_dim	element_size	flags	rep_notify_offset	rep_notify	extra	fixed_type_data	fixed_end
+0	0	24	IntProperty	EntryPoint	0x00000001	1	4	0x0000000000000094	0	None	0		71
+1	0	71	BoolProperty	CallFunc_IsOPSpectator_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	124
+2	0	124	ObjectProperty	___object_Variable	0x00000001	1	8	0x0000000000000000	0	None	0	ed ff ff ff	175
+3	0	175	ObjectProperty	___object_Variable	0x00000001	1	8	0x0000000000000000	0	None	0	ed ff ff ff	226
+4	0	226	BoolProperty	___bool_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	279
+5	0	279	TextProperty	___text_Variable	0x00000001	1	24	0x0000000000000000	0	None	0		326
+6	0	326	TextProperty	___text_Variable	0x00000001	1	24	0x0000000000000000	0	None	0		373
+7	0	373	BoolProperty	___bool_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	426
+8	0	426	TextProperty	___text_Variable	0x00000001	1	24	0x0000000000000000	0	None	0		473
+9	0	473	TextProperty	___text_Variable	0x00000001	1	24	0x0000000000000000	0	None	0		520
+10	0	520	BoolProperty	___bool_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	573
+11	0	573	StructProperty	___struct_Variable	0x00000001	1	16	0x0000000000000000	0	None	0	e6 fe ff ff	624
+12	0	624	StructProperty	___struct_Variable	0x00000001	1	16	0x0000000000000000	0	None	0	e6 fe ff ff	675
+13	0	675	BoolProperty	___bool_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	728
+14	0	728	TextProperty	___text_Variable	0x00000001	1	24	0x0000000000000000	0	None	0		775
+15	0	775	TextProperty	___text_Variable	0x00000001	1	24	0x0000000000000000	0	None	0		822
+16	0	822	DelegateProperty	K2Node_CreateDelegate_OutputDelegate	0x00000001	1	20	0x0000000000000000	0	None	0	b0 ff ff ff	873
+17	0	873	BoolProperty	___bool_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	926
+18	0	926	BoolProperty	CallFunc_IsEditorMode_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	979
+19	0	979	ObjectProperty	CallFunc_GetGameState_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	f3 ff ff ff	1030
+20	0	1030	BoolProperty	___bool_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1083
+21	0	1083	ObjectProperty	K2Node_DynamicCast_AsOP_Game_State	0x00000001	1	8	0x0000000000000000	0	None	0	de ff ff ff	1134
+22	0	1134	BoolProperty	K2Node_DynamicCast_bSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1187
+23	0	1187	ObjectProperty	CallFunc_GetPlayerController_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ee ff ff ff	1238
+24	0	1238	ObjectProperty	K2Node_DynamicCast_AsOP_Player_State	0x00000001	1	8	0x0000000000000000	0	None	0	dc ff ff ff	1289
+25	0	1289	BoolProperty	K2Node_DynamicCast_bSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1342
+26	0	1342	BoolProperty	CallFunc_EqualEqual_ByteByte_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1395
+27	0	1395	BoolProperty	CallFunc_IsHeroLockIn_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1448
+28	0	1448	BoolProperty	CallFunc_BooleanAND_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1501
+29	0	1501	ObjectProperty	CallFunc_GetPlayerController_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ee ff ff ff	1552
+30	0	1552	ObjectProperty	K2Node_DynamicCast_AsOP_Player_Controller	0x00000001	1	8	0x0000000000000000	0	None	0	dd ff ff ff	1603
+31	0	1603	BoolProperty	K2Node_DynamicCast_bSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1656
+32	0	1656	ObjectProperty	CallFunc_GetPlayerController_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ee ff ff ff	1707
+33	0	1707	BoolProperty	K2Node_CustomEvent_Enabled	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1760
+34	0	1760	ObjectProperty	K2Node_DynamicCast_AsOP_Player_Controller	0x00000001	1	8	0x0000000000000000	0	None	0	dd ff ff ff	1811
+35	0	1811	BoolProperty	K2Node_DynamicCast_bSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1864
+36	0	1864	StructProperty	___struct_Variable	0x00000001	1	16	0x0000000000000000	0	None	0	e6 fe ff ff	1915
+37	0	1915	BoolProperty	CallFunc_EqualEqual_ByteByte_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	1968
+38	0	1968	ObjectProperty	CallFunc_GetPlayerController_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ee ff ff ff	2019
+39	0	2019	ObjectProperty	CallFunc_GetChatClientData_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	d9 ff ff ff	2070
+40	0	2070	ObjectProperty	K2Node_DynamicCast_AsOP_Player_Controller	0x00000001	1	8	0x0000000000000000	0	None	0	dd ff ff ff	2121
+41	0	2121	BoolProperty	K2Node_DynamicCast_bSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	2174
+42	0	2174	EnumProperty	K2Node_Event_RoundState	0x00000001	1	1	0x0000000000000000	0	None	0	a1 ff ff ff	2225
+42.underlying	1	2225	ByteProperty	UnderlyingType	0x00000001	1	1	0x0000000000000000	0	None	0	00 00 00 00	2276
+43	0	2276	BoolProperty	CallFunc_EqualEqual_ByteByte_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	2329
+44	0	2329	BoolProperty	K2Node_SwitchEnum_CmpSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	2382
+45	0	2382	IntProperty	K2Node_Event_RoundTime	0x00000001	1	4	0x0000000000000000	0	None	0		2429
+46	0	2429	BoolProperty	CallFunc_LessEqual_IntInt_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	2482
+47	0	2482	BoolProperty	CallFunc_EqualEqual_ByteByte_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	2535
+48	0	2535	TextProperty	CallFunc_Conv_IntToText_ReturnValue	0x00000001	1	24	0x0000000000000000	0	None	0		2582
+49	0	2582	StructProperty	___struct_Variable	0x00000001	1	16	0x0000000000000000	0	None	0	e6 fe ff ff	2633
+50	0	2633	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	2684
+51	0	2684	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	2735
+52	0	2735	TextProperty	CallFunc_GetRoundStatusDescription_ReturnValue	0x00000001	1	24	0x0000000000000000	0	None	0		2782
+53	0	2782	TextProperty	CallFunc_GetRoundStatusTitle_ReturnValue	0x00000001	1	24	0x0000000000000000	0	None	0		2829
+54	0	2829	BoolProperty	___bool_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	2882
+55	0	2882	EnumProperty	K2Node_Event_RoundState	0x00000001	1	1	0x0000000000000000	0	None	0	a1 ff ff ff	2933
+55.underlying	1	2933	ByteProperty	UnderlyingType	0x00000001	1	1	0x0000000000000000	0	None	0	00 00 00 00	2984
+56	0	2984	BoolProperty	K2Node_SwitchEnum_CmpSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	3037
+57	0	3037	ObjectProperty	CallFunc_GetPlayerController_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ee ff ff ff	3088
+58	0	3088	ObjectProperty	K2Node_DynamicCast_AsOP_Player_Controller	0x00000001	1	8	0x0000000000000000	0	None	0	dd ff ff ff	3139
+59	0	3139	BoolProperty	K2Node_DynamicCast_bSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	3192
+60	0	3192	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	3243
+61	0	3243	ArrayProperty	K2Node_Event_MyTeams	0x00000001	1	16	0x0000000008000002	0	None	0		3290
+61.inner	1	3290	ObjectProperty	K2Node_Event_MyTeams	0x00000001	1	8	0x0000000000000000	0	None	0	dc ff ff ff	3341
+62	0	3341	ArrayProperty	K2Node_Event_EnemyTeams	0x00000001	1	16	0x0000000008000002	0	None	0		3388
+62.inner	1	3388	ObjectProperty	K2Node_Event_EnemyTeams	0x00000001	1	8	0x0000000000000000	0	None	0	dc ff ff ff	3439
+63	0	3439	IntProperty	CallFunc_Array_Length_ReturnValue	0x00000001	1	4	0x0000000000000000	0	None	0		3486
+64	0	3486	IntProperty	CallFunc_Array_Length_ReturnValue	0x00000001	1	4	0x0000000000000000	0	None	0		3533
+65	0	3533	IntProperty	CallFunc_Add_IntInt_ReturnValue	0x00000001	1	4	0x0000000000000000	0	None	0		3580
+66	0	3580	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	3631
+67	0	3631	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	3682
+68	0	3682	BoolProperty	K2Node_Event_IsAllyTeam	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	3735
+69	0	3735	BoolProperty	K2Node_Event_IsAllyTeam	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	3788
+70	0	3788	IntProperty	K2Node_Event_Phase	0x00000001	1	4	0x0000000000000000	0	None	0		3835
+71	0	3835	BoolProperty	K2Node_SwitchInteger_CmpSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	3888
+72	0	3888	TextProperty	K2Node_Select_Default	0x00000001	1	24	0x0000000000000000	0	None	0		3935
+73	0	3935	TextProperty	K2Node_Select_Default	0x00000001	1	24	0x0000000000000000	0	None	0		3982
+74	0	3982	TextProperty	K2Node_Select_Default	0x00000001	1	24	0x0000000000000000	0	None	0		4029
+75	0	4029	BoolProperty	K2Node_Event_IsAllyTeam	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	4082
+76	0	4082	BoolProperty	K2Node_Event_IsMyTurn	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	4135
+77	0	4135	TextProperty	K2Node_ComponentBoundEvent_Text	0x00000001	1	24	0x0000000000000002	0	None	0		4182
+78	0	4182	ByteProperty	CallFunc_GetLocalTeam_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	00 00 00 00	4233
+79	0	4233	ByteProperty	K2Node_Event_EndTeamNum	0x00000001	1	1	0x0000000000000000	0	None	0	00 00 00 00	4284
+80	0	4284	BoolProperty	CallFunc_EqualEqual_ByteByte_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	4337
+81	0	4337	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	4388
+82	0	4388	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	4439
+83	0	4439	EnumProperty	___byte_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	a0 ff ff ff	4490
+83.underlying	1	4490	ByteProperty	UnderlyingType	0x00000001	1	1	0x0000000000000000	0	None	0	00 00 00 00	4541
+84	0	4541	BoolProperty	K2Node_Event_IsAllyTurn	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	4594
+85	0	4594	StructProperty	K2Node_Select_Default	0x00000001	1	16	0x0000000000000000	0	None	0	e6 fe ff ff	4645
+86	0	4645	ObjectProperty	K2Node_Select_Default	0x00000001	1	8	0x0000000000000000	0	None	0	ed ff ff ff	4696
+87	0	4696	StructProperty	K2Node_MakeStruct_SlateColor	0x00000001	1	40	0x0000000000000000	0	None	0	df fe ff ff	4747
+88	0	4747	StructProperty	K2Node_MakeStruct_SlateBrush	0x00000001	1	160	0x0000000000000000	0	None	0	e0 fe ff ff	4798
+89	0	4798	StructProperty	K2Node_Select_Default	0x00000001	1	16	0x0000000000000000	0	None	0	e6 fe ff ff	4849
+90	0	4849	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	4900
+91	0	4900	EnumProperty	___byte_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	a0 ff ff ff	4951
+91.underlying	1	4951	ByteProperty	UnderlyingType	0x00000001	1	1	0x0000000000000000	0	None	0	00 00 00 00	5002
+92	0	5002	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5053
+93	0	5053	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5104
+94	0	5104	BoolProperty	K2Node_Event_IsMyTurn	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	5157
+95	0	5157	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5208
+96	0	5208	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5259
+97	0	5259	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5310
+98	0	5310	ObjectProperty	K2Node_Event_Animation	0x00000001	1	8	0x0000000000000002	0	None	0	b6 ff ff ff	5361
+99	0	5361	BoolProperty	CallFunc_EqualEqual_ObjectObject_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	5414
+100	0	5414	FloatProperty	CallFunc_GetAnimationCurrentTime_ReturnValue	0x00000001	1	4	0x0000000000000000	0	None	0		5461
+101	0	5461	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5512
+102	0	5512	BoolProperty	K2Node_Event_CloseUIOnly	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	5565
+103	0	5565	StructProperty	K2Node_MakeStruct_SlateColor	0x00000001	1	40	0x0000000000000000	0	None	0	df fe ff ff	5616
+104	0	5616	StructProperty	K2Node_MakeStruct_SlateColor	0x00000001	1	40	0x0000000000000000	0	None	0	df fe ff ff	5667
+105	0	5667	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5718
+106	0	5718	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5769
+107	0	5769	ObjectProperty	CallFunc_CreatePlayAnimationProxyObject_Result	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5820
+108	0	5820	ObjectProperty	CallFunc_CreatePlayAnimationProxyObject_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	b5 ff ff ff	5871
+109	0	5871	BoolProperty	CallFunc_IsValid_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	5924
+110	0	5924	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	5975
+111	0	5975	BoolProperty	K2Node_Event_IsAllyPick	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	6028
+112	0	6028	TextProperty	K2Node_Event_HeroName	0x00000001	1	24	0x0000000000000002	0	None	0		6075
+113	0	6075	ObjectProperty	K2Node_Event_HeroPortrait	0x00000001	1	8	0x0000000000000000	0	None	0	ed ff ff ff	6126
+114	0	6126	BoolProperty	K2Node_Event_IsAllyPick	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	6179
+115	0	6179	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	6230
+116	0	6230	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	6281
+117	0	6281	BoolProperty	K2Node_Event_IsMyTurn	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	6334
+118	0	6334	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	6385
+119	0	6385	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	6436
+120	0	6436	FloatProperty	CallFunc_GetEndTime_ReturnValue	0x00000001	1	4	0x0000000000000000	0	None	0		6483
+121	0	6483	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	6534
+122	0	6534	FloatProperty	CallFunc_GetEndTime_ReturnValue	0x00000001	1	4	0x0000000000000000	0	None	0		6581
+123	0	6581	ObjectProperty	CallFunc_GetOPGameState_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	de ff ff ff	6632
+124	0	6632	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	6683
+125	0	6683	BoolProperty	CallFunc_EqualEqual_ByteByte_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	6736
+126	0	6736	BoolProperty	___bool_Variable	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	6789
+127	0	6789	EnumProperty	K2Node_Select_Default	0x00000001	1	1	0x0000000000000000	0	None	0	a0 ff ff ff	6840
+127.underlying	1	6840	ByteProperty	UnderlyingType	0x00000001	1	1	0x0000000000000000	0	None	0	00 00 00 00	6891
+128	0	6891	ObjectProperty	K2Node_Select_Default	0x00000001	1	8	0x0000000000000000	0	None	0	b6 ff ff ff	6942
+129	0	6942	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	6993
+130	0	6993	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	7044
+131	0	7044	ObjectProperty	CallFunc_PlayAnimation_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ba ff ff ff	7095
+132	0	7095	FloatProperty	CallFunc_GetEndTime_ReturnValue	0x00000001	1	4	0x0000000000000000	0	None	0		7142
+133	0	7142	ObjectProperty	CallFunc_GetPlayerController_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ee ff ff ff	7193
+134	0	7193	ObjectProperty	CallFunc_GetPlayerController_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ee ff ff ff	7244
+135	0	7244	ObjectProperty	K2Node_DynamicCast_AsOP_Player_Controller	0x00000001	1	8	0x0000000000000000	0	None	0	dd ff ff ff	7295
+136	0	7295	BoolProperty	K2Node_DynamicCast_bSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	7348
+137	0	7348	ObjectProperty	K2Node_DynamicCast_AsOP_Player_State	0x00000001	1	8	0x0000000000000000	0	None	0	dc ff ff ff	7399
+138	0	7399	BoolProperty	K2Node_DynamicCast_bSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	7452
+139	0	7452	ObjectProperty	CallFunc_GetPlayerController_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	ee ff ff ff	7503
+140	0	7503	BoolProperty	CallFunc_IsOPSpectator_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	7556
+141	0	7556	ObjectProperty	K2Node_DynamicCast_AsOP_Player_Controller	0x00000001	1	8	0x0000000000000000	0	None	0	dd ff ff ff	7607
+142	0	7607	BoolProperty	K2Node_DynamicCast_bSuccess	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	7660
+143	0	7660	BoolProperty	CallFunc_IsOPSpectator_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	7713
+144	0	7713	BoolProperty	CallFunc_IsOPSpectator_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	7766
+metadata	properties_end	7766
+metadata	logical_script_size	11820
+metadata	stored_script_size	14848
+metadata	script_start	7774
+metadata	script_end	22622
+metadata	tail_size	12
+metadata	tail_hex	01 80 80 00 00 00 00 00 00 00 00 00
+metadata	script_prefix_hex	4c 29 2e 00 00 4e 00 01 00 00 00 b1 01 00 00 00 00 00 00 02 00 00 00 5f 00 01 00 00 00 f6 00 00
+metadata	script_suffix_hex	00 23 00 00 00 0f 00 00 00 00 00 00 00 00 00 00 00 1b 44 03 00 00 00 00 00 00 28 16 4d 04 0b 53

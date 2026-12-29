@@ -1,0 +1,13 @@
+scope	field_or_ack	status	evidence	disposition_for_orchestrator
+front_preclick	maps key/use/lock/numplayers/match_type	present	captures/front/1798397762461-0-127.0.0.1_49255-packets.jsonl:7	No lobby field addition justified; native map lookup has all five inputs
+front_preclick	mm_request	absent_in_real_capture	Entire current capture; native constructor analysis-scan/decompiled-outgoing/1414fb5c0.c:45-46	Button remains before network matchmaking; coordinate with UMG/native-guard analysis
+front_request	sound_language_code runtime value	not_captured	Probe uses es-419; server rooms.rs:603-610 only requires a string	Keep client runtime value in a real capture; probe value is not asserted as captured
+front_profile	ACK profile_userrecord pid=1862166272	missing	capture:25 and no later ack; no template/handler	No VS_AI linkage demonstrated; no synthetic ACK proposed
+front_profile	ACK profile_recentmatch pid=2008801536	missing	capture:26 and no later ack; no template/handler	No VS_AI linkage demonstrated; no synthetic ACK proposed
+matchmaking	mm_update	not_sent_optional	rooms.rs:595-653; matchmaking/message-schema.tsv:27-29	Progress only; not needed by current local start path
+matchmaking	mm_is_extend_region	not_sent_optional	rooms.rs:651; matchmaking/message-schema.tsv:12-13	Extend notification needs no ACK for current path
+matchmaking	external MATCH_READY	implicit_local	rooms.rs:632-645 emits force_join immediately after one valid accept	Current one-connection policy verified; original multi-party coordinator remains undetermined
+udp	matches.json for current GUID	absent_in_active_state	server/state/front-19001/matches.json absent during analysis	Real mm_accept creates it through the already configured shared path; do not hand-author it
+udp	round-teams-file	not_configured	Active unreal command line has no option; main.rs:239-259 gates RoundMatch on configuration	Apply round-teams.json candidate if orchestrator reaches post-button testing
+udp	spawn-random-seed and spawn-selection-rule	not_configured	Active unreal command line; main.rs:290-349 gates JoinBattle spawn	Apply explicit seed=0 skip=0 rule=0 candidate for first-spawn input testing
+postgame	bot roster / AI composition	undetermined	main.rs:264 passes bots_all_locked=true; startup reports zero_bots=true	No arbitrary bots or 5v5 autofill; VS_AI battle remains a zero-bot local round

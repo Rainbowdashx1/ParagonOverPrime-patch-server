@@ -1,0 +1,6 @@
+index	thunk	name	class_info	function_table	declared_count
+0	0x143e09190	IsPaused	0x1456aa380	0x1456aa2a0	5
+1	0x143e091c0	IsRunning	0x1456aa380	0x1456aa2a0	5
+2	0x143e091f0	RestartLogic	0x1456aa380	0x1456aa2a0	5
+3	0x143e09260	StartLogic	0x1456aa380	0x1456aa2a0	5
+4	0x143e09290	StopLogic	0x1456aa380	0x1456aa2a0	5

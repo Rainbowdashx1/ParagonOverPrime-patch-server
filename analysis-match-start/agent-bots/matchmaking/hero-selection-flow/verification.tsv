@@ -1,0 +1,15 @@
+check	result	evidence
+selection_guards_original	pass	decompiled-selection-guards/summary.tsv; 2/2 pdata ok plus 1416747a0 funclet ok
+roundhandler_ban_list	pass	decompiled-roundhandler-funclets/1416747a0.c; RoundHandler+0x248 copy
+ps_receivers_original	pass	decompiled-ps-receivers/summary.tsv; 3/3 ok
+lock_event	pass	decompiled-lock-event-patched/141676b60.c; original/patched 2138 bytes identical
+combined_90	pass	decompiled-combined-90-patched/1417aa050.c; 32 raw bytes identical
+joinbattle_callers	pass	decompiled-join-caller-77-patched; 87-patched; 88-patched; roundstatus-thunk-patched; all corresponding PE ranges identical
+default_skin	pass	decompiled-default-skin-patched/summary.tsv; 2/2 ok and PE ranges identical
+pe_identity	pass	pe-byte-validation.tsv; 9 comparisons, identical=true
+artifact_shapes	pass	artifact-validation.tsv; 6/6 pass, 15 vectors and all TSV column counts valid
+wide_ghidra_probe	cancelled_replaced	ghidra-round-and-join-callers-patched.log; stalled before output, task stopped, small probes completed
+production_untouched	pass	No game/main/unreal or other production file edited
+probe_cleanup	pass	server/target/hero-pe-function-compare* and validate-hero-selection-flow* removed; empty cancelled decompile dirs removed
+ui_downloads	not_run	No UI or downloads; no network runtime probe
+indeterminate_ui_link	documented	INFORME.md sections 5,6,9; last ranges 141676b60-1416773ba and native JoinBattle callers

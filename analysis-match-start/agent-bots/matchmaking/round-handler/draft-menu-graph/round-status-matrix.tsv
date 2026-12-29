@@ -1,0 +1,8 @@
+round_status	value	visibility_when_continuation15_runs	OnRoundStateChanged_BPNE	OnRoundTimerChanged_BPNE	phase_driven_SetIsEnabled_in_DraftMenu	click_export32_if_invoked
+Waiting	0	Collapsed; 90==0 is false	Waiting notification/animation branch	Rejected by LatestRoundState==10	None; only unconditional False in separate DiableTestButtons_BP	PC cast then JoinBattle(False,False); no phase check
+AllConnected	10	Collapsed; 90==10 is false	PlayCount branch	StartBoom with RoundTime text only if RoundTime<=3	None	PC cast then JoinBattle(False,False); no phase check
+Picking	50	Collapsed; 90==50 is false	Picking/ARAM animation and associated UI branch	Rejected by LatestRoundState==10	None	PC cast then JoinBattle(False,False); no phase check
+SelectSkin	70	Collapsed; 90==70 is false	SkinSelectorClose animation and associated UI branch	Rejected by LatestRoundState==10	None	PC cast then JoinBattle(False,False); no phase check
+Ready	80	Collapsed; 90==80 is false	Non-spectator Bind_Battle_Ready animation; then PopExecutionFlow	Rejected by LatestRoundState==10	None	PC cast then JoinBattle(False,False); no phase check
+JoinProcess	85	Collapsed; 90==85 is false	No explicit case85 in this callback	Rejected by LatestRoundState==10	None	PC cast then JoinBattle(False,False); no phase check
+Activated	90	Visible only with valid casts and IsHeroLockIn; otherwise Collapsed	No explicit case90 in this callback; continuation15 is a Construct Delay link	Rejected by LatestRoundState==10	None	PC cast then JoinBattle(False,False); no phase check

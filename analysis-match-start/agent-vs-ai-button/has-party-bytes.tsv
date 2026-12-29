@@ -1,0 +1,3 @@
+va	file_offset	byte_count	hex	qwords
+1414ecd80	14ec380	64	48 8b 41 48 48 63 51 50 48 c1 e2 07 48 03 d0 48 3b c2 74 0f 80 78 4e 00 75 0c 48 83 e8 80 48 3b c2 75 f1 32 c0 c3 b0 01 c3 cc cc cc cc cc cc cc 66 c7 41 4a 00 00 c3 cc cc cc cc cc cc cc cc cc	0x5051634848418b48 0x48d0034807e2c148 0x004e78800f74c23b 0x3b4880e883480c75 0x01b0c3c032f175c2 0xccccccccccccccc3 0xccc300004a41c766 0xcccccccccccccccc
+141ba48d0	1ba3ed0	64	48 8b 42 20 45 33 c9 48 85 c0 41 0f 95 c1 4c 03 c8 4c 89 4a 20 48 83 79 28 ff 0f 95 c0 41 88 00 c3 cc cc cc cc cc cc cc cc cc cc cc cc cc cc cc 48 8b 42 20 45 33 c9 48 85 c0 41 0f 95 c1 4c 03	0x48c9334520428b48 0x034cc1950f41c085 0x798348204a894cc8 0x008841c0950fff28 0xccccccccccccccc3 0xcccccccccccccccc 0x48c9334520428b48 0x034cc1950f41c085

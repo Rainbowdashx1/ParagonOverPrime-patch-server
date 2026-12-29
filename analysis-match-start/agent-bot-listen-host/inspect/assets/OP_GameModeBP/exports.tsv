@@ -1,0 +1,6 @@
+index	class	super	template	outer	name	serial_size	serial_offset
+0	-13	-19	-11	0	OP_GameModeBP_C	160	4185
+1	1	0	-24	0	Default__OP_GameModeBP_C	211	4345
+2	-16	0	-47	1	DefaultSceneRoot_GEN_VARIABLE	12	4556
+3	-17	0	-48	5	SCS_Node	168	4568
+4	-18	0	-49	1	SimpleConstructionScript	123	4736

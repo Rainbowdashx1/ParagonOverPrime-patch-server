@@ -1,0 +1,23 @@
+rule	condition_or_state	required_for	accepted_effect_or_rejection	evidence
+RPC157 HeroID	HeroID FName != 0	SelectHero	Zero returns without PS92	141771fe0:23; 1417aa070:23
+RPC157 RoundHandler	World+0x120 is valid AOPGameState and GameState+0x280 RoundHandlerComponent != 0	SelectHero	Missing component returns before PS/ban/duplicate checks	1416744e0:11-25; op-game-state-properties.tsv:4
+RPC157 banned list	HeroID not in RoundHandler+0x248 ServerBannedHeroList	SelectHero	Membership jumps to cleanup without PS92	1416747a0:10-20; 141771fe0:36-41; round-properties.tsv:20-21
+RPC157 PlayerState	PC+0x228 PS resolves to AOP_PlayerState, valid and not pending kill	SelectHero	Invalid PS returns without PS92	141771fe0:42-55
+RPC157 spectator	PS+0x459 == 0	SelectHero	Spectator returns without PS92	141771fe0:54-55
+RPC157 previous lock	PS+0x5dc == 0	SelectHero	Already locked returns; no hero change	141771fe0:54-55; repeated at 1417aa070:24-27
+RPC157 GameState duplicate validation	World GameState valid; 0x141769530(GameState,PS,HeroID)==0	SelectHero	Nonzero duplicate result returns without PS92	141771fe0:56-73; repeated at 1417aa070:28-49
+Duplicate non-ranked	MatchingType != 7: reject if another valid PS with same TeamNum PS+0x42a has selected or preselected HeroID	SelectHero	Same hero on opposing team is not rejected by this helper	141769530:42-83; 141a65c80
+Duplicate ranked	MatchingType == 7: reject selected/preselected duplicate on any other valid PS regardless of team	SelectHero	Duplicate returns 1	141769530:84-129; 141a65c80
+RoundStatus	No read of RoundHandler+0x1f8 in 0x141771fe0, 0x141769530 or 0x1417aa070	SelectHero	Waiting/Picking/Drafting are not selection admission gates	Ranges 141771fe0-141772205; 141769530-1417697b4; 1417aa070-1417aa2a9
+Draft turn	No draft-turn or DraftStateInfo check in admission path	SelectHero	DraftStateInfo is not required by these functions	Full ranges above
+Team admission	TeamNum only participates in duplicate scope	SelectHero	No requirement for team 1/2 in single-player admission; real teams still needed for correct duplicate/spawn semantics	141769530:70-79
+RPC158 PlayerState	PC+0x228 PS nonzero, correct AOP_PlayerState class and not pending kill	SelectHeroSkin	Invalid PS returns without PS91	141771f30:16-32
+RPC158 spectator	PS+0x459 == 0	SelectHeroSkin	Spectator returns without PS91	141771f30:32-34
+RPC158 SkinID	HeroSkinID FName != 0	SelectHeroSkin	Zero returns in handler and again in writer	141771f30:16; 1417aa2b0:13-15
+RPC158 omitted gates	No RoundHandler, RoundStatus, team, previous lock, selected HeroID, ban list or catalog lookup	SelectHeroSkin	Nonzero skin can be accepted before/after lock; later spawn validity is separate	141771f30.c; 1417aa2b0.c
+GameState initialization	GameState+0x280 linked to RoundHandler; RoundHandler+0x118 linked back to GameState	Selection and lock progression	Remote PC/PS actors alone do not satisfy this chain	1416744e0; 141676b60:139-140,183-185
+PlayerArray initialization	GameState+0x238/+0x240 contains authoritative PS objects	Selection duplicates and all-human lock check	Empty array skips duplicates and can make readiness vacuously true; missing GameState/RoundHandler owner link breaks normal flow	141769530; 141676b60
+PS initialization	PC+0x228 linked; spectator=false; lock=false initially; TeamNum coherent; human bot bit PS+0x22a&8 clear for humans	Selection and readiness	Prevents immediate rejection or premature all-ready	141771fe0; 141676b60:160-164
+Picking initialization	RoundHandler+0x1f8=50 before lock events	Normal post-lock progression	All valid non-spectator human PS with bit8 clear must reach lock=true	141676b60:135-168
+Drafting initialization	RoundHandler+0x1f8=60 and pending array +0x2a8/+0x2b0 contains intended draft players	Normal post-lock progression	Each lock removes PS; countdown skip occurs only when pending count becomes zero	141676b60:46-95
+Waiting initialization	RoundHandler+0x1f8=0	Initial connection only	Selection may write, but lock event returns without countdown/all-ready progression	141676b60:46,135-137

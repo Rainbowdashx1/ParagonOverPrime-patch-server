@@ -1,0 +1,7 @@
+offset	name	type	array_index	size	extras	value_hex	value_i32
+133131	DefaultButtonState	EnumProperty	0	8	enum=EButtonState,tag_guid_flag=0	1601000000000000	
+133172	bHideTooltipOnDisable	BoolProperty	0	0	tag_value=0,tag_guid_flag=0		
+133198	TooltipPlacement	ByteProperty	0	8	enum=EMenuPlacement,tag_guid_flag=0	de01000000000000	
+133239	TooltipOffset	StructProperty	0	37	struct=Margin,guid=00000000000000000000000000000000,tag_guid_flag=0	a9020000000000005501000000000000040000000000000000000000c00002000000000000	
+133325	Slot	ObjectProperty	0	4	,tag_guid_flag=0	3d000000	61
+133354	Visibility	EnumProperty	0	8	enum=ESlateVisibility,tag_guid_flag=0	4201000000000000	

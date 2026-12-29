@@ -1,0 +1,14 @@
+stage	condition	native_action	joinbattle_consequence	evidence
+Lock accepted	Outer 141771fe0 receives IsLockIn=true	PS92 path runs, then 141676b60(RoundHandler,PS,0)	Lock does not directly call JoinBattle	141771fe0:72-75
+Waiting lock	RoundHandler+0x1f8=0	141676b60 returns because status is neither 60 nor 50	No all-ready countdown or normal phase progression	141676b60:46,135-137
+Picking all-ready	Status=50; every valid non-spectator human PS with PS+0x22a&8==0 has lock=true	Sets RoundStartTimerCountdown from config or default 5 after mode-specific branches	Native gate before subsequent timer/UI flow	141676b60:138-168,351-377
+Drafting all-ready	Status=60; PS removed from pending +0x2a8/+0x2b0 until count zero	Sets RoundStartTimerCountdown=0 and logs All Draft Player picked. Skipping Timer..	Native gate before subsequent timer/UI flow	141676b60:46-110
+HadServerRevisionCheck initial	InServerRoundStatus=Waiting=0	1417648c0 skips param_3>89 branch	No automatic JoinBattle from initial Waiting response	1417648c0:75-84; had-server-revision-check-properties.tsv
+HadServerRevisionCheck rejoin	InServerRoundStatus>=Activated=90 and additional PC/data guards pass	Shared tail can call 141ae0860(PC,0,0)	Automatic JoinBattle path for applicable activated/rejoin state	1417648c0:75-116; 141771220:60-101
+Draft loading callback	Local flag param_1+0x2b0==1; PC/PS valid; PS non-spectator	14188c710 logs draft.loading.screen and calls 141ae0860(PC,0,0) at 14188c7d6	Demonstrated native caller after loading-screen-related flow	14188c710:15-32
+Other native caller	PC+0x228 valid PS, non-spectator and local captured flag==0	14187bd40 calls JoinBattle at 14187bd8e	Client caller has no lock check; server still enforces lock/skin	14187bd40:13-22
+RPC validation	JoinBattle_Validate vtable+0x10d8 = 140802f70	Always returns true	No RoundStatus admission validation	141ae8200:36-41; rpc-summary.tsv:2
+RPC implementation	14176a600-14176b92a	No read of RoundHandler+0x1f8; first-spawn booleans not consulted	Waiting itself does not reject a manually emitted JoinBattle	Full 14176a600; agent-pawn-class INFORME
+Human spawn guard	PC+0x228 PS valid; PS+0x459==0	Requires PS+0x5dc!=0 and 14178f2c0(PS)!=0	Preview without lock or unknown default skin produces SYS.HeroNotChoosedOrSpawned and no hero spawn	14176a600:263-336
+Spawn continuation	Lock=true and skin nonzero	Uses team PS+0x42a for spawn context and eventually UnitManager.SpawnUnit	Additional table/class/world validity still applies	14176a600:337-361,550-551; 141713f60
+Unresolved UI link	Countdown/timer to exact Blueprint button enable	Last native ranges 141676b60-1416773ba and callers 14188c710-14188c7eb/14187bd40-14187bd98	Do not invent Ready(80) or JoinProcess(85) as sufficient without capture/Blueprint evidence	joinbattle-event-references.tsv; join-caller-entry-references.tsv

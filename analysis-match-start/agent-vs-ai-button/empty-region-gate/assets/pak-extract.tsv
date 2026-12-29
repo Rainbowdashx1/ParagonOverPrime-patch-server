@@ -1,0 +1,11 @@
+pak_version	11
+index_offset	12745339699
+index_size	4304576
+index_sha1_match	true
+mount_point	../../../
+declared_file_count	135882
+directory_sha1_match	true
+entry	3969420	MatchMakingRegionGroup.uasset	12774	a306d6628fa78273933983c175be546b24e1932d2b2b179205c07b0db54ab9f3
+entry	3969448	MatchMakingRegionGroup.uexp	16114	a53a2ce4b08ccaf39906f9b576ff3640dd238c6b842d71f3a86629f11e760523
+entry	3969472	MatchMakingRegionSlot.uasset	11134	b6da056d1ab6fa9f8c2c571224386161b6dbc27c30978035eeabf12ddf7ece70
+entry	3969500	MatchMakingRegionSlot.uexp	14699	a31a19d1f183c5323a297b485dec712743f92254a7062e003de840ebef7a2e5f

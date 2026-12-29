@@ -1,0 +1,5 @@
+check	result	evidence
+round_teams_parse	pass	version=1 one explicit GUID team=1
+seed_baseline	pass	UCRT seed=0 skip=0 first rand=38
+unreal_cli_startup	pass	bind=127.0.0.1:0 accepted all candidate arguments
+zero_bots	pass	startup logged configured=1 zero_bots=true

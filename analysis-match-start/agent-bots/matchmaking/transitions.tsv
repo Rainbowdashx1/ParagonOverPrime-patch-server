@@ -1,0 +1,19 @@
+state	trigger	native_action	next_state	integration_rule	evidence
+IDLE	valid mm_request VS_AI	Client has already requested matchmaking	SEARCHING	Create generation; intercept before auto-join template	1414ebb60 -> 1414fb5c0
+SEARCHING	mm_request_extend_region	Preference notification; no callback	SEARCHING	No ACK required	1414fb5c0:229; 1414fb4e0
+SEARCHING	mm_is_extend_region.extend	Update extension preference/UI when applicable	SEARCHING	Optional; not required to accept	141507050:3677-3735
+SEARCHING	mm_num_in_queue	Update queue counters and event code 5	SEARCHING	Optional progress only	141507050:3098-3182
+SEARCHING	mm_matched object	IsWaitingOthers=1; counters=0; wait_time stored; wait timer starts; event code 1	WAIT_ACCEPT	Send matched and arm wait_time deadline	141507050:2757-3077
+WAIT_ACCEPT	OnMatched_BP	Native delegate reaches accept/deny widget	WAIT_ACCEPT	Last verified UI callback before user choice	141507050:3076-3077; game-strings AcceptMatchMakingQueue/OnMatched_BP
+WAIT_ACCEPT	AcceptMatchMakingQueue	0x141a04910 closes animations and emits mm_accept	ACCEPTED on server receipt	Server must receive real notification; no local start in handler	141a04910:14-20
+WAIT_ACCEPT	DenyMatchMakingQueue	0x141a083a0 closes animations and emits mm_decline	CLOSED on server receipt	Invalidate generation; original final server notification undetermined	141a083a0:22-44
+WAIT_ACCEPT	mm_update	Update accepted/declined and event code 2	WAIT_ACCEPT or ACCEPTED	Progress only; never treat as accept or start	141507050:3192-3306
+WAIT_ACCEPT	wait_time deadline	No native accept ACK; mm_timeout performs cleanup	CLOSED	Send mm_timeout and reject late accept	141507050:2694-2740
+WAIT_ACCEPT	mm_timeout	0x1414d6170 clears searching/waiting/starting; event code 7	CLOSED	Server timeout notification	141507050:2703-2740; 1414d6170
+ANY_PENDING	mm_remove	Client cancellation notification	IDLE	Invalidate generation; no force_join	1414ec180; 1414e8c40
+ACCEPTED	MATCH_READY plus accepted current connection	No native automatic travel in mm_accept handler	TRAVEL_SENT after force_join	External match coordinator gate; no shared-match policy here	141a04910 contains no travel
+ANY	match with force_join	0x141507050 calls cleanup before lobby travel processing	TRAVEL_SENT	Only after accept and MATCH_READY in valid integration	141507050:3351-3358; 1414d6170
+TRAVEL_SENT	force_join ip/port/match_type	0x14155fd20/0x14155c1b0 builds ip:port and loading	Post-travel draft	No mm_matched/mm_accept gate found in travel function	14155c1b0; 141526d30
+POST_TRAVEL	SelectHero RPC	0x141771fe0 validates hero/PS/round rules and updates PS	Draft preview or locked	Require non-spectator and not already locked	141aeac70; 141771fe0
+POST_TRAVEL	SelectHeroSkin RPC	0x141771f30 updates selected skin	Draft skin selected	Optional explicit skin after lock-in	141aead40; 141771f30
+POST_TRAVEL	JoinBattle/spawn	0x14176a600 requires bIsHeroLockIn and valid skin	Character spawn	No hero spawn without real lock-in	agent-pawn-class/INFORME.md:61-75

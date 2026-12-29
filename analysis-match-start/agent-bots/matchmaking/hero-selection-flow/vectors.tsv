@@ -1,0 +1,16 @@
+vector	preconditions	input	expected_demonstrated_result	evidence
+V1_missing_roundhandler	Valid PC/PS but GameState+0x280=0	SelectHero157 any HeroID	Reject before ban/duplicate/PS92	1416744e0; 141771fe0:23
+V2_preview	Valid RoundHandler/GameState/PS; non-spectator; unlocked; HeroID not banned/duplicate	SelectHero157 HeroID=1002 IsLockIn=false	PS92 HeroID=1002 lock=false; skin preserved; no 141676b60 lock event	141771fe0; 1417aa360
+V3_lock_picking	V2 preconditions; RoundStatus=50; PlayerArray initialized	SelectHero157 HeroID=1002 IsLockIn=true	PS92 HeroID=1002 lock=true and mapped default skin; then all-human readiness check	141771fe0; 1417aa360; 141676b60
+V4_explicit_skin	Valid non-spectator PS; SkinID nonzero	SelectHeroSkin158 HeroSkinID=1002006 after V3	PS91 writes 1002006 and broadcasts skin delegate; explicit skin replaces lock default	141771f30; 1417aa2c0; default-hero-setter-chain
+V5_combined90	Direct PS90 receipt, independent of RPC157/158	SetSelectedHeroAndHeroSkin90 HeroID=1002 SkinID=1002006	Fields HeroID=1002 SkinID=1002006 lock=true; no default lookup/delegates; not handler-equivalent	141af51d0; 1417aa050
+V6_duplicate_same_team	Non-ranked; another valid PS same team has selected/preselected same HeroID	SelectHero157 duplicate HeroID	Reject without PS92	141769530:42-83
+V7_duplicate_ranked	MatchingType=7; another valid PS any team has same HeroID	SelectHero157 duplicate HeroID	Reject without PS92	141769530:84-129
+V8_spectator	PS+0x459=1	SelectHero157 or SelectHeroSkin158 nonzero ID	Reject without corresponding PS92/PS91	141771fe0:54-55; 141771f30:32-34
+V9_prior_lock	PS+0x5dc=1	SelectHero157 another nonzero HeroID	Reject without PS92; SelectHeroSkin158 remains separately allowed	141771fe0; 1417aa070; 141771f30
+V10_zero_ids	Otherwise valid context	SelectHero157 HeroID=0 or SelectHeroSkin158 SkinID=0	Reject without corresponding RPC	141771fe0:23; 141771f30:16; 1417aa2b0
+V11_unknown_nonzero_hero	Nonzero ID not banned/duplicate but absent from default-skin map	SelectHero157 IsLockIn=true	Admission can emit PS92; default lookup yields zero and later human spawn fails skin guard	14152fe20; 14176a600
+V12_join_without_lock	Valid PC/PS non-spectator; PS+0x5dc=0	JoinBattle122(FromRespawn=false,InReConnected=false)	No hero spawn; SYS.HeroNotChoosedOrSpawned	14176a600:271-319
+V13_waiting_lock	Valid selection context; RoundStatus=0	SelectHero157 IsLockIn=true	PS92/write can occur; 141676b60 produces no all-ready countdown	141771fe0; 141676b60:135-137
+V14_waiting_manual_join	V13 then explicit JoinBattle122 with lock=true and nonzero skin	JoinBattle122(FromRespawn=false,InReConnected=false)	No RoundStatus rejection in RPC; continuation depends on table/class/world validity	141ae8200; 14176a600
+V15_initial_had_waiting	HadServerRevisionCheck InServerRoundStatus=0	Client receive 1417648c0	No automatic JoinBattle branch; later lock/phase flow still required	1417648c0:75-84

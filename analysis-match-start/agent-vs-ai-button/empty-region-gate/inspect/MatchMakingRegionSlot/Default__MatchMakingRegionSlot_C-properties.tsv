@@ -1,0 +1,14 @@
+offset	name	type	size	value	object_index	extra
+3524	UberGraphFrame	StructProperty	8	8000000000000000		struct=PointerToUberGraphFrame,guid=00000000000000000000000000000000
+3581	PingColor_over_201	StructProperty	114			struct=SlateColor,guid=00000000000000000000000000000000
+3744	PingColor_over_101	StructProperty	114			struct=SlateColor,guid=00000000000000000000000000000000
+3907	PingColor_over_32	StructProperty	114			struct=SlateColor,guid=00000000000000000000000000000000
+4070	PingColor_less_31	StructProperty	114			struct=SlateColor,guid=00000000000000000000000000000000
+4233	ClickUpSound	ObjectProperty	4	buttonclick_01_cue (SoundCue)	-57	
+4262	HoverSound	ObjectProperty	4	overroll_01_cue (SoundCue)	-58	
+4291	ButtonStateImages	StructProperty	1977			struct=ButtonStateImages,guid=00000000000000000000000000000000
+6317	FButtonStateColors	StructProperty	528			struct=ButtonStateColors,guid=00000000000000000000000000000000
+6894	bSelectOnParentPanel	BoolProperty	0			tag_value=1
+6920	bHasScriptImplementedTick	BoolProperty	0			tag_value=0
+6946	bHasScriptImplementedPaint	BoolProperty	0			tag_value=0
+metadata	property_count	12	remaining_bytes	0

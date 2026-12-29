@@ -1,0 +1,10 @@
+index	class	super	template	outer	name	serial_size	serial_offset
+0	-16	0	-29	4	ExecuteUbergraph_OP_BattleGameModeBP	407	8155
+1	-16	-30	-29	4	ReceiveBeginPlay	58	8562
+2	-16	-31	-29	4	K2_PostLogin	143	8620
+3	-19	-10	-15	0	OP_BattleGameModeBP_C	266	8763
+4	4	0	-36	0	Default__OP_BattleGameModeBP_C	239	9029
+5	-21	0	-33	4	InheritableComponentHandler	12	9268
+6	-24	0	-94	4	DefaultSceneRoot_GEN_VARIABLE	12	9280
+7	-25	0	-96	9	SCS_Node	168	9292
+8	-26	0	-97	4	SimpleConstructionScript	41	9460

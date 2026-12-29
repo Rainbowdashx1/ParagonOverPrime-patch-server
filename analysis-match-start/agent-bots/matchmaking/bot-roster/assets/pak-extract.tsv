@@ -1,0 +1,11 @@
+pak_version	11
+index_offset	12745339699
+index_size	4304576
+index_sha1_match	true
+mount_point	../../../
+declared_file_count	135882
+directory_sha1_match	true
+entry	91748	DefaultGame.ini	6630	68a866caf72a97cd887f72176fbed33801508b7d5e2f6a2f7694eb6fbbc619b6
+entry	91724	DefaultEngine.ini	89319	88bb98c560c21db2cd616943da2c0761cc464d6285d734af97560269cd608327
+entry	2185216	OPDataManagerBP.uasset	22114	e363a506089effc502f6e916a496a2072467f78c783ca80b4d891fbd5d60e9a8
+entry	2185244	OPDataManagerBP.uexp	3912	bda10fa93d580fd14a3751c0c16498054947ac4a9addb453a23aa36aeab2e80e

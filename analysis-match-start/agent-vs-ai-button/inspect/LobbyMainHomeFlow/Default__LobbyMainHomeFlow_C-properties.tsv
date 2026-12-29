@@ -1,0 +1,6 @@
+offset	name	type	size	value	object_index	extra
+1699	UberGraphFrame	StructProperty	8	a800000000000000		struct=PointerToUberGraphFrame,guid=00000000000000000000000000000000
+1756	bIsFocusable	BoolProperty	0			tag_value=1
+1782	bHasScriptImplementedTick	BoolProperty	0			tag_value=0
+1808	bHasScriptImplementedPaint	BoolProperty	0			tag_value=0
+metadata	property_count	4	remaining_bytes	0

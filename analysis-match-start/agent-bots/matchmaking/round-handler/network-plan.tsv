@@ -1,0 +1,18 @@
+step	scope	precondition	action	wire_vector_or_message	status
+1	create	Native AOPGameState construction	Instantiate UOPRoundHandlerComponent named Round Handler with outer GameState; store GS+0x280 and RH+0x118 backlink	No separate ActorChannel or ObjectProperty command	closed
+2	export	GameState2 exists and is mapped before PS actors	Allocate a distinct runtime even component NetGUID; export outer2 + Round Handler	export_round_handler_guid4_outer2 is isolated synthetic example	closed; runtime GUID not fixed
+3	players	Real PC/PS roster exists	Open GameState2 first, then every real PS channel; maintain authoritative PlayerArray/team/spectator/human state	No PlayerArray property bits; player GUIDs come from runtime	closed
+4	map_mode	Local VS_AI profile uses Legacy_NewAgora row7	Initialize GameModeType=3, HeroSelectionType=0 and empty bans	RPC23 carries GameModeType3 at Waiting expiry; HeroSelectionType has no property/RPC25 is unnecessary	closed
+5	initial	Local NetMode==1 profile	Start Waiting0/countdown60 and timer	waiting0_countdown60_content_guid4	closed for stated profile
+6	waiting_expiry	Real roster ready; normal VS_AI path	Emit SyncGameModeType23(VS_AI3), then AllConnected10/countdown5	rpc_sync_game_mode23_vs_ai3_content_guid4; all_connected10_countdown5_content_guid4	closed
+7	all_connected	14168afc0=false for VS_AI3/EHST_None0	Native team/draft initializer emits SyncDraftState21; then SelectDesiredPosition20/countdown20	RPC21 uses actual runtime DraftStateInfo; select_desired20_countdown20_content_guid4	phase closed; full RPC21 codec not generated
+8	desired_wait	Normal expiry	SelectDesiredPositionWaiting25/countdown2	select_desired_waiting25_countdown2_content_guid4	closed
+9	picking	Expiry from25	Enter Picking50/countdown35 and emit BroadcastDefaultSpell15	picking50_countdown35_content_guid4; rpc_default_spell15_content_guid4	closed
+10	selection	Picking50; real PS valid and unlocked	Process actual SelectHero157/SelectHeroSkin158; update authoritative PS and owner responses PS92/PS91	Use prior hero-selection-flow vectors/rules; no invented player NetGUID	closed by prior deliverable
+11	all_human_locked	Every valid non-spectator human has lock=true	Keep Picking50 and set countdown DraftTimer_AllReady=5	picking50_countdown5_all_ready_content_guid4	closed
+12	picking_expiry	Countdown reaches zero	Enter SelectSkin70/countdown20	select_skin70_countdown20_content_guid4	closed
+13	ready	Skin countdown expires	Enter Ready80/countdown3	ready80_countdown3_content_guid4	closed
+14	join_process	Ready expires and RequestEnterSequence has entries	Enter JoinProcess85/countdown0 and wait for queue	join_process85_countdown0_content_guid4	conditional branch closed
+15	activated	Ready expires with no queue, or JoinProcess queue empties	Invoke native helper equivalent 1416883e0(false), then Activated90/countdown0	activated90_countdown0_content_guid4	closed; never direct from lock-in
+16	joinbattle	Client UI/native route sends RPC122	Receive JoinBattle122 on PC; validate real PS, lock and skin; no extra RoundStatus gate in 14176a600	No server->client JoinBattle RPC	transport closed; normal button enable condition remains Blueprint-open
+17	countdown_ticks	Each authoritative timer decrement	Replicate command3 values for visible countdown; phase updates use command4 or combined3+4	round_countdown5_content_guid4 and combined vectors	codec closed; UI end-to-end not run

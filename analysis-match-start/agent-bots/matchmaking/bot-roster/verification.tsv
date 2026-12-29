@@ -1,0 +1,22 @@
+check	status	evidence
+initial_references_script	pass	initial-references.tsv; ghidra-initial-references.log
+selection_decompile	2/2 ok	decompiled-selection/summary.tsv
+spawn1_decompile	4/4 ok	decompiled-spawn1/summary.tsv
+wrappers_decompile	7/7 ok	decompiled-wrappers/summary.tsv
+team_manager_decompile	2/2 ok	decompiled-team-manager/summary.tsv
+bot_rpc_decompile	4/4 ok	decompiled-bot-rpc/summary.tsv
+remaining_spawns_decompile	4/4 ok	decompiled-remaining-spawns/summary.tsv
+custom_start_decompile	3/3 ok	decompiled-custom-start/summary.tsv
+round_original_decompile	3/3 ok	decompiled-round-original/summary.tsv
+player_array_original_decompile	3/3 ok	decompiled-player-array-original/summary.tsv
+pak_primary_index_sha1	pass	assets/pak-extract.tsv:index_sha1_match=true
+pak_full_directory_sha1	pass	assets/pak-extract.tsv:directory_sha1_match=true
+OPDataManagerBP_CDO_parse	128 properties; remaining=0	inspect/OPDataManagerBP/Default__OPDataManagerBP_C-properties.tsv
+PlayerBotDataTable_link	pass	inspect/OPDataManagerBP/Default__OPDataManagerBP_C-properties.tsv: DT_AIPlayer import -5
+production_files_modified	none	Sólo Write/Edit bajo analysis-match-start/agent-bots/matchmaking/bot-roster/
+ui_client_downloads	none	No se ejecutaron
+cargo_tests	not_run	Investigación estática; producción sin cambios
+all_decompile_summaries	41/41 ok	Salida final de awk sobre decompiled-*/summary.tsv
+temporary_binaries	none	Glob sin exe/pdb/class/jar/o/obj
+background_tasks	0	TaskList final
+VS_AI_official_numeric_roster	undetermined	Falta productor runtime/dedicado; no se sustituye por 5v5

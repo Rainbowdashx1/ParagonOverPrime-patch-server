@@ -1,0 +1,123 @@
+kind	from_address	target_address	encoding	query	bytes_or_text
+string	14578b43f	14578b43f	ascii-substring	listen	.rdata
+string	145794774	145794774	ascii-substring	listen	.rdata
+string	1457d0cf4	1457d0cf4	ascii-substring	listen	.rdata
+string	1457d1088	1457d1088	ascii-substring	listen	.rdata
+string	1457d11ba	1457d11ba	ascii-substring	listen	.rdata
+string	144ad1a3c	144ad1a3c	utf16le-substring	listen	.rdata
+string	144b1f30a	144b1f30a	utf16le-substring	listen	.rdata
+string	144b1f370	144b1f370	utf16le-substring	listen	.rdata
+string	144bc8fd0	144bc8fd0	utf16le-substring	listen	.rdata
+string	144f3fea6	144f3fea6	utf16le-substring	listen	.rdata
+string	145167984	145167984	utf16le-substring	listen	.rdata
+string	145304452	145304452	utf16le-substring	listen	.rdata
+string	14535d074	14535d074	utf16le-substring	listen	.rdata
+string	145369908	145369908	utf16le-substring	listen	.rdata
+string	145459850	145459850	utf16le-substring	listen	.rdata
+string	14462afd0	14462afd0	ascii-substring	Listen	.rdata
+string	144aa4bd4	144aa4bd4	ascii-substring	Listen	.rdata
+string	144b62428	144b62428	ascii-substring	Listen	.rdata
+string	144b62452	144b62452	ascii-substring	Listen	.rdata
+string	144b624a8	144b624a8	ascii-substring	Listen	.rdata
+string	144bee348	144bee348	ascii-substring	Listen	.rdata
+string	144c16a7e	144c16a7e	ascii-substring	Listen	.rdata
+string	144c56b9b	144c56b9b	ascii-substring	Listen	.rdata
+string	144c56e15	144c56e15	ascii-substring	Listen	.rdata
+string	144c586d0	144c586d0	ascii-substring	Listen	.rdata
+string	144c586f3	144c586f3	ascii-substring	Listen	.rdata
+string	144cb399d	144cb399d	ascii-substring	Listen	.rdata
+string	14518659a	14518659a	ascii-substring	Listen	.rdata
+string	1451865d0	1451865d0	ascii-substring	Listen	.rdata
+string	1451867ec	1451867ec	ascii-substring	Listen	.rdata
+string	14518680c	14518680c	ascii-substring	Listen	.rdata
+string	1454970c8	1454970c8	ascii-substring	Listen	.rdata
+string	1454b7a68	1454b7a68	ascii-substring	Listen	.rdata
+string	1454b7a98	1454b7a98	ascii-substring	Listen	.rdata
+string	1454df88a	1454df88a	ascii-substring	Listen	.rdata
+string	1454eeef8	1454eeef8	ascii-substring	Listen	.rdata
+string	1454f5356	1454f5356	ascii-substring	Listen	.rdata
+string	1454f589a	1454f589a	ascii-substring	Listen	.rdata
+string	1454f60d1	1454f60d1	ascii-substring	Listen	.rdata
+string	14558619e	14558619e	ascii-substring	Listen	.rdata
+string	1455addb2	1455addb2	ascii-substring	Listen	.rdata
+string	1455addda	1455addda	ascii-substring	Listen	.rdata
+string	1455ae8b8	1455ae8b8	ascii-substring	Listen	.rdata
+string	1455ae8e0	1455ae8e0	ascii-substring	Listen	.rdata
+string	1455f67f7	1455f67f7	ascii-substring	Listen	.rdata
+string	14569e376	14569e376	ascii-substring	Listen	.rdata
+string	1456a4056	1456a4056	ascii-substring	Listen	.rdata
+string	1456a407e	1456a407e	ascii-substring	Listen	.rdata
+string	1456a4190	1456a4190	ascii-substring	Listen	.rdata
+string	1456a4248	1456a4248	ascii-substring	Listen	.rdata
+string	1456a431d	1456a431d	ascii-substring	Listen	.rdata
+string	1456a432a	1456a432a	ascii-substring	Listen	.rdata
+string	1456a4422	1456a4422	ascii-substring	Listen	.rdata
+string	1456a44aa	1456a44aa	ascii-substring	Listen	.rdata
+string	1456a47b0	1456a47b0	ascii-substring	Listen	.rdata
+string	1456a47c8	1456a47c8	ascii-substring	Listen	.rdata
+string	1456d5f27	1456d5f27	ascii-substring	Listen	.rdata
+string	1456d7de1	1456d7de1	ascii-substring	Listen	.rdata
+string	1456d7e08	1456d7e08	ascii-substring	Listen	.rdata
+string	1456d7e30	1456d7e30	ascii-substring	Listen	.rdata
+string	145d25bed	145d25bed	ascii-substring	Listen	.rdata
+string	14462d4aa	14462d4aa	utf16le-substring	Listen	.rdata
+string	144ad886e	144ad886e	utf16le-substring	Listen	.rdata
+string	144b623fa	144b623fa	utf16le-substring	Listen	.rdata
+string	144c962ba	144c962ba	utf16le-substring	Listen	.rdata
+string	14516792e	14516792e	utf16le-substring	Listen	.rdata
+string	14530448c	14530448c	utf16le-substring	Listen	.rdata
+string	14535d126	14535d126	utf16le-substring	Listen	.rdata
+string	1453699b6	1453699b6	utf16le-substring	Listen	.rdata
+string	1453efd38	1453efd38	utf16le-substring	Listen	.rdata
+string	145459770	145459770	utf16le-substring	Listen	.rdata
+string	145659cc0	145659cc0	utf16le-substring	Listen	.rdata
+string	145659d4e	145659d4e	utf16le-substring	Listen	.rdata
+string	145659e48	145659e48	utf16le-substring	Listen	.rdata
+string	14569ada4	14569ada4	utf16le-substring	Listen	.rdata
+string	14569f34a	14569f34a	utf16le-substring	Listen	.rdata
+string	1456a2da2	1456a2da2	utf16le-substring	Listen	.rdata
+string	1456a37fc	1456a37fc	utf16le-substring	Listen	.rdata
+string	1456a3e84	1456a3e84	utf16le-substring	Listen	.rdata
+string	1456c05c6	1456c05c6	utf16le-substring	Listen	.rdata
+string	1456d8082	1456d8082	utf16le-substring	Listen	.rdata
+string	146063509	146063509	ascii-substring	Listen	.data
+string	14606353b	14606353b	ascii-substring	Listen	.data
+rip	141a4c965	144bee348	ascii-substring:Listen		4C 8D 05 DC 19 1A 03
+rip	141a4c966	144bee348	ascii-substring:Listen		8D 05 DC 19 1A 03
+rip	143a032b1	145459850	utf16le-substring:listen		48 8D 15 98 65 A5 01
+rip	143a032b2	145459850	utf16le-substring:listen		8D 15 98 65 A5 01
+rip	143a0f79c	145459770	utf16le-substring:Listen		48 8D 15 CD 9F A4 01
+rip	143a0f79d	145459770	utf16le-substring:Listen		8D 15 CD 9F A4 01
+rip	143a0f861	145459770	utf16le-substring:Listen		48 8D 15 08 9F A4 01
+rip	143a0f862	145459770	utf16le-substring:Listen		8D 15 08 9F A4 01
+rip	143a0f88d	145459770	utf16le-substring:Listen		48 8D 15 DC 9E A4 01
+rip	143a0f88e	145459770	utf16le-substring:Listen		8D 15 DC 9E A4 01
+rip	143a1728a	145459770	utf16le-substring:Listen		48 8D 15 DF 24 A4 01
+rip	143a1728b	145459770	utf16le-substring:Listen		8D 15 DF 24 A4 01
+rip	143a1cce6	145459770	utf16le-substring:Listen		48 8D 15 83 CA A3 01
+rip	143a1cce7	145459770	utf16le-substring:Listen		8D 15 83 CA A3 01
+rip	143a1cd1d	145459770	utf16le-substring:Listen		48 8D 15 4C CA A3 01
+rip	143a1cd1e	145459770	utf16le-substring:Listen		8D 15 4C CA A3 01
+rip	143a67785	145459850	utf16le-substring:listen		48 8D 15 C4 20 9F 01
+rip	143a67786	145459850	utf16le-substring:listen		8D 15 C4 20 9F 01
+rip	143a6781b	145459850	utf16le-substring:listen		48 8D 15 2E 20 9F 01
+rip	143a6781c	145459850	utf16le-substring:listen		8D 15 2E 20 9F 01
+rip	143c9e711	145659e48	utf16le-substring:Listen		4C 8D 05 30 B7 9B 01
+rip	143c9e712	145659e48	utf16le-substring:Listen		8D 05 30 B7 9B 01
+pointer	14462aed8	14462afd0	ascii-substring:Listen		D0 AF 62 44 01 00 00 00
+pointer	145184cd8	1451865d0	ascii-substring:Listen		D0 65 18 45 01 00 00 00
+pointer	145188480	1451865d0	ascii-substring:Listen		D0 65 18 45 01 00 00 00
+pointer	145496f80	1454970c8	ascii-substring:Listen		C8 70 49 45 01 00 00 00
+pointer	1454b6058	1454b7a68	ascii-substring:Listen		68 7A 4B 45 01 00 00 00
+pointer	1454b6080	1454b7a98	ascii-substring:Listen		98 7A 4B 45 01 00 00 00
+pointer	1454eee40	1454eeef8	ascii-substring:Listen		F8 EE 4E 45 01 00 00 00
+pointer	1456a40f0	1456a4190	ascii-substring:Listen		90 41 6A 45 01 00 00 00
+pointer	1456a4120	1456a4190	ascii-substring:Listen		90 41 6A 45 01 00 00 00
+pointer	1456a41d8	1456a4248	ascii-substring:Listen		48 42 6A 45 01 00 00 00
+pointer	1456a4208	1456a4248	ascii-substring:Listen		48 42 6A 45 01 00 00 00
+pointer	1456a4630	1456a47b0	ascii-substring:Listen		B0 47 6A 45 01 00 00 00
+pointer	1456a4668	1456a47c8	ascii-substring:Listen		C8 47 6A 45 01 00 00 00
+pointer	1456a4698	1456a47c8	ascii-substring:Listen		C8 47 6A 45 01 00 00 00
+pointer	1457d0a68	1457d1088	ascii-substring:listen		88 10 7D 45 01 00 00 00
+pointer	145e2c5b0	1451865d0	ascii-substring:Listen		D0 65 18 45 01 00 00 00
+pointer	145f19608	145794774	ascii-substring:listen		74 47 79 45 01 00 00 00

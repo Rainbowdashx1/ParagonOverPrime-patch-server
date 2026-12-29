@@ -1,0 +1,7 @@
+address	encoding	value
+144f3e608	ascii	U
+144f3e608	utf16le	Unknown code token %02X
+144f3e3c8	ascii	S
+144f3e3c8	utf16le	Script call stack:\n
+144f3e400	ascii	S
+144f3e400	utf16le	Script call stack: [Empty] (FFrame::GetStackTrace() called from native code)

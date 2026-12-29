@@ -1,0 +1,13 @@
+parameter	value	required	purpose
+Protocol	oneway	yes	Native unsolicited-packet label; party parser also dispatches by root keys
+party_info	[]	yes	Root array key that enters 0x14150d5d0 and publishes party update
+party_guid	-1	yes	Native no-party sentinel consumed by HasParty and OnPartyClientDataEventFired
+party_region	Local	yes for this session	Region already present in the supplied capture
+emission	One push after lobby_response for a fresh local no-party session	Recommended	Initializes PartyInfo and refreshes the bottom bar; a push while VS_AI is open exercises the live refresh path
+precondition	No real authoritative party exists	Required	Do not replace a real party or its readiness/waiting state with -1
+expected_party_state	guid=-1; members=[]; HasParty=false	Native result	Enters the existing no-party policy
+expected_refresh	OnPartyClientDataEventFired event 0 accepted	Native result	Emits boolean event 0, resets ButtonState=0, writes button+0x301=1 and calls Show_LobbyPlayButton
+expected_button	Bind_BTN_Start state=0; button+0x301=1; enabled input=true	Native/UMG result under Play, zero penalty and idle matchmaking	Enable the visible VS_AI route without synthesizing a click
+expected_start_marker	mm_request matchingType="3", map="LV_Agolith_P", num_players=5; then mm_request_extend_region	After real click	Request-stage evidence only
+binary_patch	none	Not applicable	No executable or production file was modified
+bots_or_ids	none	Required by scope	No bots, match IDs, user IDs or party IDs are fabricated

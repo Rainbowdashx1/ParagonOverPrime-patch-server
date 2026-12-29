@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "mode": "unlock_collection_heroes",
+  "policy": "local_collection_disabled_filter_only",
+  "deployed": false,
+  "client_executed": false,
+  "visual_validation": false,
+  "base": {
+    "path": "server/target/agent-runtime-probe-integration/ParagonClient-Win64-Shipping-runtime-probe.exe",
+    "sha256": "52adeea141cee11a099ac10994e647dd34b0bd397fe4b72ec6e83bd6873782c4",
+    "length": 107014536,
+    "sections": 10
+  },
+  "candidate": {
+    "path": "server/target/agent-collection-unlock/ParagonClient-Win64-Shipping-collection-unlocked.exe",
+    "sha256": "8c82db7bbe592ef4010619da9683b377eddd4bf4dd1c42ab2768ff6853d8c154",
+    "length": 107014536,
+    "sections": 10
+  },
+  "source": {
+    "path": "server/src/bin/patch_client.rs",
+    "sha256": "2ea3d53b2f29e7c4dca6fb20dd4b92d29a37cbfd410848cda83548e10f453abf",
+    "flag": "--unlock-collection-heroes"
+  },
+  "site": {
+    "function": "FUN_14197f830",
+    "call_va": "0x14197fb94",
+    "call_target": "0x1414ede60 IsHeroDisabled",
+    "call_bytes_preserved": "e8c7e2b6ff",
+    "test_va": "0x14197fb99",
+    "test_bytes_preserved": "84c0",
+    "branch_va": "0x14197fb9b",
+    "branch_raw_offset": "0x197f19b",
+    "original_bytes": "0f858a010000",
+    "patched_bytes": "909090909090",
+    "original_conditional_target": "0x14197fd2b",
+    "fallthrough_va": "0x14197fba1",
+    "supplied_raw_offset_checked": "0x197f79b",
+    "supplied_raw_offset_bytes": "7406e87e4532",
+    "raw_mapping_correction": "VA 0x14197fb9b maps to raw 0x197f19b; the supplied 0x197f79b does not contain the JNZ"
+  },
+  "diff": {
+    "changed_positions": 6,
+    "ranges": 1,
+    "positions": [
+      {"raw": "0x197f19b", "before": "0x0f", "after": "0x90"},
+      {"raw": "0x197f19c", "before": "0x85", "after": "0x90"},
+      {"raw": "0x197f19d", "before": "0x8a", "after": "0x90"},
+      {"raw": "0x197f19e", "before": "0x01", "after": "0x90"},
+      {"raw": "0x197f19f", "before": "0x00", "after": "0x90"},
+      {"raw": "0x197f1a0", "before": "0x00", "after": "0x90"}
+    ],
+    "independent_cmp_one_based_positions": [26735004, 26735005, 26735006, 26735007, 26735008, 26735009],
+    "all_other_bytes_preserved": true
+  },
+  "preservation": {
+    "is_hero_disabled_call": true,
+    "test_al_al": true,
+    "overview_filter": true,
+    "role_filter": true,
+    "category_filter": true,
+    "sell_type_filter": true,
+    "is_hero_banned_call_and_slot_state": true,
+    "other_branches_to_0x14197fd2b": true,
+    "product_client_data": true,
+    "global_is_hero_disabled": true,
+    "oprev": true,
+    "oplog": true,
+    "existing_stubs": true,
+    "new_sections": false,
+    "oplist_present": false,
+    "population_probe_used": false
+  },
+  "generation": {
+    "working_directory": "C:/Users/Pablo/overprime-revival/server",
+    "build_command": "cargo build --offline --bin patch_client --target-dir target/agent-collection-unlock/cargo-target",
+    "command": "target/agent-collection-unlock/cargo-target/debug/patch_client.exe --input target/agent-runtime-probe-integration/ParagonClient-Win64-Shipping-runtime-probe.exe --output target/agent-collection-unlock/ParagonClient-Win64-Shipping-collection-unlocked.exe --unlock-collection-heroes"
+  },
+  "validation": {
+    "rustfmt": "passed",
+    "cargo_fmt_check": "passed",
+    "cargo_check_offline": "passed",
+    "cargo_test_offline": "passed; 0 unit tests",
+    "cargo_build_offline": "passed",
+    "binary_diff": "passed; exactly six changed positions in one range",
+    "ghidra": {
+      "import": "temporary project, no autoanalysis",
+      "process": "-noanalysis -readOnly",
+      "script": "analysis-lobby-data/agent-collection-unlock/ValidateCollectionUnlock.java",
+      "disassembly": "analysis-lobby-data/agent-collection-unlock/ghidra-unlock-disassembly.tsv",
+      "summary": "analysis-lobby-data/agent-collection-unlock/ghidra-unlock-summary.tsv",
+      "result": "ok; six NOPs, unconditional fallthrough to 0x14197fba1 for either AL value, call/test/Category preserved, .oprev/.oplog present and .oplist absent"
+    },
+    "negative_cli": [
+      "wrong base SHA585d9ccb... rejected without output",
+      "already-applied six NOPs rejected without output",
+      "input==output rejected without changing candidate",
+      "--update-collection-population-probe rejected without output",
+      "--skip-onboarding rejected without output",
+      "--guest rejected without output"
+    ]
+  },
+  "limits": [
+    "Local collection policy only; this is not official product activation and adds no JSON or network contract.",
+    "Overview, role, Category, Sell_Type and other native filters can still reject entries.",
+    "Static validation does not establish that all 41 heroes will be visible or selectable in the UI.",
+    "The orchestrator must deploy with backup; no deployment or UI execution was performed here."
+  ]
+}

@@ -1,0 +1,9 @@
+case	input_PlayerArray_order	team1_for_RPC21	team2_for_RPC21	bot_completion	all_locked_None0	scope
+one_human_team1_no_bots	H(team1)	[H]	[]	none	last_human_lock->countdown5	control degenerado; no roster oficial
+one_human_team2_no_bots	H(team2)	[]	[H]	none	last_human_lock->countdown5	control degenerado; no roster oficial
+H_humans_no_bots	H1..Hn	in-order team1 subset	in-order team2 subset	none	wait until every valid human locked	prueba de ausencia de relleno
+H_humans_plus_runtime_bots	P=[H...,B...]	in-order team1 subset of P	in-order team2 subset of P	none	bots ignored; last human lock->countdown5	fórmula exacta; B es runtime
+team0_or_team5	P con PS team0/5	excluded	excluded	none	team5 spectator ignored	TeamNum fuera de DraftState inicial
+inactive_PS	PS con bit0x20	no AddPlayerState	no AddPlayerState	none	no entra	alta suprimida por 0x14360fda0
+custom_room_bots	P previo; B1 sala; B2 sala	P+B1+B2 filtrado team1	P+B1+B2 filtrado team2	created by 0x14145da20 in custom5	no usado como prueba VS_AI	sólo custom; orden sujeto a BeginPlay
+one_human_plus_4_plus_5	no determinado	no determinado	no determinado	no probado	no probado	no generar: sería roster supuesto

@@ -1,0 +1,11 @@
+address	value	block	preview
+144e427e0	0x144e3c0a8	.rdata	SyncDraftTradeInfo
+144e427e8	0x141bc0600	.text	
+144e427f0	0x144e3c0f0	.rdata	SyncGameModeType
+144e427f8	0x141bc0710	.text	
+144e42800	0x144e3c108	.rdata	SyncPreBanState
+144e42808	0x141bc0790	.text	
+144e42810	0x144e3c148	.rdata	SyncServerBannedHeroList
+144e42818	0x141bc0910	.text	
+144e42820	0x4b746e6572727543		
+144e42828	0x7965		

@@ -1,0 +1,7 @@
+offset	name	type	size	value	object_index	extra
+288	ButtonSpacing	FloatProperty	4	00004243		
+317	PreviewSlotNum	ByteProperty	1	05		enum=None
+351	DraftSkinSelectButtonClass	ObjectProperty	4	DraftSkinSelectButton_C (WidgetBlueprintGeneratedClass)	-33	
+380	bHasScriptImplementedTick	BoolProperty	0			tag_value=0
+406	bHasScriptImplementedPaint	BoolProperty	0			tag_value=0
+metadata	property_count	5	remaining_bytes	0

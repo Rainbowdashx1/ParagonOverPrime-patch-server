@@ -1,0 +1,18 @@
+metadata	inherited	0
+metadata	super_index	0
+metadata	function_count	0
+metadata	property_count	4
+property_path	depth	start	type	name	inherited	array_dim	element_size	flags	rep_notify_offset	rep_notify	extra	fixed_type_data	fixed_end
+0	0	24	IntProperty	EntryPoint	0x00000001	1	4	0x0000000000000094	0	None	0		71
+1	0	71	ObjectProperty	K2Node_Event_NewPlayer	0x00000001	1	8	0x0000000000000000	0	None	0	e9 ff ff ff	122
+2	0	122	BoolProperty	CallFunc_IsDedicatedServer_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	175
+3	0	175	BoolProperty	CallFunc_IsDedicatedServer_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	228
+metadata	properties_end	228
+metadata	logical_script_size	127
+metadata	stored_script_size	159
+metadata	script_start	236
+metadata	script_end	395
+metadata	tail_size	12
+metadata	tail_hex	01 80 00 00 00 00 00 00 00 00 00 00
+metadata	script_prefix_hex	4e 00 01 00 00 00 23 00 00 00 00 00 00 00 01 00 00 00 46 e2 ff ff ff 16 14 00 01 00 00 00 0e 00
+metadata	script_suffix_hex	00 00 00 01 00 00 00 0e 00 00 00 00 00 00 00 01 00 00 00 06 7c 00 00 00 06 0a 00 00 00 04 0b 53

@@ -1,0 +1,22 @@
+check	result	evidence
+old_version_1_teams_only	PASS	zero bots; UDP_ZERO draft two humans
+optional_two_bot_config	PASS	two valid catalog entries; UDP_BOTS
+catalog_skin_hero_mismatch_rejected	PASS	CONFIG catalog_rejection=true
+net_text_empty_and_from_string_roundtrip	PASS	CONFIG net_text_roundtrip=true
+two_peers_two_bots_draft	PASS	exact initial_vs_ai_draft_state_from_roster result on both peers
+player_states_before_draft	PASS	opens 22/24/26/28 precede RPC21 on both peers
+previous_player_infos_bots	PASS	four entries; bot PS24/28 and nonempty names
+post_initial_retransmit_ack	PASS	dropped open22 retransmitted and acknowledged
+two_peers_zero_bots	PASS	old file; exact two-human draft; two PreviousPlayerInfos
+zero_bot_moba_open	PASS	false
+inventory_skill_movement_compile	PASS	game.rs routes retained; cargo test/build
+cargo_fmt	PASS	cargo fmt --all -- --check
+cargo_test_offline	PASS_0_tests	cargo test --offline --target-dir target/bot-integration-final-build
+cargo_build_offline	PASS	cargo build --offline --target-dir target/bot-integration-final-build
+temporary_files_removed	PASS	no server/target/bot-integration* entries
+temporary_processes_removed	PASS	only pre-existing service processes remain
+deployment	NOT_RUN	prohibited by task
+client_ui	NOT_RUN	prohibited by task
+visual_draft	PENDING	requires orchestrator deployment and user validation
+bot_pawn_ai_combat	NOT_IMPLEMENTED	separate gameplay work
+custom_private_room_bots	NOT_IMPLEMENTED	this phase covers VS_AI runtime

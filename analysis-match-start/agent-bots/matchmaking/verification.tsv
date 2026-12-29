@@ -1,0 +1,14 @@
+check	result	evidence
+initial_references	pass	initial-references.tsv; accept/deny/cancel and reflected UI targets found
+accept_deny_decompile	pass	decompiled-accept-deny/summary.tsv; 3/3 ok
+queue_api_decompile	pass	decompiled-queue-api/summary.tsv; 6/6 ok; identified static class getters, not used as state handlers
+timers_extend_decompile	pass	decompiled-timers-extend/summary.tsv; 4/4 ok
+quick_project_lock	blocked_then_replaced	ghidra-timers-extend.log; repeated readOnly on Parallel in ghidra-timers-extend-parallel.log
+hero_rpc_decompile	pass	decompiled-hero-rpc/summary.tsv; 2/2 ok
+hero_rpc_reflection	pass	hero-rpc-parameter-pointers.tsv; hero-rpc-property-descriptors.tsv; HeroID, IsLockIn, HeroSkinID confirmed
+sequence_json	pass	probe-results.tsv:1-5; parsed with server json.rs
+transition_order	pass	probe-results.tsv:4; matched < real_accept < MATCH_READY < force_join
+tsv_shapes	pass	probe-results.tsv:6; all rows have declared column counts
+production_untouched	pass	No production file edited in this task
+probe_cleanup	pass	server/target/matchmaking-offline-probe source/exe/PDB removed; no probe artifacts remain
+ui_downloads	not_run	No UI, network probe or download used

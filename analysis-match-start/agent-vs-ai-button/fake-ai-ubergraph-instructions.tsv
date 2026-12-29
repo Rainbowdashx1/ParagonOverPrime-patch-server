@@ -1,0 +1,16 @@
+index	stored_offset	logical_offset	end_stored	end_logical	opcode	mnemonic	depth	detail
+0	0	0	18	10	0x4e	ComputedJump	0	
+1	1	1	18	10	0x00	LocalVariable	1	path=[EntryPoint] owner=1:export0:ExecuteUbergraph_Play_SubFlow_Fake_AI
+2	18	10	23	15	0x06	Jump	0	target_logical=47
+3	23	15	59	47	0x19	Context	0	skip_stored=10 result=path=[] owner=0:null
+4	24	16	41	25	0x01	InstanceVariable	1	path=[Party_Lobby] owner=6:export5:Play_SubFlow_Fake_AI_2_C
+5	53	37	59	47	0x1c	FinalFunction	1	function=-25:import24:UpdatePartyMemberInfo
+6	58	46	59	47	0x16	EndFunctionParms	2	
+7	59	47	61	49	0x04	Return	0	
+8	60	48	61	49	0x0b	Nothing	1	
+9	61	49	62	50	0x53	EndOfScript	0	
+summary	stored_consumed	62
+summary	logical_consumed	50
+summary	expected_stored	62
+summary	expected_logical	50
+summary	root_count	5

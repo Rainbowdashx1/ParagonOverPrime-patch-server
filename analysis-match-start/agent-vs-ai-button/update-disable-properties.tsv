@@ -1,0 +1,22 @@
+metadata	inherited	0
+metadata	super_index	0
+metadata	function_count	0
+metadata	property_count	6
+property_path	depth	start	type	name	inherited	array_dim	element_size	flags	rep_notify_offset	rep_notify	extra	fixed_type_data	fixed_end
+0	0	24	EnumProperty	HomeFlowType	0x00000001	1	1	0x0000000000000005	0	None	0	b5 ff ff ff	75
+0.underlying	1	75	ByteProperty	UnderlyingType	0x00000001	1	1	0x0000000000000000	0	None	0	00 00 00 00	126
+1	0	126	ObjectProperty	CallFunc_TryGetLobbyMenu_ReturnValue	0x00000001	1	8	0x0000000000080000	0	None	0	ea ff ff ff	177
+2	0	177	ObjectProperty	CallFunc_GetPartyClientData_ReturnValue	0x00000001	1	8	0x0000000000000000	0	None	0	e2 ff ff ff	228
+3	0	228	EnumProperty	CallFunc_GetNextLobbyFlowType_ReturnValue	0x00000001	1	1	0x0000000000000002	0	None	0	b5 ff ff ff	279
+3.underlying	1	279	ByteProperty	UnderlyingType	0x00000001	1	1	0x0000000000000000	0	None	0	00 00 00 00	330
+4	0	330	BoolProperty	CallFunc_HasParty_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	383
+5	0	383	BoolProperty	CallFunc_EqualEqual_ByteByte_ReturnValue	0x00000001	1	1	0x0000000000000000	0	None	0	01 00 01 ff 01 01	436
+metadata	properties_end	436
+metadata	logical_script_size	328
+metadata	stored_script_size	448
+metadata	script_start	444
+metadata	script_end	892
+metadata	tail_size	12
+metadata	tail_hex	00 00 02 0c 00 00 00 00 00 00 00 00
+metadata	script_prefix_hex	0f 01 00 00 00 82 01 00 00 00 00 00 00 21 00 00 00 00 01 00 00 00 82 01 00 00 00 00 00 00 21 00
+metadata	script_suffix_hex	00 00 de ff ff ff 0f 00 00 00 00 00 00 00 00 00 00 00 1b 0c 02 00 00 00 00 00 00 27 16 04 0b 53

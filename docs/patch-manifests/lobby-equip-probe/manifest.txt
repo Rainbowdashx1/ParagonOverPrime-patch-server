@@ -1,0 +1,185 @@
+mode=probe_lobby_skin_equip
+flag=--probe-lobby-skin-equip
+artifact_kind=source_plus_isolated_observation_candidate_not_installed
+
+base_path=server/target/agent-lobby-skin-equip/ParagonClient-Win64-Shipping-lobby-skin-equip.exe
+base_sha256=131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e
+base_length=107014536
+candidate_path=server/target/agent-lobby-equip-probe/ParagonClient-Win64-Shipping-lobby-equip-probe.exe
+candidate_sha256=499e69846cbc283532312ecc157805fd4913ac037189d78b7c045c51ebfbecd0
+candidate_length=107014536
+patcher_source_path=server/src/bin/patch_client.rs
+patcher_source_sha256=242f7c6171f09ce3c5acf9b4089a7ac3c3d060d5d7bda871cfb488f5087fe028
+patcher_validation_binary_sha256=b107f537336f96b97ae693d8785d73f7018279f36e43f13f919428ac806b0a76
+changed_positions=575
+new_imports=0
+new_sections=0
+new_heap_or_tls=0
+new_file_io=only calls to existing writer 0x1468d3730
+population_probe_or_cdf_used=false
+
+record_magic=OPRP0006
+record_size=256
+writer_va=0x1468d3730
+sequence_va=0x1468d38e8
+sequence_instruction=LOCK XADD shared with OPRP0002
+log_path_va=0x1468d37a8
+log_path=C:/Users/Pablo/overprime-revival/analysis-lobby-data/agent-selection-runtime-probe/direct-tabs/probe.bin
+log_mode=CreateFileW FILE_APPEND_DATA OPEN_ALWAYS; WriteFile 256; CloseHandle per record
+log_created_by_this_task=false
+mixed_versions=Existing OPRP0002 and new OPRP0006 may share file/sequence; filter magic and sort sequence
+
+# OPRP0006 layout. All fields little-endian; reserved bytes are zero.
+record.0x00=8 bytes magic OPRP0006
+record.0x08=u32 event ID
+record.0x0c=u32 record size 256
+record.0x10=u64 shared sequence
+record.0x18=u64 hook VA
+record.0x20=u64 Collection_Hero context for tab2, otherwise zero
+record.0x28=u64 Equipment pointer for tab2, otherwise zero
+record.0x30=u64 HeroID read from Collection_Hero+0x284
+record.0x38=u64 SkinID read from Collection_Hero+0x294
+record.0x40=u8 Equipment ButtonState from Equipment+0x260
+record.0x41=u8 Equipment Enabled from Equipment+0x261
+record.0x48=u64 delegate code from Equipment+0x2a0
+record.0x50=u64 raw delegate context from Equipment+0x2c8; never dereferenced
+record.0x58=u64 payload: original RAX for predicate, second HeroID for second marker, zero otherwise
+record.0x60=u64 original RDX: HeroID at preconstructor
+record.0x68=u64 original R8: SkinID at preconstructor
+record.0x70_0xff=zero/reserved
+null_guards=tab2 checks Collection_Hero and Equipment before sampling; null pointer leaves dependent fields zero
+
+# Events.
+event.0x40=tab2_update hook 0x141937240; samples HeroID/SkinID/Equipment/state/delegate
+event.0x41=equipment_binding_writer hook 0x141937b6c; counter
+event.0x42=equipment_click_thunk hook 0x141919020; counter
+event.0x43=handler_predicate hook 0x14191745b; payload original RAX/AL
+event.0x44=handler_second_hero hook 0x14191749c; payload original stack S+0x58
+event.0x45=preconstructor hook 0x1419174b7; original RDX/R8 logged before replaying original CALL 0x1414f9260
+preconstructor_semantics=event is immediately before original constructor CALL, not constructor completion or transport success
+
+# Universal emitter and finish helper.
+universal_raw=0x660b500
+universal_va=0x1468d2100
+universal_used=233
+universal_capacity=256
+universal_fill=00
+universal_location=second raw page of existing executable .oprev; file-backed and Ghidra-mapped; first 0x100 direct-tabs stub unchanged
+universal_references=0
+finish_raw=0x5566c4
+finish_va=0x1405570c4
+finish_used=52
+finish_capacity=60
+finish_fill=cc
+finish_references=0
+finish_starts_after_lifecycle_stub=true
+
+# Per-hook stubs; all have zero references and no .pdata overlap.
+tab2_stub_raw=0x5485be
+tab2_stub_va=0x140548fbe
+tab2_stub_used=48
+tab2_stub_capacity=66
+tab2_stub_fill=cc
+binding_stub_raw=0x59f400
+binding_stub_va=0x14059fe00
+binding_stub_used=53
+binding_stub_capacity=64
+binding_stub_fill=00
+thunk_stub_raw=0x537250
+thunk_stub_va=0x140537c50
+thunk_stub_used=43
+thunk_stub_capacity=48
+thunk_stub_fill=cc
+predicate_stub_raw=0x53a349
+predicate_stub_va=0x14053ad49
+predicate_stub_used=50
+predicate_stub_capacity=55
+predicate_stub_fill=cc
+second_stub_raw=0x53f105
+second_stub_va=0x14053fb05
+second_stub_used=51
+second_stub_capacity=59
+second_stub_fill=cc
+preconstructor_stub_raw=0x53fa8d
+preconstructor_stub_va=0x14054048d
+preconstructor_stub_used=48
+preconstructor_stub_capacity=51
+preconstructor_stub_fill=cc
+rejected_caves=143cc33c0/143cc3a84/143cc5ce0/143cc6238 rejected for .pdata function overlap despite zero bytes/references
+
+# Hook writes and continuation behavior.
+tab2_hook=raw 0x1936840 VA 0x141937240 original 48 89 5c 24 10 -> JMP 0x140548fbe; stub replays original MOV and returns 0x141937245
+binding_hook=raw 0x193716c VA 0x141937b6c original 48 8d 0d ad 14 fe ff -> JMP 0x14059fe00 + two NOP; stub sets RCX=0x141919020 with MOV imm64 and returns 0x141937b73
+thunk_hook=raw 0x1918620 VA 0x141919020 original E9 7B E3 FF FF -> JMP 0x140537c50; stub tail-jumps original handler 0x1419173a0
+predicate_hook=raw 0x1916a5b VA 0x14191745b original 0f 84 85 00 00 00 -> JMP 0x14053ad49 + NOP; stub replays TEST AL,AL and preserves true/false destinations
+second_hook=raw 0x1916a9c VA 0x14191749c original 48 83 7c 24 58 00 -> JMP 0x14053fb05 + NOP; stub captures original S+0x58 with PUSH [RSP+0x60] after initial PUSH RAX, replays CMP and returns original JZ
+preconstructor_hook=raw 0x1916ab7 VA 0x1419174b7 original E8 A4 1D BE FF -> JMP 0x14054048d; stub replays CALL 0x1414f9260 and returns 0x1419174bc
+
+# ABI and behavior.
+register_preservation=universal saves/restores RAX,RCX,RDX,RDI,R8,R9,R10,R11,RFLAGS and exact RSP; stub saves original RAX separately; other nonvolatile registers untouched
+stack_alignment=dynamic 16-byte alignment before existing writer; 32-byte shadow space; record256 on stack; original RSP restored before replay
+flags=LEA RSP+0x18 and POP RAX in continuations do not alter restored flags; predicate/second replay original TEST/CMP
+xmm=No XMM operations in emitter/stubs; instrumented integer continuations have no live XMM dependency; binding XMM values are loaded after continuation
+payload_sampling=no getters, object traversal, heap, TLS, ProductClientData/inventory writes or Equipment forcing
+only_new_native_call=existing writer 0x1468d3730; original request constructor call is preserved in preconstructor stub
+
+# Preservation.
+oplog_raw_0x660b600_length_0xa00=byte-identical to base, including original blob and AddBot defaults
+addbot_defaults_cave=raw 0x660bef0 length0x110 byte-identical
+oprev_first_stub=raw 0x660b400 length0x100 byte-identical
+pdata=byte-identical
+custom_draft_skins=d88 eight bytes retained: raw 0x1873d16 length6 NOP and 0x189a2e5 length2 NOP
+lobby_skin_fallback=131b hook/stub retained, including raw 0x19169cb e9 11 ec c5 fe
+collection_hashero_hasskin_karma_draft_access=preconditions required before and after generation
+gameplay_or_draft_behavior_intentionally_changed=false
+
+# Allowed full-file diff: six hook ranges and the used bytes of eight caves; everything else identical.
+diff.tab2_hook=raw 0x1936840 length5
+diff.binding_hook=raw 0x193716c length7
+diff.thunk_hook=raw 0x1918620 length5
+diff.predicate_hook=raw 0x1916a5b length6
+diff.second_hook=raw 0x1916a9c length6
+diff.preconstructor_hook=raw 0x1916ab7 length5
+diff.universal=raw 0x660b500 length233
+diff.finish=raw 0x5566c4 length52
+diff.tab2_stub=raw 0x5485be length48
+diff.binding_stub=raw 0x59f400 length53
+diff.thunk_stub=raw 0x537250 length43
+diff.predicate_stub=raw 0x53a349 length50
+diff.second_stub=raw 0x53f105 length51
+diff.preconstructor_stub=raw 0x53fa8d length48
+
+build_command=cargo build --offline --bin patch_client --target-dir target/agent-lobby-equip-probe/work/cargo-target
+generate_command=target/agent-lobby-equip-probe/work/cargo-target/debug/patch_client.exe --input target/agent-lobby-skin-equip/ParagonClient-Win64-Shipping-lobby-skin-equip.exe --output target/agent-lobby-equip-probe/ParagonClient-Win64-Shipping-lobby-equip-probe.exe --probe-lobby-skin-equip
+generation=PASS patched_sha256=499e69846cbc283532312ecc157805fd4913ac037189d78b7c045c51ebfbecd0 changed_positions=575
+deterministic_generation=PASS same SHA-256 and cmp full-file equality
+idempotence=PASS rejected candidate input without output
+wrong_d88_base=PASS rejected d88 input without output
+wrong_980f_base=PASS rejected 980f input without output
+incompatible_flags=PASS rejected unlock-lobby-skin-equip, Karma and CDN combinations without output
+previous_unlock_regression=PASS regenerated131b and cmp full-file equality
+independent_diff=PASS exactly575 positions, same size, all changes in approved ranges, no overlaps
+independent_branches=PASS all hooks/stubs/continuations/imm64/sequence/writer targets
+independent_replay=PASS original instructions/values preserved; corrected second payload and binding RCX relocation
+independent_preservation=PASS full .oplog/AddBot0x110/.pdata/prior patches; no imports or sections added
+independent_record_model=PASS OPRP0006 layout/null guards/reserved zero and four-way interpretation
+independent_validation=ALL_INDEPENDENT_LOBBY_EQUIP_PROBE_CHECKS_PASSED
+candidate_ghidra_disassembly=PASS final 499e universal/finish/all six stubs via PseudoDisassembler linear; no global analysis
+candidate_oprev_mapping=PASS second page disassembles at 0x1468d2100 and reference count0
+cargo_fmt_check=PASS
+cargo_test_offline=PASS; 0 unit tests; lib/main/patch_client/doc-tests ok
+cargo_build_offline=PASS
+
+# Development candidates rejected before final acceptance; never installed.
+discarded_29c=second HeroID payload stack displacement was wrong
+discarded_d057=binding replay reused RIP-relative LEA at a new address and changed target; replaced with MOV RCX,0x141919020
+final_candidate=499e69846cbc283532312ecc157805fd4913ac037189d78b7c045c51ebfbecd0
+
+installed=false
+visual_or_runtime_probe_executed=false
+ui_executed=false
+services_restarted=false
+server_or_active_state_modified=false
+active_client_patched_sha256=131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e
+active_steam_sha256=131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e
+rollback=restore active131b backup; keep probe.bin and same-session JSONL for analysis; no server rollback

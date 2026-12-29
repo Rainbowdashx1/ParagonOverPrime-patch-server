@@ -1,0 +1,15 @@
+item	address_or_handle	facts	consequence
+SelectHero UFunction	0x141aeac70; handle 157	Flags 0x220cc0 include NetServer and NetReliable; parameter size 0xc; two parameters	Reliable client-to-game-server RPC after travel
+SelectHero parameter 1	HeroID: FName	Descriptor 0x144cc70c0 -> 0x144c1eea8 HeroID; thunk reads 8-byte FName with 0x141f59b20	Use numeric hero FName such as "1002" from installed hero data
+SelectHero parameter 2	IsLockIn: bool	Thunk reads bool with 0x141f59020 and passes aiStackX_8[0]!=0	false=preview; true=lock-in
+SelectHero dispatch	PC vtable +0x1100 -> 0x141771fe0	Validates nonzero hero, ownership/ban/round rules, non-spectator and PS+0x5dc==0	Selection can be ignored if server draft/PS is not ready
+SelectHero state writer	0x1417aa070 -> 0x141af1d10 -> 0x1417aa360	Writes PS+0x5cc SelectedHeroID and PS+0x5dc bIsHeroLockIn; true computes default skin at PS+0x5d4	Lock-in is real server state, not front JSON
+SelectHeroSkin UFunction	0x141aead40; handle 158	Flags 0x220cc0; parameter size 8; one FName	Reliable client-to-game-server skin RPC
+SelectHeroSkin parameter	HeroSkinID: FName	Parameter descriptor 0x144cc71f0 -> 0x144cc71c8 -> 0x144c1cd58 HeroSkinID	Use installed skin FName such as "1002001"
+SelectHeroSkin dispatch	PC vtable +0x10f8 -> 0x141771f30	Requires nonzero skin and non-spectator PS; writes via 0x1417aa2b0/0x1417aa2c0	Explicit skin overwrites default if sent after SelectHero(...,true)
+PlayerState selected hero	PS+0x5cc	SelectedHeroID or PreSelectedHeroID depending on lock-in getter	Preview and locked selection share stored FName
+PlayerState selected skin	PS+0x5d4	SelectedHeroSkinID	Used for spawn; default derived if absent
+PlayerState lock-in	PS+0x5dc	bIsHeroLockIn; IsHeroLockIn thunk 0x141af3b20	Required for non-spectator spawn
+Spawn gate	0x14176a600	Requires lock-in and nonzero valid skin; otherwise SYS.HeroNotChoosedOrSpawned	Immediate travel without later RPC does not create human hero
+Known writer order	0x141ae14d0 then 0x141ae1520	Tutorial/native chain emits SelectHero(...,true) then SelectHeroSkin(...)	Specific skin should follow lock-in to avoid default-skin overwrite
+Evidence	pc-native-static-functions.tsv:130-131; op-playercontroller-native-registration.tsv:125-126; agent-possession-trigger/default-hero-setter-chain.tsv	Existing local Ghidra research plus new decompiled thunks	No wire bits or game-server implementation invented here

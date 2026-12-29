@@ -1,0 +1,4 @@
+index	offset	type	name	array_dim	element_size	property_flags	net_flag	rep_notify_offset	rep_notify	type_reference	extra	inherited_field_data	bool_data
+0	7453	StructProperty	UberGraphFrame	1	16	0x202000	0	0	None	-127	0	0x200001	
+1	7504	ObjectProperty	AIPerception	1	8	0x400080004	0	0	None	-17	0	0x200001	
+2	7555	ObjectProperty	Blackboard Component	1	8	0x90005	0	0	None	-22	0	0x200001	

@@ -1,0 +1,25 @@
+{
+  "status": "candidate_not_applied",
+  "scope": "Single local human, explicit team, zero bots; post-button UDP startup and first-spawn inputs",
+  "working_directory": "C:/Users/Pablo/overprime-revival/server",
+  "executable": "./target/debug/overprime-local-server.exe",
+  "round_teams_destination_for_orchestrator": "./state/front-19001/round-teams.json",
+  "round_teams_source_candidate": "analysis-match-start/agent-vs-ai-flow/round-teams.json",
+  "args": [
+    "--mode", "unreal",
+    "--bind", "127.0.0.1:7777",
+    "--game-map", "LV_Agolith_P",
+    "--hero-loadout-file", "./state/front-19001/heroes.json",
+    "--match-directive-file", "./state/front-19001/matches.json",
+    "--round-teams-file", "./state/front-19001/round-teams.json",
+    "--spawn-random-seed", "0",
+    "--spawn-random-skip", "0",
+    "--spawn-selection-rule", "0",
+    "--capture-dir", "../captures/game-udp"
+  ],
+  "front_requirement": "Keep the existing front on port 19001 with the same ./state/front-19001/matches.json and --game-endpoint 127.0.0.1:7777.",
+  "team_basis": "Explicit local assignment to team 1; the server has no automatic team assignment.",
+  "seed_basis": "Seed 0 is the native Deterministic/FixedSeed initial CRT seed. Skip 0 is an explicit local baseline, not a recovered live-session offset.",
+  "rule_basis": "Rule 0 is TeamFiltered and the recovered initial HeroSpawnZoneSelectionRule.",
+  "bot_policy": "No bot entries or synthetic 5v5 roster; main.rs currently drives bots_all_locked=true."
+}

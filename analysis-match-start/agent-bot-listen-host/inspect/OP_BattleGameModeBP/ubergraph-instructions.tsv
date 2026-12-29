@@ -1,0 +1,33 @@
+index	stored_offset	logical_offset	end_stored	end_logical	opcode	mnemonic	depth	detail
+0	0	0	18	10	0x4e	ComputedJump	0	
+1	1	1	18	10	0x00	LocalVariable	1	path=[EntryPoint] owner=1:export0:ExecuteUbergraph_OP_BattleGameModeBP
+2	18	10	24	20	0x46	LocalFinalFunction	0	function=-30:import29:ReceiveBeginPlay
+3	23	19	24	20	0x16	EndFunctionParms	1	
+4	24	20	49	41	0x14	LetBool	0	
+5	25	21	42	30	0x00	LocalVariable	1	path=[CallFunc_IsDedicatedServer_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OP_BattleGameModeBP
+6	42	30	49	41	0x68	CallMath	1	function=-32:import31:IsDedicatedServer
+7	47	39	48	40	0x17	Self	2	
+8	48	40	49	41	0x16	EndFunctionParms	2	
+9	49	41	71	55	0x07	JumpIfNot	0	offset_logical=124
+10	54	46	71	55	0x00	LocalVariable	1	path=[CallFunc_IsDedicatedServer_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OP_BattleGameModeBP
+11	71	55	76	60	0x06	Jump	0	target_logical=124
+12	76	60	99	79	0x46	LocalFinalFunction	0	function=-31:import30:K2_PostLogin
+13	81	69	98	78	0x00	LocalVariable	1	path=[K2Node_Event_NewPlayer] owner=1:export0:ExecuteUbergraph_OP_BattleGameModeBP
+14	98	78	99	79	0x16	EndFunctionParms	1	
+15	99	79	124	100	0x14	LetBool	0	
+16	100	80	117	89	0x00	LocalVariable	1	path=[CallFunc_IsDedicatedServer_ReturnValue] owner=1:export0:ExecuteUbergraph_OP_BattleGameModeBP
+17	117	89	124	100	0x68	CallMath	1	function=-32:import31:IsDedicatedServer
+18	122	98	123	99	0x17	Self	2	
+19	123	99	124	100	0x16	EndFunctionParms	2	
+20	124	100	146	114	0x07	JumpIfNot	0	offset_logical=124
+21	129	105	146	114	0x00	LocalVariable	1	path=[CallFunc_IsDedicatedServer_ReturnValue] owner=1:export0:ExecuteUbergraph_OP_BattleGameModeBP
+22	146	114	151	119	0x06	Jump	0	target_logical=124
+23	151	119	156	124	0x06	Jump	0	target_logical=10
+24	156	124	158	126	0x04	Return	0	
+25	157	125	158	126	0x0b	Nothing	1	
+26	158	126	159	127	0x53	EndOfScript	0	
+summary	stored_consumed	159
+summary	logical_consumed	127
+summary	expected_stored	159
+summary	expected_logical	127
+summary	root_count	12

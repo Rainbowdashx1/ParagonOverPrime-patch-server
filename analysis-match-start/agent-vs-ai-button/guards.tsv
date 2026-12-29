@@ -1,0 +1,19 @@
+stage	address_or_asset	guard_or_effect	vs_ai_no_party_result	real_requirements_preserved
+FakeAI subflow	Play_SubFlow_Fake_AI_2 export0	Ubergraph only calls Party_Lobby.UpdatePartyMemberInfo	No enable/count/bot guard in this asset	Party widget update remains
+Party parser	0x14150d5d0	Root party_info array; party_guid number -> PartyInfo+0x28; party_region string; emits party event 0 and possibly 5	[] + -1 establishes native no-party state and refresh	Real member records use the same parser
+HasParty	0x141ba48d0	Returns PartyInfo+0x28 != -1	false for candidate	Sentinel is not bypassed; it is supplied explicitly
+IsPartyMaster	0x1414ee360	Requires party and local user to match PartyMember[PartyMasterIndex]	false for empty party	Real master/member comparison remains
+UMG UpdateDisableStatus	EntryMenuBottomBar export32; standalone script	HasParty && GetNextLobbyFlowType==Home(1) -> Bind_BTN_Start.SetButtonState(3) and OnButtonStateDisabled_BPNE(true)	HasParty=false; no state-3 write	Home-transition party guard remains
+CanShowPlayButton	0x141a06350; reflected thunk 0x141b82980	Root LobbyMainFlow must be Play(2), CustomMatch(11), Training(12) or Tutorial(13); penalty counter +0x268 must be <1	Play passes with zero penalty	Penalty and valid-flow checks remain
+CanShowPlayButton no-party return	0x141a06350	PartyInfo+0x28==-1 returns the computed Play enabled value	Returns true for requested Play with zero penalty	No-party is a native policy branch
+Party master readiness	0x141a06350 -> 0x1414ed100	For master, non-master members must have ready(+0x4d); master(+0x4f) is exempt; ranked subflow also applies CanDuoPlayForRank	Not entered	Unready real members still disable state 3
+Party member ready state	0x141a06350	Non-master own ready(+0x4d) changes Play button to cancel-ready policy	Not entered	Real party-member policy remains
+Waiting member guard	0x1414d42e0	Master with any member is_waiting(+0x4e) returns false and supplies MatchMaking_CantPlay_HasWaitingMember	No members -> true	Real waiting members still block
+Matchmaking state guard	0x1414ee2e0	IsSearchingMatch(+0x28) or IsStarting(+0x2a) blocks normal show	No searching/starting messages in supplied capture	Real active matchmaking still blocks
+Party refresh	0x141b83690 -> 0x141a25e20	OnPartyClientDataEventFired accepts events 0,1,2,5; PartyInfo+0x28==-1 calls 0x141b14180 with 0, writes ButtonState=0 and button+0x301=1, then calls Show_LobbyPlayButton	Candidate event 0 reaches this branch	Other party events still take real-party branch
+Show Lobby Play Button	0x141b84020 -> 0x141a3b130	Calls CanShowPlayButton, waiting/searching guards and Blueprint event	Expected Show_LobbyPlayButton_BP(true,true) under captured idle local state	Native guards execute normally
+UMG Show Lobby Play Button	EntryMenuBottomBar export24; EntryPoint 1881/0x759	InIsShow=true calls UpdateDisableStatus and SetSwitchEnableState(InIsEnabled,...)	Candidate keeps enabled state	Visibility and enabled remain separate inputs
+SetDisabled_LobbyPlayButton	0x141b83c60 -> 0x141a2fae0	Writes Bind_BTN_Start+0x7df and tail-calls 0x141b04180	No patch or forced call proposed	Native setter remains intact
+CanRequestMatchmaking	0x141262d50 -> 0x14125f900	Returns [this+0xb0]!=null && byte[[this+0xb0]+0x38]==0	No party/bot/player-count term in predicate; separate from bottom-bar refresh	Predicate remains unchanged
+Map admission	0x1414e0510 and 0x1414dbac0	key+match_type select; use=true, lock=false and numplayers contains requested size	Existing LV_Agolith_P,type3,[5] passes	Map admission still required after enable
+MM click/request	0x141a019e0 -> 0x1414ebb60 -> 0x1414fb5c0	Native map/party/match-state route emits mm_request; VS_AI matchingType="3", num_players=5	Expected request after real enabled click	No forced click, synthetic bots or party-size bypass

@@ -1,0 +1,129 @@
+mode=unlock_lobby_skin_equip
+flag=--unlock-lobby-skin-equip
+artifact_kind=deployed_final
+
+base_path=server/target/agent-custom-draft-skins/ParagonClient-Win64-Shipping-custom-draft-skins.exe
+base_sha256=d88b86a9d6b7a4da9b668ab054b7bf2fa1fdebed2900d0cb2e854f1478721a10
+base_length=107014536
+active_client_sha256=980f29f04224becb24c7903e7b3e179d97e8db75a5e48313bb6a6d018dac2caf
+virgin_sha256=6b1abb00239a9f83625edf8942feaf6940dc80ee7b2aaa9f1f0933242325bde4
+candidate_path=server/target/agent-lobby-skin-equip/ParagonClient-Win64-Shipping-lobby-skin-equip.exe
+candidate_sha256=131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e
+candidate_length=107014536
+patcher_source_path=server/src/bin/patch_client.rs
+patcher_source_sha256=a2e2437f961cd5e6c9c8250a3f45d76b8dcd4e09c8d90dfa0e86db90622f3112
+patcher_validation_binary_sha256=63cbdce3da94ed8d7027e70b6f2f808de5881b6b8027c6e1ad69ee139f77c8bf
+changed_positions=32
+
+asset=Collection_Skins_Slot
+asset_class=OPLobbyCollection_Hero_Skin_Icon
+asset_uasset_bytes=47385
+asset_uasset_sha256=c901e0667c3358cecf67415a7670d5f207a5354f4a390b3d55ac0f260a71d3cd
+asset_uexp_bytes=111378
+asset_uexp_sha256=e96c6e579ca1df537ffd850ff6c3bcfa43ff3a8ef4d1a48271046bfe98e40f10
+pak_index_sha1_match=true
+pak_directory_sha1_match=true
+asset_click_events=No Blueprint click/double-click export; native preview delegate and separate Equipment button
+
+preview_chain=Collection_Skins_Slot -> native HeroSkin delegate -> Collection_Hero tab2 0x141937240; preview builder 0x141980ae0 accepts pending Inventory+0x28 or widget+0x264
+preview_skin_state=InventoryClientData+0x38 and Collection_Hero+0x294; unchanged
+equipment_binding=0x141937b6c -> thunk 0x141919020 -> handler 0x1419173a0; unchanged
+request_constructor=0x1419174b7 -> 0x1414f9260 lobby_inven_change_equip; unchanged
+original_blocking_state=preview has real Collection_Hero+0x284 and SkinID, but InventoryClientData+0x28=0; nonbase HasSkin=true then second pending HeroID read reaches JZ 0x1419174a2 without request
+fix=conditional fallback at first pending HeroID read: pending nonzero unchanged; pending zero uses Collection_Hero+0x284, updates local HeroID and Inventory+0x28; both zero still no request
+
+hook_raw=0x19169cb
+hook_va=0x1419173cb
+hook_rva=0x19173cb
+hook_original=4c 8b 44 24 68
+hook_patched=e9 11 ec c5 fe
+hook_target=0x140575fe1
+continuation_raw=0x19169d0
+continuation_va=0x1419173d0
+continuation_bytes=48 8d 4c 24 60
+pending_getter_call_1=0x1419173c6 -> 0x140e934f0
+pending_getter_call_2=0x141917497 -> 0x140e934f0
+request_constructor_call=0x1419174b7 -> 0x1414f9260
+
+stub_raw=0x5755e1
+stub_va=0x140575fe1
+stub_length=27
+cave_length=31
+cave_original=31 bytes CC in virgin and d88
+cave_references=0
+stub_bytes=4c 8b 00 4d 85 c0 75 0e 4c 8b 87 84 02 00 00 4c 89 00 4c 89 43 28 e9 d4 13 3a 01
+stub_disassembly=MOV R8,[RAX]; TEST R8,R8; JNZ 0x140575ff7; MOV R8,[RDI+0x284]; MOV [RAX],R8; MOV [RBX+0x28],R8; JMP 0x1419173d0
+remaining_cave=raw 0x5755fc length 4 remains CC
+preceding_ret=raw 0x5755e0 unchanged
+no_overlap_with_existing_direct_gesto_receiver=true
+
+pending_nonzero_modified=false
+preview_skin_id_modified=false
+has_skin_or_inventory_modified=false
+hero_id_zero_accepted=false
+server_validation_modified=false
+request_json_contract_modified=false
+new_skin_ids=0
+new_karma_bytes=0
+new_server_requests_synthesized=0
+
+custom_draft_skins_base_preserved=d88 eight bytes: raw 0x1873d16 length6 NOP; raw 0x189a2e5 length2 NOP
+collection_heroes_preserved=raw 0x197f19b six NOPs
+hashero_preserved=raw 0x14ebda4 eb 0f
+hasskin_preserved=raw 0x14ec2ee 90 90
+karma_pc159_preserved=raw 0x17718c0 90 90
+karma_draft_preserved=raw 0x18774da eb 08
+karma_collection_preserved=raw 0x1995efc eb 08
+collection_aspectos_gesto_preserved=raw 0x19802e8 and 0x197e185 six NOPs each
+addbot_availability_preserved=raw 0x145bfe1 patched 38-byte window
+addbot_defaults_preserved=hooks, cave raw 0x660bef0 length0x110, oplog blob length0x8f0, VirtualSize0xa00
+draft_access_preserved=grid raw 0x189c2c4 length64; bot raw 0x1615ef8 length16
+
+# Full d88->final diff, sorted by raw offset. Stub bytes replace CC at raw 0x5755e1..0x5755fb.
+diff_range.1=raw 0x5755e1 VA 0x140575fe1 length27; old=all CC; new=4c 8b 00 4d 85 c0 75 0e 4c 8b 87 84 02 00 00 4c 89 00 4c 89 43 28 e9 d4 13 3a 01
+diff.28=raw 0x19169cb VA 0x1419173cb 4c -> e9
+diff.29=raw 0x19169cc VA 0x1419173cc 8b -> 11
+diff.30=raw 0x19169cd VA 0x1419173cd 44 -> ec
+diff.31=raw 0x19169ce VA 0x1419173ce 24 -> c5
+diff.32=raw 0x19169cf VA 0x1419173cf 68 -> fe
+
+build_command=cargo build --offline --bin patch_client --target-dir target/agent-lobby-skin-equip/work/cargo-target
+generate_command=target/agent-lobby-skin-equip/work/cargo-target/debug/patch_client.exe --input target/agent-custom-draft-skins/ParagonClient-Win64-Shipping-custom-draft-skins.exe --output target/agent-lobby-skin-equip/ParagonClient-Win64-Shipping-lobby-skin-equip.exe --unlock-lobby-skin-equip
+generation=PASS patched_sha256=131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e changed_positions=32
+deterministic_generation=PASS same SHA-256 and cmp full-file equality
+idempotence=PASS rejected candidate input without output
+wrong_active_base=PASS rejected active 980f input without output
+wrong_virgin_base=PASS rejected virgin 6b1abb input without output
+incompatible_flags=PASS rejected custom-draft-skins, Karma and CDN combinations without output
+previous_custom_draft_skins_regression=PASS regenerated d88 and cmp full-file equality
+independent_pe=PASS PE32+ mappings on virgin/active980f/base d88/final candidate
+independent_diff=PASS exactly32 positions; same length; hook/stub disjoint; previous chain and d88 eight bytes preserved
+independent_branches=PASS hook/internal JNZ/return, both pending getters and request constructor targets
+independent_cave=PASS virgin/base31 CC, zero references, final four trailing CC and preceding RET unchanged
+independent_modrm=PASS 4c8900 is MOV [RAX],R8; 4c894328 is MOV [RBX+0x28],R8
+independent_preview_equip_model=PASS Aurora1016 preview1016003; original pending0 blocks; Equipment request hero1016 skin1016003; preview state retained
+independent_base_model=PASS base1016001 constructor emits equip_skin_id0
+independent_directed_pending_model=PASS pending1002 preserved, not overwritten by parent1016
+independent_negative_model=PASS HeroID0 and absent inventory emit no request
+independent_validation=ALL_INDEPENDENT_LOBBY_SKIN_EQUIP_CHECKS_PASSED
+candidate_ghidra_disassembly=PASS final 131b handler hook, R8 fallback stub and original second HeroID guard/request call
+cargo_fmt_check=PASS
+cargo_test_offline=PASS; 0 unit tests; lib/main/patch_client/doc-tests ok
+cargo_build_offline=PASS
+
+# An earlier candidate was rejected during disassembly and regenerated before any installation.
+discarded_candidate_sha256=e72b33b0c4b504205d90e871f68d323d0a326624743ce7805790dfea44adf7a1
+discarded_reason=incorrect ModRM 4c8920 encoded MOV [RAX],R12; corrected to 4c8900 MOV [RAX],R8 and all validation repeated
+
+installed=true
+visual_validated=false
+server_modified=false
+active_state_modified=false
+services_restarted=false
+ui_executed=false
+active_client_patched_sha256=131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e
+active_steam_sha256=131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e
+backup=client-patched/ParagonClient-Win64-Shipping-before-custom-draft-skins.exe
+backup_sha256=980f29f04224becb24c7903e7b3e179d97e8db75a5e48313bb6a6d018dac2caf
+original_d88_artifact_sha256=d88b86a9d6b7a4da9b668ab054b7bf2fa1fdebed2900d0cb2e854f1478721a10
+original_d88_manifest_sha256=79e83b322ab616af13a11a7a81536d9565231f196710642525fb6d2b77b0118a

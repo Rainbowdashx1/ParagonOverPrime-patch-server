@@ -1,0 +1,11 @@
+{
+  "Protocol": "lobby_inven_info",
+  "ack": {pid},
+  "s_result": true,
+  "hero_id": {selected_hero_id},
+  "equip_info": "{selected_equip_info}",
+  "hero_info": {hero_info},
+  "skin_info": {skin_info},
+  "emotion_info": {emotion_info},
+  "emblem_info": []
+}

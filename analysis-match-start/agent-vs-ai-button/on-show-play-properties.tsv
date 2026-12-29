@@ -1,0 +1,14 @@
+metadata	inherited	0
+metadata	super_index	0
+metadata	function_count	0
+metadata	property_count	0
+property_path	depth	start	type	name	inherited	array_dim	element_size	flags	rep_notify_offset	rep_notify	extra	fixed_type_data	fixed_end
+metadata	properties_end	24
+metadata	logical_script_size	18
+metadata	stored_script_size	14
+metadata	script_start	32
+metadata	script_end	46
+metadata	tail_size	12
+metadata	tail_hex	00 00 00 0c 00 00 00 00 00 00 00 00
+metadata	script_prefix_hex	46 01 00 00 00 1d 65 23 00 00 16 04 0b 53
+metadata	script_suffix_hex	46 01 00 00 00 1d 65 23 00 00 16 04 0b 53

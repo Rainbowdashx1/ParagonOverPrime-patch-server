@@ -1,0 +1,100 @@
+index	class_package	class_name	outer	object_name
+0	/Script/Engine	AudioComponent	-38	Travel Mode Finish Sound
+1	/Script/Engine	AudioComponent	-38	Travel Mode Loop Sound
+2	/Script/Engine	AudioComponent	-38	Travel Mode Start Sound
+3	/Script/Engine	AudioComponent	-38	Travel Mode Stop Sound
+4	/Script/Engine	AudioComponent	-13	FlashBlindSound_GEN_VARIABLE
+5	/Script/Engine	AudioComponent	-56	Travel Mode Finish Sound
+6	/Script/Engine	AudioComponent	-56	Travel Mode Loop Sound
+7	/Script/Engine	AudioComponent	-56	Travel Mode Start Sound
+8	/Script/Engine	AudioComponent	-56	Travel Mode Stop Sound
+9	/Script/Engine	BlueprintGeneratedClass	-75	OP_GameModeBP_C
+10	/Script/Engine	BlueprintGeneratedClass	-76	OP_GameStateBP_C
+11	/Script/Engine	BlueprintGeneratedClass	-77	OP_PlayerStateBP_C
+12	/Script/Engine	BlueprintGeneratedClass	-78	OP_PlayerControllerBP_C
+13	/Script/Engine	BlueprintGeneratedClass	-79	OPReplayPlayerControllerBP_C
+14	/Script/Engine	BlueprintGeneratedClass	-81	Default__BlueprintGeneratedClass
+15	/Script/CoreUObject	Class	-80	Function
+16	/Script/CoreUObject	Class	-80	Object
+17	/Script/CoreUObject	Class	-81	Actor
+18	/Script/CoreUObject	Class	-81	BlueprintGeneratedClass
+19	/Script/CoreUObject	Class	-81	GameModeBase
+20	/Script/CoreUObject	Class	-81	InheritableComponentHandler
+21	/Script/CoreUObject	Class	-81	KismetSystemLibrary
+22	/Script/CoreUObject	Class	-81	PlayerController
+23	/Script/CoreUObject	Class	-81	SceneComponent
+24	/Script/CoreUObject	Class	-81	SCS_Node
+25	/Script/CoreUObject	Class	-81	SimpleConstructionScript
+26	/Script/CoreUObject	Class	-82	OP_GameSession
+27	/Script/CoreUObject	Class	-82	OP_ReplayPawn
+28	/Script/CoreUObject	Function	-80	Default__Function
+29	/Script/CoreUObject	Function	-18	ReceiveBeginPlay
+30	/Script/CoreUObject	Function	-20	K2_PostLogin
+31	/Script/CoreUObject	Function	-22	IsDedicatedServer
+32	/Script/Engine	InheritableComponentHandler	-81	Default__InheritableComponentHandler
+33	/Script/Overprime	OP_CheatTerminalComponent	-38	Test Cheat Terminal
+34	/Script/Overprime	OP_CheatTerminalComponent	-56	Test Cheat Terminal
+35	/Game/InGame/Core/GameMode/OP_GameModeBP	OP_GameModeBP_C	-75	Default__OP_GameModeBP_C
+36	/Game/InGame/Core/GameMode/OP_GameStateBP	OP_GameStateBP_C	-76	Default__OP_GameStateBP_C
+37	/Game/InGame/Core/PlayerController/OP_PlayerControllerBP	OP_PlayerControllerBP_C	-78	Default__OP_PlayerControllerBP_C
+38	/Game/InGame/Core/GameMode/OP_PlayerStateBP	OP_PlayerStateBP_C	-77	Default__OP_PlayerStateBP_C
+39	/Script/Overprime	OPAbnormalStateComponent	-37	World Abnormal State Component
+40	/Script/Overprime	OPAutoPilotComponent	-38	AutoPilotSystem
+41	/Script/Overprime	OPAutoPilotComponent	-56	AutoPilotSystem
+42	/Script/Overprime	OPContollerEffectComponent	-38	OPContollerEffectComponent
+43	/Script/Overprime	OPContollerEffectComponent	-56	OPContollerEffectComponent
+44	/Script/Overprime	OPDamageSystem	-37	Damage System
+45	/Script/Overprime	OPDirectionComponent	-37	World Direction Component
+46	/Script/Overprime	OPDirectionComponent	-38	Direction Component
+47	/Script/Overprime	OPDirectionComponent	-56	Direction Component
+48	/Script/Overprime	OPGameEventDispatcher	-37	Game Event Dispatcher
+49	/Script/Overprime	OPGimmickManager	-37	World Gimmick Manager
+50	/Script/Overprime	OPLoadingManagerComponent	-37	OP Loading Manager Component
+51	/Script/Overprime	OPLoadingManagerComponent	-38	OP Loading Manager Component
+52	/Script/Overprime	OPLoadingManagerComponent	-56	OP Loading Manager Component
+53	/Script/Overprime	OPPingSystemComponent	-38	PingSystem
+54	/Script/Overprime	OPPingSystemComponent	-56	PingSystem
+55	/Game/InGame/ReplaySystem/OPReplayPlayerControllerBP	OPReplayPlayerControllerBP_C	-79	Default__OPReplayPlayerControllerBP_C
+56	/Script/Overprime	OPRoundHandlerComponent	-37	Round Handler
+57	/Script/Overprime	OPSkillColliderManager	-37	Skill Collider Manager
+58	/Script/Overprime	OPSkillComponent	-37	World Skill Component
+59	/Script/Overprime	OPSkillCrosshairManager	-38	Skill Crosshair Manager
+60	/Script/Overprime	OPSkillCrosshairManager	-56	Skill Crosshair Manager
+61	/Script/Overprime	OPSkillSystemReplicationTerminal	-39	Skill System Replication Terminal
+62	/Script/Overprime	OPSkillSystemReplicationTerminal	-38	Skill System Replication Terminal
+63	/Script/Overprime	OPSkillSystemReplicationTerminal	-56	Skill System Replication Terminal
+64	/Script/Overprime	OPSpawnerManager	-37	Spawner Manager
+65	/Script/Overprime	OPTimerManager	-37	OP Timer Manager Component
+66	/Script/Overprime	OPTimerManager	-39	Timer Manager
+67	/Script/Overprime	OPTimerManager	-38	OP Timer Manager Component
+68	/Script/Overprime	OPTimerManager	-56	OP Timer Manager Component
+69	/Script/Overprime	OPUnitManager	-37	Unit Manager
+70	/Script/Overprime	OPUnitRadar	-38	Unit Radar Component
+71	/Script/Overprime	OPUnitRadar	-56	Unit Radar Component
+72	/Script/Overprime	OPVolumeManager	-37	Volume Manager
+73	/Script/Overprime	OPWaypointManager	-37	Waypoint Manager
+74	/Script/CoreUObject	Package	0	/Game/InGame/Core/GameMode/OP_GameModeBP
+75	/Script/CoreUObject	Package	0	/Game/InGame/Core/GameMode/OP_GameStateBP
+76	/Script/CoreUObject	Package	0	/Game/InGame/Core/GameMode/OP_PlayerStateBP
+77	/Script/CoreUObject	Package	0	/Game/InGame/Core/PlayerController/OP_PlayerControllerBP
+78	/Script/CoreUObject	Package	0	/Game/InGame/ReplaySystem/OPReplayPlayerControllerBP
+79	/Script/CoreUObject	Package	0	/Script/CoreUObject
+80	/Script/CoreUObject	Package	0	/Script/Engine
+81	/Script/CoreUObject	Package	0	/Script/Overprime
+82	/Script/Overprime	PSCoolTimeManager	-37	World Cooltime Manager
+83	/Script/Overprime	PSInventoryManager	-37	World Inventory Manager
+84	/Script/Engine	SceneCaptureComponent2D	-13	NODE_AddSceneCaptureComponent2D-0
+85	/Script/Engine	SceneCaptureComponent2D	-13	NODE_AddSceneCaptureComponent2D-2
+86	/Script/Engine	SceneComponent	-10	DefaultSceneRoot_GEN_VARIABLE
+87	/Script/Engine	SceneComponent	-11	DefaultSceneRoot_GEN_VARIABLE
+88	/Script/Engine	SceneComponent	-12	DefaultSceneRoot_GEN_VARIABLE
+89	/Script/Engine	SceneComponent	-38	TransformComponent0
+90	/Script/Engine	SceneComponent	-13	DefaultSceneRoot_GEN_VARIABLE
+91	/Script/Engine	SceneComponent	-56	TransformComponent0
+92	/Script/Engine	SceneComponent	-14	DefaultSceneRoot_GEN_VARIABLE
+93	/Script/Engine	SceneComponent	-81	Default__SceneComponent
+94	/Script/CoreUObject	ScriptStruct	-81	PointerToUberGraphFrame
+95	/Script/Engine	SCS_Node	-81	Default__SCS_Node
+96	/Script/Engine	SimpleConstructionScript	-81	Default__SimpleConstructionScript
+97	/Script/Overprime	UnitBase	-37	World Unit Component
+98	/Script/Overprime	UnitStatComponent	-37	World Stat Component

@@ -1,0 +1,22 @@
+topic	address_or_asset	fact	status
+recent capture	1798435621850-1-127.0.0.1_53959-packets.jsonl	Party empty/-1/Local once after lobby; correlated region request and response are empty; roomlists/profile use empty; no mm_request	confirmed C
+previous capture	1798434210106-6-127.0.0.1_53783-packets.jsonl	Region Local in two correlated cycles; same party empty/-1/Local	confirmed C
+ACK writer	0x141522360	Response region string is copied to MasterServerClientData+0x28+0xf0; empty accepted; request/response comparison result unused	decompiled prior original and consistent with directed base
+object getter	0x14153d070 -> 0x14153d080	MasterServerClientData from PC+0x230; aux object at +0x28	confirmed original
+current region consumer	0x141451520	custom_ls_roomlist uses desired MatchClientData region, falling back to aux+0xf0 when desired length<2	confirmed
+my_profile propagation	0x141566373..0x1415663ab in 0x14155fd20	Copies aux+0xf0 and calls 0x141500b00; located in my_profile branch, not generic ACK callback	confirmed
+desired setter	0x141500b00	Assigns MatchClientData+0xf8 and broadcasts +0x38 when changed; accepts empty	Local ACK alone does not prove this setter ran
+desired getter	0x141b95ad0 -> 0x1414dbbd0	GetDesiredMatchMakingRegion returns MatchClientData+0xf8/+0x100	confirmed by registration bytes
+UI desired callback	0x141b833b0 -> 0x141a24740 -> 0x141a3ee50	OnDesiredMatchMakingRegionUpdated only updates text when length>1; no Bind_BTN_Start or SetDisabled call	empty explains placeholder, not an enabled guard
+UI region list	0x14198d430	Populates native slots from MatchClientData+0xb0 region realm array and selects desired realm	confirmed
+realm lookup	0x1414e24a0	Empty or unmatched desired returns realm0; matching Local returns realm ID from lobby, currently 1	confirmed
+UI commit	0x141a2e9d0	Applies selected key, calls desired setter and then 0x1415558e0 to send user_region_setting_request	confirmed native route; runtime caller in capture not identified
+deferred UI commit	0x141555800	Pending key requires length>1 before setter and send	empty pending is filtered
+send API	0x141c18890 -> 0x1415558e0	SendPacket_ChangeRegionForUserSetting sends string without setting desired	first fire-and-forget then correlated callback request
+mm_request guard	0x1414fb5c0	Map lookup first; desired region FString length<2 skips serialization and send	empty sufficient block; Local length6 passes
+button CanShowPlayButton	0x141a06350	No region getter/field in prior decompilation and not a direct caller of 0x1414dbbd0	empty region not established as visual enabled guard
+Party region	PartyInfo+0x30	Separate from desired region; current party guid=-1; no party_info change justified	confirmed
+candidate	Local response only to correlated empty request when Local catalog is configured	Parser/catalog compatible; global/fallback update demonstrated	Visual and desired-state propagation require live test
+base binary	OverprimeParallel original	SHA-256 6b1abb00239a9f83625edf8942feaf6940dc80ee7b2aaa9f1f0933242325bde4	used for all addresses
+installed binary	Steam exe	SHA-256 4dca7d970a8cdf446784beec2e6a8bc7e0722833310d460e45c267df1044bc27	patched; not used as base for new offsets
+offline probe	server/target/agent-vs-ai-empty-region	Final 7/7 PASS including ACK-only limitation and setter precondition	temporary source/exe/PDB removed

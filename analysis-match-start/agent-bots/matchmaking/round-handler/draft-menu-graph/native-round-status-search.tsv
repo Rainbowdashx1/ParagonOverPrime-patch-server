@@ -1,0 +1,35 @@
+kind	from_address	target_address	encoding	query	bytes_or_text
+string	144bc1510	144bc1510	ascii-substring	ERoundStatus::	.rdata
+string	144c510a0	144c510a0	ascii-substring	ERoundStatus::	.rdata
+string	144c510c0	144c510c0	ascii-substring	ERoundStatus::	.rdata
+string	144c510e0	144c510e0	ascii-substring	ERoundStatus::	.rdata
+string	144c51108	144c51108	ascii-substring	ERoundStatus::	.rdata
+string	144c51138	144c51138	ascii-substring	ERoundStatus::	.rdata
+string	144c51170	144c51170	ascii-substring	ERoundStatus::	.rdata
+string	144c51198	144c51198	ascii-substring	ERoundStatus::	.rdata
+string	144c511c8	144c511c8	ascii-substring	ERoundStatus::	.rdata
+string	144c511e8	144c511e8	ascii-substring	ERoundStatus::	.rdata
+string	144c51210	144c51210	ascii-substring	ERoundStatus::	.rdata
+string	144c51230	144c51230	ascii-substring	ERoundStatus::	.rdata
+string	144c51250	144c51250	ascii-substring	ERoundStatus::	.rdata
+string	144c51270	144c51270	ascii-substring	ERoundStatus::	.rdata
+string	144c51288	144c51288	ascii-substring	ERoundStatus::	.rdata
+string	144c512a8	144c512a8	ascii-substring	ERoundStatus::	.rdata
+rip	14175aee4	144bc1510	ascii-substring:ERoundStatus::		4C 8D 05 25 66 46 03
+rip	14175aee5	144bc1510	ascii-substring:ERoundStatus::		8D 05 25 66 46 03
+pointer	144c50fa0	144c510a0	ascii-substring:ERoundStatus::		A0 10 C5 44 01 00 00 00
+pointer	144c50fb0	144c510c0	ascii-substring:ERoundStatus::		C0 10 C5 44 01 00 00 00
+pointer	144c50fc0	144c510e0	ascii-substring:ERoundStatus::		E0 10 C5 44 01 00 00 00
+pointer	144c50fd0	144c51108	ascii-substring:ERoundStatus::		08 11 C5 44 01 00 00 00
+pointer	144c50fe0	144c51138	ascii-substring:ERoundStatus::		38 11 C5 44 01 00 00 00
+pointer	144c50ff0	144c51170	ascii-substring:ERoundStatus::		70 11 C5 44 01 00 00 00
+pointer	144c51000	144c51198	ascii-substring:ERoundStatus::		98 11 C5 44 01 00 00 00
+pointer	144c51010	144c511c8	ascii-substring:ERoundStatus::		C8 11 C5 44 01 00 00 00
+pointer	144c51020	144c511e8	ascii-substring:ERoundStatus::		E8 11 C5 44 01 00 00 00
+pointer	144c51030	144c51210	ascii-substring:ERoundStatus::		10 12 C5 44 01 00 00 00
+pointer	144c51040	144c51230	ascii-substring:ERoundStatus::		30 12 C5 44 01 00 00 00
+pointer	144c51050	144c51250	ascii-substring:ERoundStatus::		50 12 C5 44 01 00 00 00
+pointer	144c51060	144c51270	ascii-substring:ERoundStatus::		70 12 C5 44 01 00 00 00
+pointer	144c51070	144c51288	ascii-substring:ERoundStatus::		88 12 C5 44 01 00 00 00
+pointer	144c51080	144c512a8	ascii-substring:ERoundStatus::		A8 12 C5 44 01 00 00 00
+pointer	144c51090	144bc1510	ascii-substring:ERoundStatus::		10 15 BC 44 01 00 00 00

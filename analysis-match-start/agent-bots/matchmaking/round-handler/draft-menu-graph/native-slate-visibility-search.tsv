@@ -1,0 +1,11 @@
+kind	from_address	target_address	encoding	query	bytes_or_text
+string	1451820e0	1451820e0	ascii-substring	ESlateVisibility::	.rdata
+string	145182100	145182100	ascii-substring	ESlateVisibility::	.rdata
+string	145182120	145182120	ascii-substring	ESlateVisibility::	.rdata
+string	145182140	145182140	ascii-substring	ESlateVisibility::	.rdata
+string	145182168	145182168	ascii-substring	ESlateVisibility::	.rdata
+pointer	145182090	1451820e0	ascii-substring:ESlateVisibility::		E0 20 18 45 01 00 00 00
+pointer	1451820a0	145182100	ascii-substring:ESlateVisibility::		00 21 18 45 01 00 00 00
+pointer	1451820b0	145182120	ascii-substring:ESlateVisibility::		20 21 18 45 01 00 00 00
+pointer	1451820c0	145182140	ascii-substring:ESlateVisibility::		40 21 18 45 01 00 00 00
+pointer	1451820d0	145182168	ascii-substring:ESlateVisibility::		68 21 18 45 01 00 00 00

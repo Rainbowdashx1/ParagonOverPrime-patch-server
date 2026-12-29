@@ -1,0 +1,7 @@
+field	value
+program	ParagonClient-Win64-Shipping.exe
+md5	591134083e0ff1b5e5b60be2ba1a0fe2
+sha256	6b1abb00239a9f83625edf8942feaf6940dc80ee7b2aaa9f1f0933242325bde4
+moba_class_name	OPPlayerAIController
+creator	0x1416162f0
+ai_class_getter	0x141baed60

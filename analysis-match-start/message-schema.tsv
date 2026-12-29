@@ -1,0 +1,24 @@
+message	field	json_type	presence_or_default	effect	evidence
+custom_ls_gamestart request	Protocol	string	required	Identificador exacto custom_ls_gamestart	141450230 -> 141a48be0
+custom_ls_gamestart request	pid	number	required for callback	Entero de correlación insertado por la capa común	141450230 -> 141a716b0
+custom_ls_gamestart ACK	ack	number	required for callback	Debe igualar pid; sin ack se trata como push	141a61cf0
+custom_ls_gamestart ACK	result	number	optional; use 0 for success	Sólo result>0 construye error; no dispara viaje	14143bd90 -> 1414605b0
+custom_ls_gamestart ACK	gameWaitRoom	object	optional	Actualiza la sala; si se incluye debe conservar MapName para la ruta false	14143bd90 -> 14146b030
+custom_ls_gameStart_Not	Protocol	string	logical label; not consulted by this handler	Etiqueta lógica del push	141468b50
+custom_ls_gameStart_Not	custom_ls_gameStart_Not	indeterminate	required non-null for custom start branch	Marcador comprobado por presencia; true es elección de implementación	141469b49
+custom_ls_gameStart_Not	UseDediServer	boolean	required for either custom branch	false=viaje MapName; true=espera dedicada	141469bfe,141469cab
+custom_ls_gameStart_Not	force_join	object	optional	También lo procesa el manejador general de lobby para construir endpoint	141469d3f,14156377c
+custom_ls_gameStart_Not	force_join.match_type	number	optional; default 0	Se castea a entero/uint8; 5 cambia estado; 1/7 tienen UI adicional en force_join	141469dec,141563a8f
+custom_ls_gameStart_Not	mm_server_full	indeterminate	optional presence marker	Limpia el indicador de inicio de sala	14146a03c region
+custom_ls_gameStart_Not	gameWaitRoom	object	optional	Refresca la sala al final del manejador; una copia incompleta puede borrar MapName	14146a179
+force_join root	force_join	object	required for endpoint handler	Suficiente en cualquier push sin ack; Protocol no se consulta	14155fd20 at 14156377c
+force_join root	Protocol	string	indeterminate original; not needed by demonstrated dispatch	No se inventa nombre para el push posterior	14155fd20
+force_join.ip	ip	string	operationally required; parser default empty	Primera parte de la cadena de viaje	14155fd20 at 1415638d6
+force_join.port	port	number	operationally required; parser default 0	Se convierte a decimal y se concatena tras ':'	14155fd20 at 141563984
+force_join.match_type	match_type	number	optional; default 0	Se conserva para loading/rejoin; valores válidos originales indeterminados	14155fd20 at 141563a8f
+force_join.IsEscape	IsEscape	boolean	optional; initialized true	Participa en la selección de rejoin	14155fd20 at 141563bbf,141d9dae0
+force_join.connection_check_ok	connection_check_ok	boolean	optional; initialized false	Modifica la ruta interna de conexión/rejoin	14155fd20 at 14156402f,14155c1b0
+force_join root	is_mapped_othermatch	boolean	optional; absent means false	Participa en la selección de rejoin	14155fd20 at 141563c55
+stored gameWaitRoom	MapName	string	required non-empty for useful UseDediServer=false travel	Se copia sin añadir IP/puerto/opciones a manager+0xc8 y luego a ClientTravelInternal	141463270 +0x60,14146b030 +0x68,141436a90
+mm_matched	mm_matched	object	optional matchmaking event	Entra en la misma espera dedicada; no aporta endpoint	141507050 at 14150b645
+mm_matched	payload	num_players/wait_time/num_spectators/map/is_rank/region/is_spectator/matchingType	optional	Estado de matchmaking, sin ip ni port	141507050 lines 2780-3077

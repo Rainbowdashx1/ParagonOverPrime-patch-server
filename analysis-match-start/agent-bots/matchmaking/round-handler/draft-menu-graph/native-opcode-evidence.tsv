@@ -1,0 +1,21 @@
+opcode	mnemonic	native_handler	native_validation	role_in_this_analysis
+0x00	LocalVariable	141f84840	Registration 1406b6ba0 uses XOR ECX,ECX; handler reads resolved FProperty and local frame	EntryPoint and local guard values
+0x01	InstanceVariable	141f83740	Registration and decompiled handler; SerializeExpr case1 reads FFieldPath	RoundStatus, LatestRoundState and widget properties
+0x07	JumpIfNot	141f83e40	Decompiled handler reads absolute logical u32 target and jumps when condition false	Guard branches
+0x14	LetBool	141f840f0	Registration and decompiled handler	Stores comparison results
+0x19	Context	141f83140	Registration; SerializeExpr case19 parses object,skip,result field,body	Property access and method calls
+0x1b	VirtualFunction	141f87780	Decompiled handler resolves FName and dispatches UFunction	SetVisibility, SetIsEnabled, JoinBattle
+0x1c	FinalFunction	141f83680	Registration; SerializeExpr groups direct function reference and arguments	IsHeroLockIn and native helpers
+0x24	ByteConst	141f823c0	Registration; SerializeExpr case24 reads exactly one byte	RoundStatus90, RoundStatus10 and visibility enum values
+0x27	True	141f87600	Handler bytes/decompilation set result to1; SerializeExpr has no operands	InReConnected=True and boolean arguments
+0x28	False	141f83550	Registration; SerializeExpr has no operands	FromRespawn=False and visibility/enabled boolean arguments
+0x2f	StructConst	141f86240	Decompiled handler iterates struct properties; SerializeExpr reads struct reference and fields through EndStructConst	LatentActionInfo in Construct Delay
+0x46	LocalFinalFunction	141f847a0	Decompiled handler invokes referenced local UFunction	Thunk calls ExecuteUbergraph(EntryPoint)
+0x4c	PushExecutionFlow	141f85240	Decompiled handler pushes logical flow target	Flow separation and return targets
+0x4d	PopExecutionFlow	141f85140	Registration extracted; runtime flow target consumed	Ready80 branch ends before separate rejoin entry
+0x4e	ComputedJump	141f830f0	Decompiled handler sets Code=ScriptBase+evaluated EntryPoint	Ubergraph event dispatch
+0x4f	PopExecutionFlowIfNot	141f85190	Decompiled handler evaluates boolean and conditionally pops flow	Click cast and timer guards
+0x5b	SkipOffsetConst	141f83b70	Registration; SerializeExpr case5b reads u32	LatentActionInfo.Linkage value15
+0x5f	LetObj	141f84380	Registration and decompiled handler	PC/GameState temporaries
+0x68	CallMath	141f823d0	Registration; SerializeExpr reads direct function reference and arguments	EqualEqual, LessEqual, BooleanAND, GetPlayerController
+0x69	SwitchValue	141f86790	Decompiled handler and SerializeExpr case69 parse case count and logical targets	RoundState phase branches and UI selects

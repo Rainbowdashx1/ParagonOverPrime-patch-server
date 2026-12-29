@@ -1,0 +1,9 @@
+key	value
+name	ParagonClient-Win64-Shipping.exe
+format	Portable Executable (PE)
+path	/E:/SteamLibrary/steamapps/common/Overprime/Overprime/Binaries/Win64/ParagonClient-Win64-Shipping.exe
+sha256	6b1abb00239a9f83625edf8942feaf6940dc80ee7b2aaa9f1f0933242325bde4
+image_base	140000000
+language	x86:LE:64:default
+compiler_spec	windows
+memory_bytes	109909504

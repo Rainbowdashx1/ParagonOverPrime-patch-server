@@ -1,0 +1,7 @@
+candidates_json	parser=server_json	mm_matched_matchingType=3	pass
+baseline_empty_maps	lookup=none	mm_request_send_gate=false	pass
+use_false	lookup=found	map_selector=false	pass
+active_lobby	key=LV_Agolith_P	match_type=3	numplayers=5	use=true	lock=false	pass
+mm_request	matchingType=string:3	num_players=5	map=LV_Agolith_P	pid=absent	encrypted_roundtrip=pass
+active_mm_response	force_join=127.0.0.1:7777	match_type=3	encrypted_roundtrip=pass
+separate_routes	extend_region=silent	practice_4=silent	tutorial_6=silent	pass

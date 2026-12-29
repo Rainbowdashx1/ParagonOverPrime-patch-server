@@ -1,0 +1,11 @@
+pak_version	11
+index_offset	12745339699
+index_size	4304576
+index_sha1_match	true
+mount_point	../../../
+declared_file_count	135882
+directory_sha1_match	true
+entry	3938156	DraftMenu.uasset	203886	366cbe18a1a914e170858164e064693e13dc086f8df51940a8dbc6039208bfbc
+entry	3938192	DraftMenu.uexp	623159	024ac7bdb767774d703a9c884be161d9a64e45d055a5ebc2519a5c07898a26a9
+entry	3939204	DraftSkinSelectWidget.uasset	7165	e14e605822bedaa2156f16c809a823f62e6965fdc2ba9998d35d669054102759
+entry	3939232	DraftSkinSelectWidget.uexp	4677	63668cd5918904ec475481e94aa063005ed4dca232c508a9b039ae546ee3274f

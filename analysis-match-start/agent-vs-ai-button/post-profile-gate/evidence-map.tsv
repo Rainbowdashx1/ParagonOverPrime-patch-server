@@ -1,0 +1,33 @@
+topic	address_or_asset	fact	status
+capture	captures/front/1798447260159-2-127.0.0.1_55560-packets.jsonl:8-10	Mapas3/5, party=-1, my_profile Player3/Local; community_level omitido.	captura
+capture_region	captura:18	Create Custom usa Local; el setter deseado está funcionando.	demostrado_por_protocolo
+capture_mm	captura completa	No hay user_region_setting_request ni mm_request; no distingue disabled de click fallido.	limite
+can_show	0x141a06350	decompiled-native/141a06350.c:23-61 evalúa flujo principal, penalty y party; no lee community_level en Play=2.	demostrado
+community_guard	0x141a06350	La comparación 1<nivel en :47-50 pertenece a main flow11=CustomMatch; FakeAI16 cuelga de Play=2.	demostrado
+community_layout	InCommunityLevel	reflection-pointers.tsv:92-97 sitúa InCommunityLevel en own+0x80, separado de penalty+0x268.	demostrado
+party_early_return	0x141a06350	:59-61 retorna en party_guid=-1 antes de SetButtonState/disabled/+0x301 de la rama master.	demostrado
+can_show_helper	0x1415b0450	can-show-helper-disassembly.tsv:2-3 sólo escribe button+0x820=0; no sincroniza enabled.	demostrado
+party_event	0x141a25e20	decompiled-refresh/141a25e20.c:31-49 escribe ButtonState0, disabled0, button+0x301=1 y Show_LobbyPlayButton(canShow,1) sin party.	demostrado
+update_disable	EntryMenuBottomBar.UpdateDisableStatus	update-disable-instructions.tsv:14-54 sólo escribe estado3 si HasParty y NextFlow=Home; sin party no escribe.	demostrado
+show_play	EntryMenuBottomBar.Show_LobbyPlayButton_BP	ubergraph-instructions.tsv:292-307 llama UpdateDisableStatus y SetSwitchEnableState con InIsEnabled.	demostrado
+set_switch	EntryMenuBottomBar.SetSwitchEnableState	ubergraph-instructions.tsv:381-400 usa estado3/0 de visibilidad según is_enabled_state; no consulta comunidad.	demostrado
+set_disabled	0x141a2fae0	guard-stub-bytes.tsv:2 escribe Bind_BTN_Start+0x7df y salta a 0x141b04180; NativeConstruct sólo registra el callback.	demostrado
+on_reset	0x141a26890	reset-body-disassembly.tsv:2-30 valida objeto y salta a 0x1415afd70(objeto,0).	demostrado
+button_enable	0x1415afd70	decompiled-button-enabled/1415afd70.c:14-27 escribe objeto+0x261 y emite eventos; OnReset es un escritor disabled real si se dispara.	demostrado
+button_default	Bind_BTN_Start	bind-btn-start-properties.tsv:2 fija DefaultButtonState=EButtonState::EBS_Normal.	demostrado
+native_construct	0x141a1c220	decompiled-lifecycle/141a1c220.c:262-379 suscribe reset, región, matchmaking y party; no invoca OnParty ni CanShow tras suscribir.	demostrado
+construct_region	0x141a1c220:381	Sólo actualiza texto de región antes de registrar callbacks UMG.	demostrado
+construct_final	0x141a1cb41	CALL 0x141a3e830; construct-refresh-callers.tsv:2.	demostrado
+construct_helper	0x141a3e830	decompiled-construct-helpers/141a3e830.c:36-174 reconstruye slots/nicknames de party; no reevalúa botón.	demostrado
+native_destruct	0x141a1f056/0x141a1f1e2	Remueve suscripciones de región, matchmaking y party.	demostrado
+fake_ai	FakeAI16	fake-ai-ubergraph-instructions.tsv sólo llama UpdatePartyMemberInfo; no enabled/comunidad/conteo.	demostrado
+browser_fake_ai	EntryMenuBottomBar Ubergraph	ubergraph-instructions.tsv:1173-1234: FakeAI16 pasa las comparaciones y alcanza Show_LobbyPlayButton(true,true).	demostrado
+click_precheck	0x141a019e0	decompiled-flow/141a019e0.c:21-57 exige widget+0x261 y mapa antes de llamar 0x1414ebb60.	demostrado
+click_body	0x1414ebb60	decompiled-click-and-state/1414ebb60.c:48-334 no lee community_level; revisa admisión/versión/cooldown/búsqueda/waiting y después mapa/región.	demostrado
+candidate	0x141a1cb41	Sustituir conceptualmente el refresco final por OnPartyClientDataEventFired(this,0), que también llama 0x141a3e830 al terminar.	candidato_no_instalado
+candidate_guards	0x141a25e20	Reutiliza ramas existentes de party/readiness/waiting/búsqueda y no invoca click ni mm_request.	candidato_no_instalado
+runtime_order	NativeConstruct vs party push	La captura prueba push temprano, pero no el orden real de construcción ni el último escritor del botón.	dato_runtime_faltante
+runtime_state	Bind_BTN_Start	Faltan +0x260/+0x261/+0x301/+0x7df, visibilidad, PartyInfo+0x28, main/subflow, penalty y queue.	dato_runtime_faltante
+runtime_click	0x141a019e0/0x1414ebb60	Breakpoints necesarios para distinguir disabled de click que falla; no se usó CanRequestMatchmaking del CheatTerminal.	pendiente
+probe	std temporal	5 grupos PASS; modelo de guards/captura, no ejecución nativa.	offline
+cleanup	server/target/agent-vsa-post-profile	Fuente/EXE/PDB eliminados; no quedan procesos propios.	demostrado

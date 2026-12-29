@@ -1,0 +1,386 @@
+index	stored_offset	logical_offset	end_stored	end_logical	opcode	mnemonic	depth	detail
+0	0	0	5	5	0x4c	PushExecutionFlow	0	target_logical=2446
+1	5	5	23	15	0x4e	ComputedJump	0	
+2	6	6	23	15	0x00	LocalVariable	1	path=[EntryPoint] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+3	23	15	28	20	0x4c	PushExecutionFlow	0	target_logical=973
+4	28	20	38	34	0x1b	VirtualFunction	0	function=StopMovement
+5	37	33	38	34	0x16	EndFunctionParms	1	
+6	38	34	86	70	0x0f	Let	0	path=[] owner=0:null
+7	47	43	64	52	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Character_BP] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+8	64	52	86	70	0x2e	DynamicCast	1	-12:import11:OP_CharacterBP_C
+9	69	61	86	70	0x00	LocalVariable	2	path=[K2Node_Event_PossessedPawn] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+10	86	70	131	99	0x0f	Let	0	path=[] owner=0:null
+11	95	79	112	88	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+12	112	88	131	99	0x38	Cast	1	cast_kind=0x47
+13	114	90	131	99	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Character_BP] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+14	131	99	149	109	0x4f	PopExecutionFlowIfNot	0	
+15	132	100	149	109	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+16	149	109	197	145	0x0f	Let	0	path=[] owner=0:null
+17	158	118	175	127	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsBehavior_Tree_Component] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+18	175	127	197	145	0x2e	DynamicCast	1	-21:import20:BehaviorTreeComponent
+19	180	136	197	145	0x01	InstanceVariable	2	path=[BrainComponent] owner=-16:import15:AIController
+20	197	145	242	174	0x0f	Let	0	path=[] owner=0:null
+21	206	154	223	163	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+22	223	163	242	174	0x38	Cast	1	cast_kind=0x47
+23	225	165	242	174	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsBehavior_Tree_Component] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+24	242	174	260	184	0x4f	PopExecutionFlowIfNot	0	
+25	243	175	260	184	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+26	260	184	314	234	0x0f	Let	0	path=[CallFunc_GetDataTableColumnAsString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+27	277	193	294	202	0x00	LocalVariable	1	path=[CallFunc_GetDataTableColumnAsString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+28	294	202	314	234	0x68	CallMath	1	function=-60:import59:GetDataTableColumnAsString
+29	299	211	304	220	0x20	ObjectConst	2	object=-48:import47:OPHeroBTList
+30	304	220	313	233	0x21	NameConst	2	name=index
+31	313	233	314	234	0x16	EndFunctionParms	2	
+32	314	234	333	245	0x14	LetBool	0	
+33	315	235	332	244	0x00	LocalVariable	1	path=[___bool_True_if_break_was_hit_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+34	332	244	333	245	0x28	False	1	
+35	333	245	372	268	0x0f	Let	0	path=[___int_Loop_Counter_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+36	350	254	367	263	0x00	LocalVariable	1	path=[___int_Loop_Counter_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+37	367	263	372	268	0x1d	IntConst	1	value=0 (0x00000000)
+38	372	268	411	291	0x0f	Let	0	path=[___int_Array_Index_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+39	389	277	406	286	0x00	LocalVariable	1	path=[___int_Array_Index_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+40	406	286	411	291	0x1d	IntConst	1	value=0 (0x00000000)
+41	411	291	452	320	0x14	LetBool	0	
+42	412	292	429	301	0x00	LocalVariable	1	path=[CallFunc_Not_PreBool_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+43	429	301	452	320	0x68	CallMath	1	function=-69:import68:Not_PreBool
+44	434	310	451	319	0x00	LocalVariable	2	path=[___bool_True_if_break_was_hit_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+45	451	319	452	320	0x16	EndFunctionParms	2	
+46	452	320	535	379	0x0f	Let	0	path=[CallFunc_Array_Length_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+47	469	329	486	338	0x00	LocalVariable	1	path=[CallFunc_Array_Length_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+48	486	338	535	379	0x19	Context	1	skip_stored=19 result=path=[CallFunc_Array_Length_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+49	487	339	492	348	0x20	ObjectConst	2	object=-88:import87:Default__KismetArrayLibrary
+50	512	360	535	379	0x1c	FinalFunction	2	function=-63:import62:Array_Length
+51	517	369	534	378	0x00	LocalVariable	3	path=[CallFunc_GetDataTableColumnAsString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+52	534	378	535	379	0x16	EndFunctionParms	3	
+53	535	379	593	417	0x14	LetBool	0	
+54	536	380	553	389	0x00	LocalVariable	1	path=[CallFunc_Less_IntInt_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+55	553	389	593	417	0x68	CallMath	1	function=-68:import67:Less_IntInt
+56	558	398	575	407	0x00	LocalVariable	2	path=[___int_Loop_Counter_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+57	575	407	592	416	0x00	LocalVariable	2	path=[CallFunc_Array_Length_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+58	592	416	593	417	0x16	EndFunctionParms	2	
+59	593	417	651	455	0x14	LetBool	0	
+60	594	418	611	427	0x00	LocalVariable	1	path=[CallFunc_BooleanAND_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+61	611	427	651	455	0x68	CallMath	1	function=-65:import64:BooleanAND
+62	616	436	633	445	0x00	LocalVariable	2	path=[CallFunc_Not_PreBool_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+63	633	445	650	454	0x00	LocalVariable	2	path=[CallFunc_Less_IntInt_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+64	650	454	651	455	0x16	EndFunctionParms	2	
+65	651	455	669	465	0x4f	PopExecutionFlowIfNot	0	
+66	652	456	669	465	0x00	LocalVariable	1	path=[CallFunc_BooleanAND_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+67	669	465	720	492	0x0f	Let	0	path=[___int_Array_Index_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+68	686	474	703	483	0x00	LocalVariable	1	path=[___int_Array_Index_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+69	703	483	720	492	0x00	LocalVariable	1	path=[___int_Loop_Counter_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+70	720	492	725	497	0x4c	PushExecutionFlow	0	target_logical=995
+71	725	497	803	547	0x0f	Let	0	path=[CallFunc_GetCharacterID_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+72	742	506	759	515	0x00	LocalVariable	1	path=[CallFunc_GetCharacterID_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+73	759	515	803	547	0x19	Context	1	skip_stored=10 result=path=[CallFunc_GetCharacterID_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+74	760	516	777	525	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Character_BP] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+75	797	537	803	547	0x1c	FinalFunction	2	function=-86:import85:GetCharacterID
+76	802	546	803	547	0x16	EndFunctionParms	3	
+77	803	547	860	584	0x0f	Let	0	path=[CallFunc_Conv_NameToString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+78	820	556	837	565	0x00	LocalVariable	1	path=[CallFunc_Conv_NameToString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+79	837	565	860	584	0x68	CallMath	1	function=-72:import71:Conv_NameToString
+80	842	574	859	583	0x00	LocalVariable	2	path=[CallFunc_GetCharacterID_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+81	859	583	860	584	0x16	EndFunctionParms	2	
+82	860	584	935	643	0x19	Context	0	skip_stored=37 result=path=[] owner=0:null
+83	861	585	866	594	0x20	ObjectConst	1	object=-88:import87:Default__KismetArrayLibrary
+84	878	606	935	643	0x1c	FinalFunction	1	function=-62:import61:Array_Get
+85	883	615	900	624	0x00	LocalVariable	2	path=[CallFunc_GetDataTableColumnAsString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+86	900	624	917	633	0x00	LocalVariable	2	path=[___int_Array_Index_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+87	917	633	934	642	0x00	LocalVariable	2	path=[CallFunc_Array_Get_Item] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+88	934	642	935	643	0x16	EndFunctionParms	2	
+89	935	643	993	681	0x14	LetBool	0	
+90	936	644	953	653	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_StrStr_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+91	953	653	993	681	0x68	CallMath	1	function=-74:import73:EqualEqual_StrStr
+92	958	662	975	671	0x00	LocalVariable	2	path=[CallFunc_Array_Get_Item] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+93	975	671	992	680	0x00	LocalVariable	2	path=[CallFunc_Conv_NameToString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+94	992	680	993	681	0x16	EndFunctionParms	2	
+95	993	681	1011	691	0x4f	PopExecutionFlowIfNot	0	
+96	994	682	1011	691	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_StrStr_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+97	1011	691	1016	696	0x4c	PushExecutionFlow	0	target_logical=1069
+98	1016	696	1078	738	0x0f	Let	0	path=[CallFunc_Add_IntInt_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+99	1033	705	1050	714	0x00	LocalVariable	1	path=[CallFunc_Add_IntInt_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+100	1050	714	1078	738	0x68	CallMath	1	function=-64:import63:Add_IntInt
+101	1055	723	1072	732	0x00	LocalVariable	2	path=[___int_Array_Index_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+102	1072	732	1077	737	0x1d	IntConst	2	value=1 (0x00000001)
+103	1077	737	1078	738	0x16	EndFunctionParms	2	
+104	1078	738	1135	775	0x0f	Let	0	path=[CallFunc_Conv_IntToString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+105	1095	747	1112	756	0x00	LocalVariable	1	path=[CallFunc_Conv_IntToString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+106	1112	756	1135	775	0x68	CallMath	1	function=-71:import70:Conv_IntToString
+107	1117	765	1134	774	0x00	LocalVariable	2	path=[CallFunc_Add_IntInt_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+108	1134	774	1135	775	0x16	EndFunctionParms	2	
+109	1135	775	1192	812	0x0f	Let	0	path=[CallFunc_Conv_StringToName_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+110	1152	784	1169	793	0x00	LocalVariable	1	path=[CallFunc_Conv_StringToName_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+111	1169	793	1192	812	0x68	CallMath	1	function=-73:import72:Conv_StringToName
+112	1174	802	1191	811	0x00	LocalVariable	2	path=[CallFunc_Conv_IntToString_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+113	1191	811	1192	812	0x16	EndFunctionParms	2	
+114	1192	812	1281	881	0x14	LetBool	0	
+115	1193	813	1210	822	0x00	LocalVariable	1	path=[CallFunc_GetDataTableRowFromName_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+116	1210	822	1281	881	0x19	Context	1	skip_stored=37 result=path=[CallFunc_GetDataTableRowFromName_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+117	1211	823	1216	832	0x20	ObjectConst	2	object=-49:import48:Default__DataTableFunctionLibrary
+118	1236	844	1281	881	0x1c	FinalFunction	2	function=-61:import60:GetDataTableRowFromName
+119	1241	853	1246	862	0x20	ObjectConst	3	object=-48:import47:OPHeroBTList
+120	1246	862	1263	871	0x00	LocalVariable	3	path=[CallFunc_Conv_StringToName_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+121	1263	871	1280	880	0x00	LocalVariable	3	path=[CallFunc_GetDataTableRowFromName_OutRow] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+122	1280	880	1281	881	0x16	EndFunctionParms	3	
+123	1281	881	1299	891	0x4f	PopExecutionFlowIfNot	0	
+124	1282	882	1299	891	0x00	LocalVariable	1	path=[CallFunc_GetDataTableRowFromName_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+125	1299	891	1392	972	0x19	Context	0	skip_stored=59 result=path=[] owner=0:null
+126	1300	892	1317	901	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsBehavior_Tree_Component] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+127	1329	913	1392	972	0x1b	VirtualFunction	1	function=SetDynamicSubtree
+128	1338	926	1357	953	0x2f	StructConst	2	struct=-128:import127:GameplayTag size=12
+129	1347	939	1356	952	0x21	NameConst	3	name=bt_ai_hero.fight.skill
+130	1356	952	1357	953	0x30	EndStructConst	3	
+131	1357	953	1391	971	0x42	StructMemberContext	2	path=[skillBT_14_7097152B487C6D3408662384FA27633F] owner=-135:import134:StructHeroBT
+132	1374	962	1391	971	0x00	LocalVariable	3	path=[CallFunc_GetDataTableRowFromName_OutRow] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+133	1391	971	1392	972	0x16	EndFunctionParms	2	
+134	1392	972	1393	973	0x4d	PopExecutionFlow	0	
+135	1393	973	1399	983	0x1c	FinalFunction	0	function=-83:import82:UpdateTeamInfos
+136	1398	982	1399	983	0x16	EndFunctionParms	1	
+137	1399	983	1406	994	0x1c	FinalFunction	0	function=-57:import56:SetActorTickEnabled
+138	1404	992	1405	993	0x27	True	1	
+139	1405	993	1406	994	0x16	EndFunctionParms	1	
+140	1406	994	1407	995	0x4d	PopExecutionFlow	0	
+141	1407	995	1469	1037	0x0f	Let	0	path=[CallFunc_Add_IntInt_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+142	1424	1004	1441	1013	0x00	LocalVariable	1	path=[CallFunc_Add_IntInt_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+143	1441	1013	1469	1037	0x68	CallMath	1	function=-64:import63:Add_IntInt
+144	1446	1022	1463	1031	0x00	LocalVariable	2	path=[___int_Loop_Counter_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+145	1463	1031	1468	1036	0x1d	IntConst	2	value=1 (0x00000001)
+146	1468	1036	1469	1037	0x16	EndFunctionParms	2	
+147	1469	1037	1520	1064	0x0f	Let	0	path=[___int_Loop_Counter_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+148	1486	1046	1503	1055	0x00	LocalVariable	1	path=[___int_Loop_Counter_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+149	1503	1055	1520	1064	0x00	LocalVariable	1	path=[CallFunc_Add_IntInt_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+150	1520	1064	1525	1069	0x06	Jump	0	target_logical=291
+151	1525	1069	1544	1080	0x14	LetBool	0	
+152	1526	1070	1543	1079	0x00	LocalVariable	1	path=[___bool_True_if_break_was_hit_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+153	1543	1079	1544	1080	0x27	True	1	
+154	1544	1080	1545	1081	0x4d	PopExecutionFlow	0	
+155	1545	1081	1591	1119	0x14	LetBool	0	
+156	1546	1082	1563	1091	0x00	LocalVariable	1	path=[CallFunc_UseBlackboard_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+157	1563	1091	1591	1119	0x1c	FinalFunction	1	function=-53:import52:UseBlackboard
+158	1568	1100	1573	1109	0x20	ObjectConst	2	object=-11:import10:BBFighter
+159	1573	1109	1590	1118	0x00	LocalVariable	2	path=[CallFunc_UseBlackboard_BlackboardComponent] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+160	1590	1118	1591	1119	0x16	EndFunctionParms	2	
+161	1591	1119	1626	1138	0x5f	LetObj	0	
+162	1592	1120	1609	1129	0x01	InstanceVariable	1	path=[Blackboard Component] owner=5:export4:OPAIControllerMobaBP_C
+163	1609	1129	1626	1138	0x00	LocalVariable	1	path=[CallFunc_UseBlackboard_BlackboardComponent] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+164	1626	1138	1669	1169	0x14	LetBool	0	
+165	1627	1139	1644	1148	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+166	1644	1148	1669	1169	0x68	CallMath	1	function=-67:import66:EqualEqual_ByteByte
+167	1649	1157	1666	1166	0x00	LocalVariable	2	path=[CallFunc_GetLane_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+168	1666	1166	1668	1168	0x24	ByteConst	2	byte=5
+169	1668	1168	1669	1169	0x16	EndFunctionParms	2	
+170	1669	1169	1704	1188	0x14	LetBool	0	
+171	1670	1170	1687	1179	0x00	LocalVariable	1	path=[___bool_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+172	1687	1179	1704	1188	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+173	1704	1188	1817	1265	0x14	LetBool	0	
+174	1705	1189	1722	1198	0x00	LocalVariable	1	path=[CallFunc_RunBehaviorTree_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+175	1722	1198	1817	1265	0x1b	VirtualFunction	1	function=RunBehaviorTree
+176	1731	1211	1816	1264	0x69	SwitchValue	2	cases=2 end_logical=1264 next_logical=1241 next_logical=1255
+177	1738	1218	1755	1227	0x00	LocalVariable	3	path=[___bool_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+178	1755	1227	1756	1228	0x28	False	3	
+179	1760	1232	1777	1241	0x01	InstanceVariable	3	path=[BTAgentLinner] owner=-41:import40:OPMobaAIController
+180	1777	1241	1778	1242	0x27	True	3	
+181	1782	1246	1799	1255	0x01	InstanceVariable	3	path=[BTAgentJungler] owner=-41:import40:OPMobaAIController
+182	1799	1255	1816	1264	0x00	LocalVariable	3	path=[K2Node_Select_Default] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+183	1816	1264	1817	1265	0x16	EndFunctionParms	2	
+184	1817	1265	1827	1279	0x1b	VirtualFunction	0	function=OnStartedAIBT
+185	1826	1278	1827	1279	0x16	EndFunctionParms	1	
+186	1827	1279	1870	1310	0x14	LetBool	0	
+187	1828	1280	1845	1289	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+188	1845	1289	1870	1310	0x68	CallMath	1	function=-67:import66:EqualEqual_ByteByte
+189	1850	1298	1867	1307	0x00	LocalVariable	2	path=[CallFunc_GetLane_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+190	1867	1307	1869	1309	0x24	ByteConst	2	byte=5
+191	1869	1309	1870	1310	0x16	EndFunctionParms	2	
+192	1870	1310	1888	1320	0x4f	PopExecutionFlowIfNot	0	
+193	1871	1311	1888	1320	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+194	1888	1320	1937	1361	0x0f	Let	0	path=[CallFunc_MakeLiteralName_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+195	1905	1329	1922	1338	0x00	LocalVariable	1	path=[CallFunc_MakeLiteralName_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+196	1922	1338	1937	1361	0x68	CallMath	1	function=-78:import77:MakeLiteralName
+197	1927	1347	1936	1360	0x21	NameConst	2	name=SpawnerActorType
+198	1936	1360	1937	1361	0x16	EndFunctionParms	2	
+199	1937	1361	1961	1381	0x14	LetBool	0	
+200	1938	1362	1955	1371	0x00	LocalVariable	1	path=[CallFunc_RandomBool_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+201	1955	1371	1961	1381	0x68	CallMath	1	function=-70:import69:RandomBool
+202	1960	1380	1961	1381	0x16	EndFunctionParms	2	
+203	1961	1381	2003	1411	0x0f	Let	0	path=[CallFunc_MakeLiteralByte_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+204	1978	1390	1995	1399	0x00	LocalVariable	1	path=[CallFunc_MakeLiteralByte_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+205	1995	1399	2003	1411	0x68	CallMath	1	function=-77:import76:MakeLiteralByte
+206	2000	1408	2002	1410	0x24	ByteConst	2	byte=52
+207	2002	1410	2003	1411	0x16	EndFunctionParms	2	
+208	2003	1411	2045	1441	0x0f	Let	0	path=[CallFunc_MakeLiteralByte_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+209	2020	1420	2037	1429	0x00	LocalVariable	1	path=[CallFunc_MakeLiteralByte_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+210	2037	1429	2045	1441	0x68	CallMath	1	function=-77:import76:MakeLiteralByte
+211	2042	1438	2044	1440	0x24	ByteConst	2	byte=53
+212	2044	1440	2045	1441	0x16	EndFunctionParms	2	
+213	2045	1441	2080	1460	0x14	LetBool	0	
+214	2046	1442	2063	1451	0x00	LocalVariable	1	path=[___bool_Variable_3] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+215	2063	1451	2080	1460	0x00	LocalVariable	1	path=[CallFunc_RandomBool_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+216	2080	1460	2205	1541	0x0f	Let	0	path=[CallFunc_Conv_ByteToInt_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+217	2097	1469	2114	1478	0x00	LocalVariable	1	path=[CallFunc_Conv_ByteToInt_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+218	2114	1478	2205	1541	0x68	CallMath	1	function=-66:import65:Conv_ByteToInt
+219	2119	1487	2204	1540	0x69	SwitchValue	2	cases=2 end_logical=1540 next_logical=1517 next_logical=1531
+220	2126	1494	2143	1503	0x00	LocalVariable	3	path=[___bool_Variable_3] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+221	2143	1503	2144	1504	0x28	False	3	
+222	2148	1508	2165	1517	0x00	LocalVariable	3	path=[CallFunc_MakeLiteralByte_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+223	2165	1517	2166	1518	0x27	True	3	
+224	2170	1522	2187	1531	0x00	LocalVariable	3	path=[CallFunc_MakeLiteralByte_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+225	2187	1531	2204	1540	0x00	LocalVariable	3	path=[K2Node_Select_Default_3] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+226	2204	1540	2205	1541	0x16	EndFunctionParms	2	
+227	2205	1541	2275	1591	0x19	Context	0	skip_stored=28 result=path=[] owner=0:null
+228	2206	1542	2223	1551	0x01	InstanceVariable	1	path=[Blackboard Component] owner=5:export4:OPAIControllerMobaBP_C
+229	2235	1563	2275	1591	0x1c	FinalFunction	1	function=-55:import54:SetValueAsInt
+230	2240	1572	2257	1581	0x00	LocalVariable	2	path=[CallFunc_MakeLiteralName_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+231	2257	1581	2274	1590	0x00	LocalVariable	2	path=[CallFunc_Conv_ByteToInt_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+232	2274	1590	2275	1591	0x16	EndFunctionParms	2	
+233	2275	1591	2276	1592	0x4d	PopExecutionFlow	0	
+234	2276	1592	2295	1603	0x31	SetArray	0	
+235	2277	1593	2294	1602	0x00	LocalVariable	1	path=[CallFunc_GetCurrentlyPerceivedActors_OutActors] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+236	2294	1602	2295	1603	0x32	EndArray	1	
+237	2295	1603	2349	1645	0x19	Context	0	skip_stored=20 result=path=[] owner=0:null
+238	2296	1604	2313	1613	0x01	InstanceVariable	1	path=[AIPerception] owner=5:export4:OPAIControllerMobaBP_C
+239	2325	1625	2349	1645	0x1c	FinalFunction	1	function=-54:import53:GetCurrentlyPerceivedActors
+240	2330	1634	2331	1635	0x2a	NoObject	2	
+241	2331	1635	2348	1644	0x00	LocalVariable	2	path=[CallFunc_GetCurrentlyPerceivedActors_OutActors] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+242	2348	1644	2349	1645	0x16	EndFunctionParms	2	
+243	2349	1645	2372	1664	0x1c	FinalFunction	0	function=-82:import81:UpdateRecognitionActors
+244	2354	1654	2371	1663	0x00	LocalVariable	1	path=[CallFunc_GetCurrentlyPerceivedActors_OutActors] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+245	2371	1663	2372	1664	0x16	EndFunctionParms	1	
+246	2372	1664	2373	1665	0x4d	PopExecutionFlow	0	
+247	2373	1665	2378	1670	0x4c	PushExecutionFlow	0	target_logical=2348
+248	2378	1670	2403	1691	0x5f	LetObj	0	
+249	2379	1671	2396	1680	0x00	LocalVariable	1	path=[CallFunc_GetOPTutorialManager_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+250	2396	1680	2403	1691	0x68	CallMath	1	function=-85:import84:GetOPTutorialManager
+251	2401	1689	2402	1690	0x17	Self	2	
+252	2402	1690	2403	1691	0x16	EndFunctionParms	2	
+253	2403	1691	2444	1720	0x14	LetBool	0	
+254	2404	1692	2421	1701	0x00	LocalVariable	1	path=[CallFunc_IsValid_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+255	2421	1701	2444	1720	0x68	CallMath	1	function=-76:import75:IsValid
+256	2426	1710	2443	1719	0x00	LocalVariable	2	path=[CallFunc_GetOPTutorialManager_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+257	2443	1719	2444	1720	0x16	EndFunctionParms	2	
+258	2444	1720	2466	1734	0x07	JumpIfNot	0	offset_logical=2115
+259	2449	1725	2466	1734	0x00	LocalVariable	1	path=[CallFunc_IsValid_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+260	2466	1734	2491	1755	0x5f	LetObj	0	
+261	2467	1735	2484	1744	0x00	LocalVariable	1	path=[CallFunc_GetOPTutorialManager_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+262	2484	1744	2491	1755	0x68	CallMath	1	function=-85:import84:GetOPTutorialManager
+263	2489	1753	2490	1754	0x17	Self	2	
+264	2490	1754	2491	1755	0x16	EndFunctionParms	2	
+265	2491	1755	2569	1805	0x0f	Let	0	path=[CallFunc_GetGameMode_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+266	2508	1764	2525	1773	0x00	LocalVariable	1	path=[CallFunc_GetGameMode_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+267	2525	1773	2569	1805	0x19	Context	1	skip_stored=10 result=path=[CallFunc_GetGameMode_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+268	2526	1774	2543	1783	0x00	LocalVariable	2	path=[CallFunc_GetOPTutorialManager_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+269	2563	1795	2569	1805	0x1c	FinalFunction	2	function=-84:import83:GetGameMode
+270	2568	1804	2569	1805	0x16	EndFunctionParms	3	
+271	2569	1805	2612	1836	0x14	LetBool	0	
+272	2570	1806	2587	1815	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+273	2587	1815	2612	1836	0x68	CallMath	1	function=-67:import66:EqualEqual_ByteByte
+274	2592	1824	2609	1833	0x00	LocalVariable	2	path=[CallFunc_GetGameMode_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+275	2609	1833	2611	1835	0x24	ByteConst	2	byte=100
+276	2611	1835	2612	1836	0x16	EndFunctionParms	2	
+277	2612	1836	2634	1850	0x07	JumpIfNot	0	offset_logical=2115
+278	2617	1841	2634	1850	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+279	2634	1850	2674	1878	0x0f	Let	0	path=[CallFunc_GetLane_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+280	2651	1859	2668	1868	0x00	LocalVariable	1	path=[CallFunc_GetLane_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+281	2668	1868	2674	1878	0x1c	FinalFunction	1	function=-80:import79:GetLane
+282	2673	1877	2674	1878	0x16	EndFunctionParms	2	
+283	2674	1878	2720	1916	0x14	LetBool	0	
+284	2675	1879	2692	1888	0x00	LocalVariable	1	path=[CallFunc_UseBlackboard_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+285	2692	1888	2720	1916	0x1c	FinalFunction	1	function=-53:import52:UseBlackboard
+286	2697	1897	2702	1906	0x20	ObjectConst	2	object=-11:import10:BBFighter
+287	2702	1906	2719	1915	0x00	LocalVariable	2	path=[CallFunc_UseBlackboard_BlackboardComponent_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+288	2719	1915	2720	1916	0x16	EndFunctionParms	2	
+289	2720	1916	2755	1935	0x5f	LetObj	0	
+290	2721	1917	2738	1926	0x01	InstanceVariable	1	path=[Blackboard Component] owner=5:export4:OPAIControllerMobaBP_C
+291	2738	1926	2755	1935	0x00	LocalVariable	1	path=[CallFunc_UseBlackboard_BlackboardComponent_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+292	2755	1935	2778	1954	0x5f	LetObj	0	
+293	2756	1936	2773	1945	0x00	LocalVariable	1	path=[___object_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+294	2773	1945	2778	1954	0x20	ObjectConst	1	object=-7:import6:BTAgentMoba_TutorialLinner
+295	2778	1954	2801	1973	0x5f	LetObj	0	
+296	2779	1955	2796	1964	0x00	LocalVariable	1	path=[___object_Variable_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+297	2796	1964	2801	1973	0x20	ObjectConst	1	object=-6:import5:BTAgentMoba_TutorialJungler
+298	2801	1973	2844	2004	0x14	LetBool	0	
+299	2802	1974	2819	1983	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_3] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+300	2819	1983	2844	2004	0x68	CallMath	1	function=-67:import66:EqualEqual_ByteByte
+301	2824	1992	2841	2001	0x00	LocalVariable	2	path=[CallFunc_GetLane_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+302	2841	2001	2843	2003	0x24	ByteConst	2	byte=5
+303	2843	2003	2844	2004	0x16	EndFunctionParms	2	
+304	2844	2004	2879	2023	0x14	LetBool	0	
+305	2845	2005	2862	2014	0x00	LocalVariable	1	path=[___bool_Variable_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+306	2862	2014	2879	2023	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_3] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+307	2879	2023	2992	2100	0x14	LetBool	0	
+308	2880	2024	2897	2033	0x00	LocalVariable	1	path=[CallFunc_RunBehaviorTree_ReturnValue_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+309	2897	2033	2992	2100	0x1b	VirtualFunction	1	function=RunBehaviorTree
+310	2906	2046	2991	2099	0x69	SwitchValue	2	cases=2 end_logical=2099 next_logical=2076 next_logical=2090
+311	2913	2053	2930	2062	0x00	LocalVariable	3	path=[___bool_Variable_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+312	2930	2062	2931	2063	0x28	False	3	
+313	2935	2067	2952	2076	0x00	LocalVariable	3	path=[___object_Variable] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+314	2952	2076	2953	2077	0x27	True	3	
+315	2957	2081	2974	2090	0x00	LocalVariable	3	path=[___object_Variable_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+316	2974	2090	2991	2099	0x00	LocalVariable	3	path=[K2Node_Select_Default_2] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+317	2991	2099	2992	2100	0x16	EndFunctionParms	2	
+318	2992	2100	3002	2114	0x1b	VirtualFunction	0	function=OnStartedAIBT
+319	3001	2113	3002	2114	0x16	EndFunctionParms	1	
+320	3002	2114	3003	2115	0x4d	PopExecutionFlow	0	
+321	3003	2115	3061	2153	0x0f	Let	0	path=[CallFunc_GetCurrentMapType_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+322	3020	2124	3037	2133	0x00	LocalVariable	1	path=[CallFunc_GetCurrentMapType_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+323	3037	2133	3061	2153	0x68	CallMath	1	function=-79:import78:GetCurrentMapType
+324	3042	2142	3043	2143	0x17	Self	2	
+325	3043	2143	3060	2152	0x00	LocalVariable	2	path=[CallFunc_GetCurrentMapType_OutIsValid] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+326	3060	2152	3061	2153	0x16	EndFunctionParms	2	
+327	3061	2153	3104	2184	0x14	LetBool	0	
+328	3062	2154	3079	2163	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_4] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+329	3079	2163	3104	2184	0x68	CallMath	1	function=-67:import66:EqualEqual_ByteByte
+330	3084	2172	3101	2181	0x00	LocalVariable	2	path=[CallFunc_GetCurrentMapType_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+331	3101	2181	3103	2183	0x24	ByteConst	2	byte=4
+332	3103	2183	3104	2184	0x16	EndFunctionParms	2	
+333	3104	2184	3126	2198	0x07	JumpIfNot	0	offset_logical=2315
+334	3109	2189	3126	2198	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_4] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+335	3126	2198	3134	2210	0x1c	FinalFunction	0	function=-81:import80:SetLane
+336	3131	2207	3133	2209	0x24	ByteConst	1	byte=4
+337	3133	2209	3134	2210	0x16	EndFunctionParms	1	
+338	3134	2210	3180	2248	0x14	LetBool	0	
+339	3135	2211	3152	2220	0x00	LocalVariable	1	path=[CallFunc_UseBlackboard_ReturnValue_3] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+340	3152	2220	3180	2248	0x1c	FinalFunction	1	function=-53:import52:UseBlackboard
+341	3157	2229	3162	2238	0x20	ObjectConst	2	object=-11:import10:BBFighter
+342	3162	2238	3179	2247	0x00	LocalVariable	2	path=[CallFunc_UseBlackboard_BlackboardComponent_3] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+343	3179	2247	3180	2248	0x16	EndFunctionParms	2	
+344	3180	2248	3215	2267	0x5f	LetObj	0	
+345	3181	2249	3198	2258	0x01	InstanceVariable	1	path=[Blackboard Component] owner=5:export4:OPAIControllerMobaBP_C
+346	3198	2258	3215	2267	0x00	LocalVariable	1	path=[CallFunc_UseBlackboard_BlackboardComponent_3] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+347	3215	2267	3248	2300	0x14	LetBool	0	
+348	3216	2268	3233	2277	0x00	LocalVariable	1	path=[CallFunc_RunBehaviorTree_ReturnValue_3] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+349	3233	2277	3248	2300	0x1b	VirtualFunction	1	function=RunBehaviorTree
+350	3242	2290	3247	2299	0x20	ObjectConst	2	object=-5:import4:BTAgentMoba_ARAM
+351	3247	2299	3248	2300	0x16	EndFunctionParms	2	
+352	3248	2300	3258	2314	0x1b	VirtualFunction	0	function=OnStartedAIBT
+353	3257	2313	3258	2314	0x16	EndFunctionParms	1	
+354	3258	2314	3259	2315	0x4d	PopExecutionFlow	0	
+355	3259	2315	3299	2343	0x0f	Let	0	path=[CallFunc_GetLane_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+356	3276	2324	3293	2333	0x00	LocalVariable	1	path=[CallFunc_GetLane_ReturnValue] owner=1:export0:ExecuteUbergraph_OPAIControllerMobaBP
+357	3293	2333	3299	2343	0x1c	FinalFunction	1	function=-80:import79:GetLane
+358	3298	2342	3299	2343	0x16	EndFunctionParms	2	
+359	3299	2343	3304	2348	0x06	Jump	0	target_logical=1081
+360	3304	2348	3346	2402	0x68	CallMath	0	function=-75:import74:Delay
+361	3309	2357	3310	2358	0x17	Self	1	
+362	3310	2358	3315	2363	0x1e	FloatConst	1	float=10.0
+363	3315	2363	3345	2401	0x2f	StructConst	1	struct=-126:import125:LatentActionInfo size=32
+364	3324	2376	3329	2381	0x5b	SkipOffsetConst	2	value=15 (0x0000000f)
+365	3329	2381	3334	2386	0x1d	IntConst	2	value=-1828554012 (0x93027ae4)
+366	3334	2386	3343	2399	0x21	NameConst	2	name=ExecuteUbergraph_OPAIControllerMobaBP
+367	3343	2399	3344	2400	0x17	Self	2	
+368	3344	2400	3345	2401	0x30	EndStructConst	2	
+369	3345	2401	3346	2402	0x16	EndFunctionParms	1	
+370	3346	2402	3347	2403	0x4d	PopExecutionFlow	0	
+371	3347	2403	3393	2445	0x19	Context	0	skip_stored=20 result=path=[] owner=0:null
+372	3348	2404	3365	2413	0x01	InstanceVariable	1	path=[BrainComponent] owner=-16:import15:AIController
+373	3377	2425	3393	2445	0x1b	VirtualFunction	1	function=StopLogic
+374	3386	2438	3392	2444	0x1f	StringConst	2	string=dead
+375	3392	2444	3393	2445	0x16	EndFunctionParms	2	
+376	3393	2445	3394	2446	0x4d	PopExecutionFlow	0	
+377	3394	2446	3396	2448	0x04	Return	0	
+378	3395	2447	3396	2448	0x0b	Nothing	1	
+379	3396	2448	3397	2449	0x53	EndOfScript	0	
+summary	stored_consumed	3397
+summary	logical_consumed	2449
+summary	expected_stored	3397
+summary	expected_logical	2449
+summary	root_count	97

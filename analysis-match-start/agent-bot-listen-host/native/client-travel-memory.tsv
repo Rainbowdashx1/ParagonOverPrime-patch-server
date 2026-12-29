@@ -1,0 +1,81 @@
+requested	address	value	kind	preview
+1455b7b80	1455b7b40	0x1455ae248	ascii	ClientStopCameraShakesFromSource
+1455b7b80	1455b7b48	0x143ba8f70	.text	
+1455b7b80	1455b7b50	0x1455ae270	ascii	ClientStopForceFeedback
+1455b7b80	1455b7b58	0x143ba9040	.text	
+1455b7b80	1455b7b60	0x1455ae288	ascii	ClientTeamMessage
+1455b7b80	1455b7b68	0x143ba9110	.text	
+1455b7b80	1455b7b70	0x1455ae2a0	ascii	ClientTravel
+1455b7b80	1455b7b78	0x143ba9280	.text	
+1455b7b80	1455b7b80	0x1455ae2b0	ascii	ClientTravelInternal
+1455b7b80	1455b7b88	0x143ba9400	.text	
+1455b7b80	1455b7b90	0x1455ae2c8	ascii	ClientUnmutePlayer
+1455b7b80	1455b7b98	0x143ba9580	.text	
+1455b7b80	1455b7ba0	0x1455ae2e0	ascii	ClientUpdateLevelStreamingStatus
+1455b7b80	1455b7ba8	0x143ba96a0	.text	
+1455b7b80	1455b7bb0	0x1455ae308	ascii	ClientUpdateMultipleLevelsStreamingStatus
+1455b7b80	1455b7bb8	0x143ba9860	.text	
+1455b7b80	1455b7bc0	0x1455ae338	ascii	ClientVoiceHandshakeComplete
+1455b7b80	1455b7bc8	0x143ba9900	.text	
+1455b7b80	1455b7bd0	0x1455ae358	ascii	ClientWasKicked
+1455b7b80	1455b7bd8	0x143ba9920	.text	
+1455b7b80	1455b7be0	0x145506dd8	ascii	ConsoleKey
+1455b7b80	1455b7be8	0x143ba99e0	.text	
+1455b7b80	1455b7bf0	0x1455ae368	ascii	DeprojectMousePositionToWorld
+1455b7b80	1455b7bf8	0x143ba9ad0	.text	
+1455b7b80	1455b7c00	0x1455ae388	ascii	DeprojectScreenPositionToWorld
+1455b7b80	1455b7c08	0x143ba9bd0	.text	
+1455b7b80	1455b7c10	0x1455ae3a8	ascii	EnableCheats
+1455b7b80	1455b7c18	0x143ba9d60	.text	
+1455b7b80	1455b7c20	0x144afd95c	ascii	FOV
+1455b7b80	1455b7c28	0x143ba9d80	.text	
+1455b7b80	1455b7c30	0x1455ae3b8	ascii	GetFocalLocation
+1455b7b80	1455b7c38	0x143ba9f30	.text	
+1455b7b80	1455b7c40	0x1455ae3d0	ascii	GetHitResultUnderCursor
+1455b7b80	1455b7c48	0x143ba9fa0	.text	
+1455b7b80	1455b7c50	0x1455ae3e8	ascii	GetHitResultUnderCursorByChannel
+1455b7b80	1455b7c58	0x143baa130	.text	
+1455b7b80	1455b7c60	0x1455ae410	ascii	GetHitResultUnderCursorForObjects
+1455b7b80	1455b7c68	0x143baa2c0	.text	
+1455b7b80	1455b7c70	0x1455ae438	ascii	GetHitResultUnderFinger
+1455b7b80	1455b7c78	0x143baa450	.text	
+1455b5520	1455b54e0	0x143ba3e70	.text	
+1455b5520	1455b54e8	0x1455ae248	ascii	ClientStopCameraShakesFromSource
+1455b5520	1455b54f0	0x143ba3ea0	.text	
+1455b5520	1455b54f8	0x1455ae270	ascii	ClientStopForceFeedback
+1455b5520	1455b5500	0x143ba3ed0	.text	
+1455b5520	1455b5508	0x1455ae288	ascii	ClientTeamMessage
+1455b5520	1455b5510	0x143ba3f00	.text	
+1455b5520	1455b5518	0x1455ae2a0	ascii	ClientTravel
+1455b5520	1455b5520	0x143ba3f40	.text	
+1455b5520	1455b5528	0x1455ae2b0	ascii	ClientTravelInternal
+1455b5520	1455b5530	0x143ba3f70	.text	
+1455b5520	1455b5538	0x1455ae2c8	ascii	ClientUnmutePlayer
+1455b5520	1455b5540	0x143ba4030	.text	
+1455b5520	1455b5548	0x1455ae2e0	ascii	ClientUpdateLevelStreamingStatus
+1455b5520	1455b5550	0x143ba4060	.text	
+1455b5520	1455b5558	0x1455ae308	ascii	ClientUpdateMultipleLevelsStreamingStatus
+1455b5520	1455b5560	0x143ba4090	.text	
+1455b5520	1455b5568	0x1455ae338	ascii	ClientVoiceHandshakeComplete
+1455b5520	1455b5570	0x143ba40c0	.text	
+1455b5520	1455b5578	0x1455ae358	ascii	ClientWasKicked
+1455b5520	1455b5580	0x143ba40f0	.text	
+1455b5520	1455b5588	0x145506dd8	ascii	ConsoleKey
+1455b5520	1455b5590	0x143ba4120	.text	
+1455b5520	1455b5598	0x1455ae368	ascii	DeprojectMousePositionToWorld
+1455b5520	1455b55a0	0x143ba4150	.text	
+1455b5520	1455b55a8	0x1455ae388	ascii	DeprojectScreenPositionToWorld
+1455b5520	1455b55b0	0x143ba4180	.text	
+1455b5520	1455b55b8	0x1455ae3a8	ascii	EnableCheats
+1455b5520	1455b55c0	0x143ba41b0	.text	
+1455b5520	1455b55c8	0x144afd95c	ascii	FOV
+1455b5520	1455b55d0	0x143ba41e0	.text	
+1455b5520	1455b55d8	0x1455ae3b8	ascii	GetFocalLocation
+1455b5520	1455b55e0	0x143ba4250	.text	
+1455b5520	1455b55e8	0x1455ae3d0	ascii	GetHitResultUnderCursor
+1455b5520	1455b55f0	0x143ba4280	.text	
+1455b5520	1455b55f8	0x1455ae3e8	ascii	GetHitResultUnderCursorByChannel
+1455b5520	1455b5600	0x143ba42b0	.text	
+1455b5520	1455b5608	0x1455ae410	ascii	GetHitResultUnderCursorForObjects
+1455b5520	1455b5610	0x143ba42e0	.text	
+1455b5520	1455b5618	0x1455ae438	ascii	GetHitResultUnderFinger

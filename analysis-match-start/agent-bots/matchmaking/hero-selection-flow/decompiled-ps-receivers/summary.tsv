@@ -1,0 +1,4 @@
+function_entry	function_end	requested_addresses	status	file
+141af5330	141af53ff	141af5330	ok	141af5330.c
+141af52a0	141af5328	141af52a0	ok	141af52a0.c
+141af51d0	141af529c	141af51d0	ok	141af51d0.c

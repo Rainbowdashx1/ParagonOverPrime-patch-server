@@ -1,0 +1,6 @@
+mm_matched	fields/types/default_wait_time=20	no_endpoint	pass
+accept_update	accept_without_pid	update_is_progress_only	pass
+force_join	port_number	match_type=3	pass
+ordering	matched<real_accept<MATCH_READY<force_join	pass
+hero_rpc	HeroID/FName+IsLockIn/bool	preview_then_lock	HeroSkinID/FName	pass
+tsv_shapes	message_schema=7	transitions=6	hero_rpc=4	evidence_map=4	pass

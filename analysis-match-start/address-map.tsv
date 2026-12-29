@@ -1,0 +1,30 @@
+category	address	role
+request	141450230	Constructor custom_ls_gamestart; sin campos propios; callback 14143bd90
+request	141a48be0	Crea JSON raíz y Protocol:string
+request	141a716b0	Registra callback, agrega pid:number y envía
+ack	14143bd90	Callback compartido create/gamestart; procesa gameWaitRoom y result
+ack	14146b030	Actualiza GameWaitRoom en manager+0x68; result==12 limpia flag de inicio
+push dispatch	141a62790	Difunde mensajes sin ack; llama 141507050, 14155fd20 y 141468b50 en ese orden
+custom push	141468b50	Procesa custom_ls_gameStart_Not, UseDediServer, force_join y mm_server_full
+non-dedicated	14144e6e0	UseDediServer=false; obtiene PlayerController y programa 14143bf00
+non-dedicated	14143bf00	Trampolín a 141436a90
+non-dedicated	141436a90	Lee manager+0xc8=GameWaitRoom.MapName y llama 14175bfb0
+map storage	141463270	Parser GameWaitRoom; escribe MapName en struct+0x60
+map storage	14146b030	Pasa manager+0x68 al parser; 0x68+0x60=0xc8
+dedicated	1415035a0	UseDediServer=true; marca espera y programa callback
+dedicated	1414d3e70	Trampolín con validación a 141503040
+dedicated	141503040	Incrementa contador, muestra UI.Connection_Check_Waiting y señala espera
+matchmaking push	141507050	mm_matched entra en 1415035a0; sus datos no incluyen ip/puerto
+force_join push	14155fd20	Lee force_join.ip:string, port:number, match_type:number y flags opcionales
+force_join URL	1415638d6	Lee ip
+force_join URL	141563984	Lee port; compone ip + ':' + decimal(port)
+force_join branch	14155c1b0	Ruta interna de conexión/rejoin según estado y connection_check_ok
+force_join callback	141526d30	Callback de loading con cadena ip:puerto; llama 14175bfb0
+loading	14175bfb0	OPLoadingScreen; prepara callback de viaje
+loading	1417591c0	Pasa modo 0, seamless=false y GUID cero a 14386a010
+travel	14386a010	Reenvía argumentos a 143ba5c30
+travel	143ba5c30	Construye parámetros, resuelve ClientTravelInternal y despacha virtual +0x220
+UFunction lookup	141f6db20	Busca UFunction por FName en la clase del objeto
+FName init	1407da5a0	Thunk lineal: RDX=1455ad600, RCX=1462dc0e0, salta a constructor FName
+FName string	1455ad600	UTF-16LE ClientTravelInternal
+virtual dispatch	vtable+0x220	Patrón UObject::ProcessEvent(object,UFunction*,params)

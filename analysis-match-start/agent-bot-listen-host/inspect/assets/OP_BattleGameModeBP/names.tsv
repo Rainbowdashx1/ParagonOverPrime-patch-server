@@ -1,0 +1,137 @@
+index	name
+0	/Game/InGame/Core/GameMode/OP_BattleGameModeBP
+1	/Game/InGame/Core/GameMode/OP_GameModeBP
+2	/Game/InGame/Core/GameMode/OP_GameStateBP
+3	/Game/InGame/Core/GameMode/OP_PlayerStateBP
+4	/Game/InGame/Core/PlayerController/OP_PlayerControllerBP
+5	/Game/InGame/ReplaySystem/OPReplayPlayerControllerBP
+6	/Script/CoreUObject
+7	/Script/Engine
+8	/Script/Overprime
+9	Actor
+10	AudioComponent
+11	AutoPilotSystem
+12	BlueprintGeneratedClass
+13	BoolProperty
+14	CallFunc_IsDedicatedServer_ReturnValue
+15	Class
+16	ComponentClass
+17	ComponentTemplate
+18	Damage System
+19	Default__BlueprintGeneratedClass
+20	Default__Function
+21	Default__InheritableComponentHandler
+22	Default__OP_BattleGameModeBP_C
+23	Default__OP_GameModeBP_C
+24	Default__OP_GameStateBP_C
+25	Default__OP_PlayerControllerBP_C
+26	Default__OP_PlayerStateBP_C
+27	Default__OPReplayPlayerControllerBP_C
+28	Default__SceneComponent
+29	Default__SCS_Node
+30	Default__SimpleConstructionScript
+31	DefaultSceneRoot
+32	DefaultSceneRoot_GEN_VARIABLE
+33	DefaultSceneRootNode
+34	Direction Component
+35	EntryPoint
+36	ExecuteUbergraph_OP_BattleGameModeBP
+37	FlashBlindSound_GEN_VARIABLE
+38	Function
+39	Game
+40	Game Event Dispatcher
+41	GameModeBase
+42	GameSessionClass
+43	GameStateClass
+44	Guid
+45	InheritableComponentHandler
+46	InternalVariableName
+47	IntProperty
+48	IsDedicatedServer
+49	K2_PostLogin
+50	K2Node_Event_NewPlayer
+51	KismetSystemLibrary
+52	NameProperty
+53	NewPlayer
+54	NODE_AddSceneCaptureComponent2D-0
+55	NODE_AddSceneCaptureComponent2D-2
+56	None
+57	Object
+58	ObjectProperty
+59	OP Loading Manager Component
+60	OP Timer Manager Component
+61	OP_BattleGameModeBP_C
+62	OP_CheatTerminalComponent
+63	OP_GameModeBP_C
+64	OP_GameSession
+65	OP_GameStateBP_C
+66	OP_PlayerControllerBP_C
+67	OP_PlayerStateBP_C
+68	OP_ReplayPawn
+69	OPAbnormalStateComponent
+70	OPAutoPilotComponent
+71	OPContollerEffectComponent
+72	OPDamageSystem
+73	OPDirectionComponent
+74	OPGameEventDispatcher
+75	OPGimmickManager
+76	OPLoadingManagerComponent
+77	OPPingSystemComponent
+78	OPReplayPlayerControllerBP_C
+79	OPRoundHandlerComponent
+80	OPSkillColliderManager
+81	OPSkillComponent
+82	OPSkillCrosshairManager
+83	OPSkillSystemReplicationTerminal
+84	OPSpawnerManager
+85	OPTimerManager
+86	OPUnitManager
+87	OPUnitRadar
+88	OPVolumeManager
+89	OPWaypointManager
+90	Package
+91	PingSystem
+92	PlayerController
+93	PlayerControllerClass
+94	PlayerStateClass
+95	PointerToUberGraphFrame
+96	PSCoolTimeManager
+97	PSInventoryManager
+98	ReceiveBeginPlay
+99	ReplaySpectatorPlayerControllerClass
+100	Round Handler
+101	SceneCaptureComponent2D
+102	SceneComponent
+103	ScriptStruct
+104	SCS_Node
+105	SimpleConstructionScript
+106	Skill Collider Manager
+107	Skill Crosshair Manager
+108	Skill System Replication Terminal
+109	Spawner Manager
+110	SpectatorClass
+111	StructProperty
+112	Test Cheat Terminal
+113	Timer Manager
+114	TransformComponent0
+115	Travel Mode Finish Sound
+116	Travel Mode Loop Sound
+117	Travel Mode Start Sound
+118	Travel Mode Stop Sound
+119	UberGraphFrame
+120	UberGraphFunction
+121	Unit Manager
+122	Unit Radar Component
+123	UnitBase
+124	UnitStatComponent
+125	VariableGuid
+126	Volume Manager
+127	Waypoint Manager
+128	World Abnormal State Component
+129	World Cooltime Manager
+130	World Direction Component
+131	World Gimmick Manager
+132	World Inventory Manager
+133	World Skill Component
+134	World Stat Component
+135	World Unit Component

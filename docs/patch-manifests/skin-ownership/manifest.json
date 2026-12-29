@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "mode": "unlock_skin_ownership",
+  "policy": "local_skin_ownership_with_exact_inventory_id",
+  "deployed": false,
+  "client_executed": false,
+  "visual_validation": false,
+  "base": {
+    "path": "server/target/agent-hero-ownership-unlock/ParagonClient-Win64-Shipping-hero-ownership.exe",
+    "sha256": "0d278cba298d35bcf15aa8bb1443ce4111de995516d7296bff719a57b79cf18e",
+    "length": 107014536,
+    "has_hero_raw_0x14ebda4": "0xeb"
+  },
+  "collection_ancestor": {
+    "path": "server/target/agent-collection-unlock/ParagonClient-Win64-Shipping-collection-unlocked.exe",
+    "sha256": "8c82db7bbe592ef4010619da9683b377eddd4bf4dd1c42ab2768ff6853d8c154"
+  },
+  "candidate": {
+    "path": "server/target/agent-skin-ownership-current/ParagonClient-Win64-Shipping-skin-ownership.exe",
+    "sha256": "27429f3eb672a090e05af23dc8647d6f65561cc97bae83f07ca67a0621c70d52",
+    "length": 107014536
+  },
+  "source": {
+    "path": "server/src/bin/patch_client.rs",
+    "sha256": "a7383a162fe590853356cd9e34daf303a82e95acb0e226d80457ed0a7d495926",
+    "flag": "--unlock-skin-ownership"
+  },
+  "patch": {
+    "function": "HasSkin 0x1414eccc0",
+    "call_va_preserved": "0x1414ecce7 -> 0x14153fe20 IsSkinDisabled",
+    "test_va_preserved": "0x1414eccec TEST AL,AL",
+    "branch_va": "0x1414eccee",
+    "branch_raw_offset": "0x14ec2ee",
+    "original_bytes": "7560",
+    "patched_bytes": "9090",
+    "original_false_target": "0x1414ecd50",
+    "fallthrough_va": "0x1414eccf0",
+    "has_hero_precondition": {
+      "va": "0x1414ec7a4",
+      "raw": "0x14ebda4",
+      "required_and_preserved_bytes": "eb0f",
+      "jump_target": "0x1414ec7b5"
+    }
+  },
+  "diff_from_0d278": {
+    "changed_positions": 2,
+    "positions": [
+      {"raw": "0x14ec2ee", "before": "0x75", "after": "0x90", "cmp_one_based": 21938927},
+      {"raw": "0x14ec2ef", "before": "0x60", "after": "0x90", "cmp_one_based": 21938928}
+    ],
+    "all_other_bytes_preserved": true
+  },
+  "diff_from_8c82": {
+    "changed_positions": 3,
+    "positions": [
+      {"raw": "0x14ebda4", "meaning": "HasHero ownership", "before": "0x74", "after": "0xeb", "cmp_one_based": 21937573},
+      {"raw": "0x14ec2ee", "meaning": "HasSkin disabled guard", "before": "0x75", "after": "0x90", "cmp_one_based": 21938927},
+      {"raw": "0x14ec2ef", "meaning": "HasSkin disabled guard", "before": "0x60", "after": "0x90", "cmp_one_based": 21938928}
+    ]
+  },
+  "preservation": {
+    "has_hero_ownership": true,
+    "collection_unlock_six_nops": true,
+    "is_skin_disabled_call_and_test": true,
+    "param2_eq_1_guard": true,
+    "inventory_client_data_0x50_array": true,
+    "inventory_count_0x58": true,
+    "exact_skin_id_comparison": true,
+    "entry_stride_0x10": true,
+    "false_and_true_returns": true,
+    "product_client_data": true,
+    "global_is_skin_disabled": true,
+    "oprev_oplog_and_stubs": true,
+    "new_sections": false,
+    "oplist_present": false
+  },
+  "generation": {
+    "working_directory": "C:/Users/Pablo/overprime-revival/server",
+    "build_command": "cargo build --offline --bin patch_client --target-dir target/agent-skin-ownership-current/cargo-target",
+    "command": "target/agent-skin-ownership-current/cargo-target/debug/patch_client.exe --input target/agent-hero-ownership-unlock/ParagonClient-Win64-Shipping-hero-ownership.exe --output target/agent-skin-ownership-current/ParagonClient-Win64-Shipping-skin-ownership.exe --unlock-skin-ownership"
+  },
+  "validation": {
+    "rustfmt": "passed",
+    "cargo_fmt_check": "passed",
+    "cargo_check_offline": "passed",
+    "cargo_test_offline": "passed; 0 unit tests",
+    "cargo_build_offline": "passed",
+    "binary_diff_from_0d278": "passed; exactly 2 positions",
+    "binary_diff_from_8c82": "passed; exactly 3 positions",
+    "ghidra": {
+      "import": "temporary project, no autoanalysis",
+      "process": "-noanalysis -readOnly",
+      "script": "analysis-lobby-data/agent-skin-ownership-unlock/current-integration/ValidateCurrentSkinIntegration.java",
+      "summary": "analysis-lobby-data/agent-skin-ownership-unlock/current-integration/ghidra-current-summary.tsv",
+      "disassembly": "analysis-lobby-data/agent-skin-ownership-unlock/current-integration/ghidra-current-disassembly.tsv",
+      "result": "ok; HasSkin NOPs/fallthrough, param2 and exact ID scan preserved, HasHero EB 0F and collection NOPs preserved"
+    },
+    "negative_cli": [
+      "8c82 without HasHero rejected by base hash without output",
+      "already-applied NOPs rejected without output",
+      "input==output rejected without changing candidate",
+      "--unlock-collection-heroes rejected without output",
+      "--update-collection-population-probe rejected without output",
+      "--guest rejected without output"
+    ]
+  },
+  "limits": [
+    "Only the IsSkinDisabled early false return is bypassed; param2==1 and exact inventory ID presence are still required.",
+    "No product activation, ProductClientData write, inventory ID insertion or network contract is added.",
+    "Static validation does not prove UI lock/equip behavior or ownership for existing and new accounts; visual validation remains pending.",
+    "The orchestrator must deploy this exact hash with backup."
+  ]
+}

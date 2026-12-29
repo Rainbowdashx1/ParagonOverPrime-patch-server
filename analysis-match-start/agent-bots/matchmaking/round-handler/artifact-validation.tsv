@@ -1,0 +1,22 @@
+check	result	detail
+shape_fields-and-rpc.tsv	pass	rows=15
+shape_vs-ai-map-selection.tsv	pass	rows=11
+shape_transitions.tsv	pass	rows=21
+shape_network-plan.tsv	pass	rows=17
+shape_ui-callbacks.tsv	pass	rows=7
+shape_vectors.tsv	pass	rows=44
+shape_rust-vector-validation.tsv	pass	rows=27
+shape_countdown-jump-table.tsv	pass	rows=86
+shape_draft-state-info-properties.tsv	pass	rows=12
+shape_draft-state-player-set-info-properties.tsv	pass	rows=2
+shape_pe-byte-validation.tsv	pass	rows=28
+shape_default-countdown-funclet-validation.tsv	pass	rows=4
+shape_sync-receiver-pe-validation.tsv	pass	rows=3
+shape_sync-implementation-pe-validation.tsv	pass	rows=3
+vectors_44_unique_lengths_padding	pass	all required VS_AI stages present
+rust_real_codec_roundtrips	pass	26 boolean checks + vector_count=44
+original_patched_identity	pass	all compared function/data ranges identical
+countdown_jump_targets	pass	0/10/20/25/50/60/70/80/85 mapped
+installed_countdown_config	pass	NormalGame and AllReady values present
+required_decompiled_bodies	pass	all cited bodies have status ok
+report_scope_and_open_boundaries	pass	plan, evidence and two open limits documented

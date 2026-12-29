@@ -1,0 +1,16 @@
+metadata	inherited	0
+metadata	super_index	-138
+metadata	function_count	0
+metadata	property_count	2
+property_path	depth	start	type	name	inherited	array_dim	element_size	flags	rep_notify_offset	rep_notify	extra	fixed_type_data	fixed_end
+0	0	24	BoolProperty	InIsShow	0x00000001	1	1	0x0000000000000094	0	None	0	01 00 01 ff 01 01	77
+1	0	77	BoolProperty	InIsEnabled	0x00000001	1	1	0x0000000000000094	0	None	0	01 00 01 ff 01 01	130
+metadata	properties_end	130
+metadata	logical_script_size	54
+metadata	stored_script_size	82
+metadata	script_start	138
+metadata	script_end	220
+metadata	tail_size	12
+metadata	tail_hex	00 08 02 0c 00 00 00 00 00 00 00 00
+metadata	script_prefix_hex	64 01 00 00 00 b9 01 00 00 02 00 00 00 01 00 00 00 00 01 00 00 00 95 01 00 00 00 00 00 00 19 00
+metadata	script_suffix_hex	00 00 01 00 00 00 94 01 00 00 00 00 00 00 19 00 00 00 46 01 00 00 00 1d 59 07 00 00 16 04 0b 53

@@ -1,0 +1,22 @@
+check	result	evidence
+latest_front_capture	pass	captures/front/1798360486385-0-127.0.0.1_63050-packets.jsonl:6-20; maps=[] y sin mm_request
+runtime_map_config	pass	runtime-map-config.tsv; Game.ini:290-301 tiene Map_VS_AI vacío y activa el fallback compilado LV_Agolith_P,5
+ghidra_targeted	pass	decompiled-initial/summary.tsv; decompiled-mode-map/summary.tsv; decompiled-map-key/summary.tsv; decompiled-ui-gates/summary.tsv; decompiled-api-wrappers/summary.tsv
+ghidra_broad_batch	timed_out	ghidra-matchmaking-guards.log; timeout 900 s, sin decompilaciones del lote; se sustituyó por lotes pequeños terminados
+pak_index_and_extraction	pass	assets/*-pak.tsv; hash_match=true, full_directory_hash_match=true, 135882 archivos, magics/tamaños verificados
+DT_Map_parse	pass	inspect/DT_Map-rows-metadata.tsv; 22 filas, 44703/44703 bytes, remaining=0
+DT_AIPlayer_parse	pass	inspect/DT_AIPlayer-rows-metadata.tsv; 25 filas, 4645/4645 bytes, remaining=0
+candidate_json	pass	probe-results.tsv:1; parser json.rs real
+empty_maps_negative_control	pass	probe-results.tsv:2; lookup=none, send gate=false
+map_flag_negative_control	pass	probe-results.tsv:3; use=false rechazado por el selector modelado
+active_lobby_template	pass	probe-results.tsv:4; key/type/numplayers/use/lock
+mm_request_schema	pass	probe-results.tsv:5; matchingType string 3, num_players5, map LV_Agolith_P, sin pid
+encrypted_offline_roundtrip	pass	probe-results.tsv:5-6; encode_session_frame/next_frame/decode_session_frame reales
+active_start_template	pass	probe-results.tsv:6; force_join 127.0.0.1:7777, match_type3
+separate_local_routes	pass	probe-results.tsv:7; extend_region, Practice4 y Tutorial6 sin respuesta
+cargo_fmt	pass	cargo fmt --check; cargo-fmt.log vacío
+cargo_test	pass	cargo test --offline; 0 tests, todos los targets y doc-tests OK en cargo-test.log
+cargo_build_standard	blocked	cargo-build.log; Acceso denegado al reemplazar target/debug/overprime-local-server.exe en uso
+cargo_build_isolated	pass	cargo build --offline --target-dir analysis-match-start/agent-bots/target/cargo-build; cargo-build-isolated.log
+probe_cleanup	pass	target/, tmp/ y el directorio vacío decompilado del lote fallido eliminados; no queda ejecutable de sonda
+ui_or_network	not_run	No se ejecutó cliente/UI ni se abrió una sonda de red; no se afirma partida funcional

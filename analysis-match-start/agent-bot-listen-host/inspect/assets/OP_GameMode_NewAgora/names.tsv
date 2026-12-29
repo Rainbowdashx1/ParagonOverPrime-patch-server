@@ -1,0 +1,78 @@
+index	name
+0	/Game/InGame/Core/GameMode/OP_BattleGameModeBP
+1	/Game/InGame/Core/GameMode/OP_GameMode_NewAgora
+2	/Game/InGame/Core/GameMode/OP_GameModeBP
+3	/Game/InGame/Core/GameMode/OP_GameStateBP_NewAgora
+4	/Script/CoreUObject
+5	/Script/Engine
+6	/Script/Overprime
+7	BlueprintGeneratedClass
+8	Class
+9	ComponentClass
+10	ComponentTemplate
+11	Damage System
+12	Default__BlueprintGeneratedClass
+13	Default__InheritableComponentHandler
+14	Default__OP_BattleGameModeBP_C
+15	Default__OP_GameMode_NewAgora_C
+16	Default__OP_GameStateBP_NewAgora_C
+17	Default__SceneComponent
+18	Default__SCS_Node
+19	Default__SimpleConstructionScript
+20	DefaultSceneRoot
+21	DefaultSceneRoot_GEN_VARIABLE
+22	DefaultSceneRootNode
+23	Game
+24	Game Event Dispatcher
+25	GameStateClass
+26	Guid
+27	InheritableComponentHandler
+28	InternalVariableName
+29	NameProperty
+30	None
+31	Object
+32	ObjectProperty
+33	OP Loading Manager Component
+34	OP Timer Manager Component
+35	OP_BattleGameModeBP_C
+36	OP_GameMode_NewAgora_C
+37	OP_GameModeBP_C
+38	OP_GameStateBP_NewAgora_C
+39	OPAbnormalStateComponent
+40	OPDamageSystem
+41	OPDirectionComponent
+42	OPGameEventDispatcher
+43	OPGimmickManager
+44	OPLoadingManagerComponent
+45	OPRoundHandlerComponent
+46	OPSkillColliderManager
+47	OPSkillComponent
+48	OPSpawnerManager
+49	OPTimerManager
+50	OPUnitManager
+51	OPVolumeManager
+52	OPWaypointManager
+53	Package
+54	PSCoolTimeManager
+55	PSInventoryManager
+56	Round Handler
+57	SceneComponent
+58	SCS_Node
+59	SimpleConstructionScript
+60	Skill Collider Manager
+61	Spawner Manager
+62	StructProperty
+63	Unit Manager
+64	UnitBase
+65	UnitStatComponent
+66	VariableGuid
+67	Volume Manager
+68	Waypoint Manager
+69	World Abnormal State Component
+70	World Cooltime Manager
+71	World Direction Component
+72	World Gimmick Manager
+73	World Inventory Manager
+74	World Skill Component
+75	World Stat Component
+76	World Unit Component

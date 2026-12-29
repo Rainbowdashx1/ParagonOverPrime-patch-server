@@ -1,0 +1,93 @@
+// Entry: 143ac8f50
+// Status: ok
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_143ac8f50(void)
+
+{
+  uint uVar1;
+  int iVar2;
+  longlong lVar3;
+  longlong lVar4;
+  undefined8 *puVar5;
+  longlong lVar6;
+  longlong *plVar7;
+  ulonglong uVar9;
+  ulonglong uVar8;
+  int iVar10;
+  undefined1 auStack_188 [32];
+  undefined1 *puStack_168;
+  undefined8 uStack_160;
+  undefined1 auStack_158 [256];
+  undefined1 *puStack_58;
+  undefined1 *puStack_50;
+  int iStack_48;
+  ulonglong uStack_38;
+  undefined8 uStack_30;
+  
+  uStack_30 = 0x143ac8f59;
+  lVar4 = FUN_143ac8490();
+  plVar7 = (longlong *)&UNK_1454c16b0;
+  uStack_38 = _DAT_146061e68 ^ (ulonglong)auStack_188;
+  iVar10 = 0x19;
+  do {
+    lVar3 = *plVar7;
+    puStack_58 = (undefined1 *)0x0;
+    if (lVar3 == 0) {
+      iStack_48 = 0;
+      puStack_50 = (undefined1 *)0x0;
+    }
+    else {
+      uVar8 = 0xffffffffffffffff;
+      do {
+        uVar9 = uVar8;
+        uVar8 = uVar9 + 1;
+      } while (*(char *)(lVar3 + uVar8) != '\0');
+      puStack_168 = (undefined1 *)((ulonglong)puStack_168 & 0xffffffff00000000);
+      FUN_140e0fd70(&puStack_168,0x7fffffff,lVar3,uVar8 & 0xffffffff);
+      iStack_48 = (int)puStack_168;
+      uVar1 = (int)puStack_168 + 1;
+      if (uVar1 < 0x81) {
+        if (puStack_58 != (undefined1 *)0x0) {
+          lVar6 = 0;
+LAB_141e163e9:
+          puStack_58 = (undefined1 *)FUN_141cb53c0(puStack_58,lVar6,0);
+        }
+      }
+      else if ((puStack_58 != (undefined1 *)0x0) || (uVar1 != 0)) {
+        lVar6 = (longlong)(int)uVar1 * 2;
+        goto LAB_141e163e9;
+      }
+      puStack_168 = auStack_158;
+      if (puStack_58 != (undefined1 *)0x0) {
+        puStack_168 = puStack_58;
+      }
+      puStack_50 = puStack_168;
+      FUN_140e0f6c0(&puStack_168,uVar1,lVar3,(int)uVar9 + 2);
+    }
+    lVar3 = plVar7[1];
+    FUN_141d7e0a0(&uStack_160,puStack_50,1);
+    iVar2 = *(int *)(lVar4 + 0x228);
+    *(int *)(lVar4 + 0x228) = iVar2 + 1;
+    if (*(int *)(lVar4 + 0x22c) < iVar2 + 1) {
+      FUN_140813630((longlong *)(lVar4 + 0x220),iVar2);
+    }
+    puVar5 = (undefined8 *)((longlong)iVar2 * 0x10 + *(longlong *)(lVar4 + 0x220));
+    if (puVar5 != (undefined8 *)0x0) {
+      *puVar5 = uStack_160;
+      puVar5[1] = lVar3;
+    }
+    if (puStack_58 != (undefined1 *)0x0) {
+      FUN_141ca4720();
+    }
+    plVar7 = plVar7 + 2;
+    iVar10 = iVar10 + -1;
+    if (iVar10 == 0) {
+      FUN_1443f1b00(uStack_38 ^ (ulonglong)auStack_188);
+      return;
+    }
+  } while( true );
+}
+
+

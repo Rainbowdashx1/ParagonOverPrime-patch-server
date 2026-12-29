@@ -1,0 +1,6 @@
+offset	name	type	size	value	object_index	extra
+787	UberGraphFrame	StructProperty	8	5100000000000000		struct=PointerToUberGraphFrame,guid=00000000000000000000000000000000
+844	RestrictUpdateTimer	StructProperty	41			struct=TimerHandle,guid=00000000000000000000000000000000
+934	bHasScriptImplementedTick	BoolProperty	0			tag_value=0
+960	bHasScriptImplementedPaint	BoolProperty	0			tag_value=0
+metadata	property_count	4	remaining_bytes	0

@@ -1,0 +1,37 @@
+kind	from_address	target_address	encoding	query	bytes_or_text
+string	144f3e608	144f3e608	utf16le-substring	Unknown code	.rdata
+string	144f305a0	144f305a0	utf16le-substring	Unknown token	.rdata
+string	144f30ad0	144f30ad0	utf16le-substring	Unknown token	.rdata
+string	144f3e3c8	144f3e3c8	utf16le-substring	Script call	.rdata
+string	144f3e400	144f3e400	utf16le-substring	Script call	.rdata
+string	1453e9c34	1453e9c34	utf16le-substring	opcode	.rdata
+string	144f0a100	144f0a100	ascii-substring	ExecuteUbergraph	.rdata
+string	144f095f0	144f095f0	utf16le-substring	ExecuteUbergraph	.rdata
+rip	141d7faab	144f0a100	ascii-substring:ExecuteUbergraph		48 8D 05 4E A6 18 03
+rip	141d7faac	144f0a100	ascii-substring:ExecuteUbergraph		8D 05 4E A6 18 03
+rip	141d873fb	144f095f0	utf16le-substring:ExecuteUbergraph		48 8D 05 EE 21 18 03
+rip	141d873fc	144f095f0	utf16le-substring:ExecuteUbergraph		8D 05 EE 21 18 03
+rip	141e271f5	144f305a0	utf16le-substring:Unknown token		4C 8D 05 A4 93 10 03
+rip	141e271f6	144f305a0	utf16le-substring:Unknown token		8D 05 A4 93 10 03
+rip	141e3ab5d	144f30ad0	utf16le-substring:Unknown token		4C 8D 05 6C 5F 0F 03
+rip	141e3ab5e	144f30ad0	utf16le-substring:Unknown token		8D 05 6C 5F 0F 03
+rip	141e3c3f6	144f30ad0	utf16le-substring:Unknown token		4C 8D 05 D3 46 0F 03
+rip	141e3c3f7	144f30ad0	utf16le-substring:Unknown token		8D 05 D3 46 0F 03
+rip	141e3dc37	144f30ad0	utf16le-substring:Unknown token		4C 8D 05 92 2E 0F 03
+rip	141e3dc38	144f30ad0	utf16le-substring:Unknown token		8D 05 92 2E 0F 03
+rip	141e3efb0	144f30ad0	utf16le-substring:Unknown token		4C 8D 05 19 1B 0F 03
+rip	141e3efb1	144f30ad0	utf16le-substring:Unknown token		8D 05 19 1B 0F 03
+rip	141f60aad	144f30ad0	utf16le-substring:Unknown token		4C 8D 05 1C 00 FD 02
+rip	141f60aae	144f30ad0	utf16le-substring:Unknown token		8D 05 1C 00 FD 02
+rip	141f703d9	144f3e3c8	utf16le-substring:Script call		48 8D 15 E8 DF FC 02
+rip	141f703da	144f3e3c8	utf16le-substring:Script call		8D 15 E8 DF FC 02
+rip	141f704ce	144f3e400	utf16le-substring:Script call		48 8D 15 2B DF FC 02
+rip	141f704cf	144f3e400	utf16le-substring:Script call		8D 15 2B DF FC 02
+rip	141f77f85	144f30ad0	utf16le-substring:Unknown token		4C 8D 05 44 8B FB 02
+rip	141f77f86	144f30ad0	utf16le-substring:Unknown token		8D 05 44 8B FB 02
+rip	141f87614	144f3e608	utf16le-substring:Unknown code		4C 8D 05 ED 6F FB 02
+rip	141f87615	144f3e608	utf16le-substring:Unknown code		8D 05 ED 6F FB 02
+rip	1436e6cea	144f30ad0	utf16le-substring:Unknown token		4C 8D 05 DF 9D 84 01
+rip	1436e6ceb	144f30ad0	utf16le-substring:Unknown token		8D 05 DF 9D 84 01
+pointer	144f43468	144f0a100	ascii-substring:ExecuteUbergraph		00 A1 F0 44 01 00 00 00
+pointer	145dfe9f0	144f0a100	ascii-substring:ExecuteUbergraph		00 A1 F0 44 01 00 00 00

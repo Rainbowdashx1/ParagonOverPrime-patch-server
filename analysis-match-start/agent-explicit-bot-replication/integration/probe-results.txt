@@ -1,0 +1,12 @@
+command=cargo run --offline --manifest-path target/bot-integration-probe/Cargo.toml --target-dir target/bot-integration-probe-build -- <isolated-server.exe>
+wall_time_seconds=154.807
+CONFIG old_zero=true explicit_bots=2 catalog_rejection=true net_text_roundtrip=true
+UDP_BOTS humans=2 bots=2 draft=true previous_infos=4 retransmitted_open=22 ack=true
+UDP_ZERO humans=2 bots=0 draft=true previous_infos=2 moba_open=false
+BOT_INTEGRATION_PROBE=PASS
+cargo_fmt=PASS
+cargo_test_offline=PASS_0_tests
+cargo_build_offline=PASS
+probe_sources_removed=true
+probe_binaries_and_targets_removed=true
+isolated_processes_remaining=0

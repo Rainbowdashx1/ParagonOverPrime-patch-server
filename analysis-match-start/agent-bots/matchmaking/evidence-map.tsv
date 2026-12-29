@@ -1,0 +1,17 @@
+topic	address	last_verified_callback_or_fact	limit
+receiver	0x141507050	Central matchmaking push parser called by general dispatcher	Server original implementation/fanout absent
+mm_matched	0x141507050 lines 2757-3077; wait timer call site 0x14150b645	Writes MatchMakingQueueInfo and broadcasts event code 1; enum name EMMSE_JustMatched	Blueprint countdown body not decompiled; wait_time native storage/default is closed
+accept UI	0x141a04910-0x141a04949	AcceptMatchMakingQueue native handler closes two animations and emits mm_accept	No accept ACK or callback registration; server correlation required
+deny UI	0x141a083a0-0x141a084b9	DenyMatchMakingQueue emits mm_decline	Original server cleanup/fanout after decline undetermined
+cancel	0x1414ec180; 0x1414e8c40	mm_remove sent with no fields/pid	No homonymous response parser found
+accept progress	0x141507050 lines 3192-3306	mm_update accepted/declined stored; event code 2 EMMSE_NumAcceptedChanged	Does not start match or travel
+queue progress	0x141507050 lines 3098-3182	mm_num_in_queue num/num_spectator stored; event code 5	Optional for acceptance
+server full	0x141507050 lines 3307-3340	Clears state; event code 3 EMMSE_MatchMakerServerFull	Marker value type unknown
+timeout	0x141507050 lines 2694-2740 -> 0x1414d6170	Cleanup; event code 7 EMMSE_WaitingTimeOut; SYS.Common_Matching_Cancel	Original marker type unknown; deadline must be implemented server-side
+wait-for-DS timer	0x1415035a0 -> 0x1414d3e70 -> 0x141503040	Counter +0x2dc increments and UI.Connection_Check_Waiting updates	Timer rate source +0x2d8 not recovered; this is not the acceptance countdown
+extend cooldown	0x141500c60	Outgame_Matching_RegionChange_Time_Check read; timestamp +0x2e8; may emit extend packet	Numeric configured cooldown not recovered; optional for minimal VS_AI
+force join cleanup	0x141507050 lines 3351-3358 -> 0x1414d6170	Clears matchmaking state before lobby endpoint handling	Immediate force_join skips real accept
+travel	0x14155fd20 -> 0x14155c1b0 -> 0x141526d30	Builds ip:port; no mm_matched/mm_accept state check in 0x14155c1b0	Game server readiness remains external
+human hero RPC	0x141aeac70 -> PC+0x1100 -> 0x141771fe0	SelectHero(HeroID:FName,IsLockIn:bool), reliable server RPC	Actual packet bits/game server still to implement separately
+human skin RPC	0x141aead40 -> PC+0x10f8 -> 0x141771f30	SelectHeroSkin(HeroSkinID:FName), reliable server RPC	Actual packet bits not needed for front state machine
+spawn lock-in gate	0x14176a600	Requires PS+0x5dc and valid skin	Without post-travel RPC human spawn fails

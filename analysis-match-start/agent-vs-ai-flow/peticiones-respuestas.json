@@ -1,0 +1,126 @@
+{
+  "captura_real": {
+    "source": "captures/front/1798397762461-0-127.0.0.1_49255-packets.jsonl",
+    "machine_id": "E8DFB0A34B4447428B6D8FF59B4F9147",
+    "mm_request_observed": false,
+    "lobby_request": {
+      "Protocol": "lobby_request"
+    },
+    "lobby_response": {
+      "Protocol": "lobby_response",
+      "lobby_response": 0,
+      "matchmaking_setting": {
+        "maps": [
+          {
+            "key": "LV_Agolith_P",
+            "lock": false,
+            "match_type": 3,
+            "numplayers": [5],
+            "use": true
+          }
+        ],
+        "region_ips": {
+          "Local": ["127.0.0.1"]
+        },
+        "region_realms": [[1, "Local"]],
+        "type": {
+          "normal": true,
+          "rank": false
+        }
+      },
+      "user_checkpoint": {
+        "1": 3
+      },
+      "user_options": {
+        "tutorial_state": 4
+      }
+    },
+    "selected_inventory_fields": {
+      "request_pid": 1494680704,
+      "response_ack": 1494680704,
+      "s_result": true,
+      "hero_id": 1002,
+      "equip_info": "[1002001]"
+    },
+    "correlated_region_acks": [653193792, 219632560],
+    "checkpoint_ack": {
+      "ack": 788100864,
+      "error_code": 0,
+      "group_id": 6,
+      "step": 1
+    },
+    "unanswered_pid_requests": [
+      {
+        "Protocol": "profile_userrecord",
+        "pid": 1862166272,
+        "vs_ai_dependency": "not_demonstrated"
+      },
+      {
+        "Protocol": "profile_recentmatch",
+        "pid": 2008801536,
+        "vs_ai_dependency": "not_demonstrated"
+      }
+    ]
+  },
+  "simulacion_post_click": {
+    "transport": "Real TCP session AES framing against the deployed overprime-local-server.exe on an isolated port",
+    "source_scope": "Native request shape; no real mm_request packet exists in the supplied capture",
+    "language_caveat": "language_code=es-419 is observed at enter_server; sound_language_code=es-419 is a probe value, not a captured mm_request value",
+    "mm_request": {
+      "Protocol": "mm_request",
+      "is_rank": false,
+      "num_players": 5,
+      "map": "LV_Agolith_P",
+      "region": "Local",
+      "extend": false,
+      "matchingType": "3",
+      "language_code": "es-419",
+      "sound_language_code": "es-419"
+    },
+    "mm_request_extend_region": {
+      "Protocol": "mm_request_extend_region",
+      "extend": false
+    },
+    "mm_matched_response": {
+      "Protocol": "mm_matched",
+      "mm_matched": {
+        "num_players": 5,
+        "wait_time": 20,
+        "num_spectators": 0,
+        "map": "LV_Agolith_P",
+        "is_rank": false,
+        "region": "Local",
+        "matchingType": 3
+      }
+    },
+    "mm_accept": {
+      "Protocol": "mm_accept"
+    },
+    "start_response": {
+      "Protocol": "custom_ls_gameStart_Not",
+      "custom_ls_gameStart_Not": true,
+      "UseDediServer": true,
+      "force_join": {
+        "ip": "127.0.0.1",
+        "port": 7777,
+        "match_type": 3
+      }
+    },
+    "isolated_match_directive": {
+      "directives": [
+        {
+          "machine_id": "E8DFB0A34B4447428B6D8FF59B4F9147",
+          "map": "LV_Agolith_P",
+          "match_type": 3
+        }
+      ],
+      "version": 1
+    },
+    "verified_absences": [
+      "No force_join or match directive before mm_accept",
+      "No ACK after mm_request_extend_region",
+      "No mm_update after mm_accept",
+      "Duplicate mm_accept is silent after the pending match is consumed"
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "mode": "unlock_skin_emotion_visibility",
+  "policy": "local_content_unlock_preserving_native_ids_and_filters",
+  "deployed": false,
+  "client_executed": false,
+  "visual_validation": false,
+  "base": {
+    "path": "server/target/agent-karma-current/ParagonClient-Win64-Shipping-karma-unlocked.exe",
+    "sha256": "cad11569b9b0c910e9cfab9bb7dfb8352e6ea7d5629ac60960b07e8ba38434d4",
+    "length": 107014536
+  },
+  "skin_ownership_ancestor": {
+    "path": "server/target/agent-skin-ownership-current/ParagonClient-Win64-Shipping-skin-ownership.exe",
+    "sha256": "27429f3eb672a090e05af23dc8647d6f65561cc97bae83f07ca67a0621c70d52"
+  },
+  "collection_ancestor": {
+    "path": "server/target/agent-collection-unlock/ParagonClient-Win64-Shipping-collection-unlocked.exe",
+    "sha256": "8c82db7bbe592ef4010619da9683b377eddd4bf4dd1c42ab2768ff6853d8c154"
+  },
+  "candidate": {
+    "path": "server/target/agent-content-unlock/ParagonClient-Win64-Shipping-content-unlocked.exe",
+    "sha256": "4dca7d970a8cdf446784beec2e6a8bc7e0722833310d460e45c267df1044bc27",
+    "length": 107014536
+  },
+  "source": {
+    "path": "server/src/bin/patch_client.rs",
+    "sha256": "d53235fc306ebe51720f21e990ced8c243ad2e8143a39da0297e62173a0e113e",
+    "flag": "--unlock-skin-emotion-visibility"
+  },
+  "patches": [
+    {
+      "id": "aspectos",
+      "raw": "0x19802e8",
+      "va": "0x141980ce8",
+      "before": "0f859f010000",
+      "after": "909090909090",
+      "original_target": "0x141980e8d",
+      "fallthrough": "0x141980cee",
+      "context_raw": "0x19802e1",
+      "context_16_bytes": "e83af1bbff84c00f859f010000488bcf",
+      "cmp_one_based_positions": [26739433, 26739434, 26739435, 26739436, 26739437, 26739438]
+    },
+    {
+      "id": "gesto",
+      "raw": "0x197e185",
+      "va": "0x14197eb85",
+      "before": "0f8598020000",
+      "after": "909090909090",
+      "original_target": "0x14197ee23",
+      "fallthrough": "0x14197eb8b",
+      "context_raw": "0x197e17e",
+      "context_16_bytes": "e88d04bcff84c00f859802000048c745",
+      "cmp_one_based_positions": [26730886, 26730887, 26730888, 26730889, 26730890, 26730891]
+    }
+  ],
+  "diffs": {
+    "from_cad115": {"changed_positions": 12, "composition": "Aspectos 6 + Gesto 6"},
+    "from_27429": {"changed_positions": 16, "composition": "Karma 4 + visibility 12"},
+    "from_8c82": {"changed_positions": 19, "composition": "HasHero 1 + HasSkin 2 + Karma 4 + visibility 12; collection six NOPs already in 8c82"},
+    "all_other_bytes_preserved": true
+  },
+  "inherited_preconditions": {
+    "karma_pc159": "raw 0x17718c0 = 9090",
+    "karma_draft": "raw 0x18774da = eb08",
+    "karma_collection": "raw 0x1995efc = eb08",
+    "has_hero": "raw 0x14ebda4 = eb0f",
+    "has_skin": "raw 0x14ec2ee = 9090",
+    "collection_population": "raw 0x197f19b = six NOPs"
+  },
+  "id_safety": {
+    "aspectos_catalog": 227,
+    "aspectos_nonbase_upper_bound": 186,
+    "aspectos_base_implicit": 41,
+    "aspectos_editor_only_with_products": 0,
+    "aspectos_invalid_playable_groups": 0,
+    "aspectos_native_group_scope": "41 registered HeroGroupID keys",
+    "gesto_real_rows": 58,
+    "gesto_global": 25,
+    "gesto_specific": 33,
+    "gesto_candidate_rule": "existing rows with HeroID=0 or current hero before disabled branch"
+  },
+  "preservation": {
+    "category_display_sell_type_hero_id": true,
+    "classes_and_addchild": true,
+    "owned_and_banned": true,
+    "disabled_calls_and_tests": true,
+    "karma4": true,
+    "has_hero_and_has_skin": true,
+    "collection_population_six_nops": true,
+    "oprev_oplog_and_stubs": true,
+    "new_sections": false,
+    "oplist_present": false
+  },
+  "generation": {
+    "working_directory": "C:/Users/Pablo/overprime-revival/server",
+    "build_command": "cargo build --offline --bin patch_client --target-dir target/agent-content-unlock/cargo-target",
+    "command": "target/agent-content-unlock/cargo-target/debug/patch_client.exe --input target/agent-karma-current/ParagonClient-Win64-Shipping-karma-unlocked.exe --output target/agent-content-unlock/ParagonClient-Win64-Shipping-content-unlocked.exe --unlock-skin-emotion-visibility"
+  },
+  "validation": {
+    "rustfmt": "passed",
+    "cargo_fmt_check": "passed",
+    "cargo_check_offline": "passed",
+    "cargo_test_offline": "passed; 0 unit tests",
+    "cargo_build_offline": "passed",
+    "binary_diff_from_cad115": "passed; exactly 12 positions",
+    "binary_diff_from_27429": "passed; exactly 16 positions",
+    "binary_diff_from_8c82": "passed; exactly 19 positions",
+    "ghidra": {
+      "import": "temporary project, no autoanalysis",
+      "process": "-noanalysis -readOnly",
+      "script": "analysis-lobby-data/agent-content-unlock/ValidateContentUnlock.java",
+      "summary": "analysis-lobby-data/agent-content-unlock/ghidra-content-summary.tsv",
+      "disassembly": "analysis-lobby-data/agent-content-unlock/ghidra-content-disassembly.tsv",
+      "result": "ok; both NOP fallthroughs, native filters/lookups/AddChild and all inherited patches preserved"
+    },
+    "negative_cli": [
+      "27429 without Karma rejected by base hash without output",
+      "already-applied visibility NOPs rejected without output",
+      "input==output rejected without changing candidate",
+      "--unlock-karma rejected without output",
+      "--update-collection-population-probe rejected without output",
+      "--guest rejected without output"
+    ]
+  },
+  "limits": [
+    "Static candidate only; exact runtime ordering and remaining widget filters are not simulated.",
+    "Visual counts, lock/equip behavior, selection/ACK and ownership for existing and new accounts remain pending.",
+    "Karma selection, draft, PS79 and in-game effects remain separately unvalidated.",
+    "No deployment was performed; orchestrator will deploy with a backup of 27429."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "Protocol": "lobby_inven_change_equip",
+  "ack": {pid},
+  "s_result": true,
+  "hero_id": {hero_id},
+  "equip_info": "{equip_info}"
+}

@@ -1,0 +1,29 @@
+claim	address_or_offset	evidence	scope
+AllConnected consume PlayerArray	0x141674ac0	decompiled-round-original/141674ac0.c	probado original
+TeamNum 1/2 arrays	PS+0x42a; RH+0x300/+0x310	decompiled-round-original/141674ac0.c	probado original
+Bots reciben MMR=-1	PS+0x340	decompiled-round-original/141674ac0.c	probado original
+RPC21 antes de estado20	0x141bbdc70; 0x141668260	decompiled-round-original/141674ac0.c	probado original
+VS_AI None0 no rama especial	0x14168afc0; GameState+0x368	../round-handler/decompiled-countdown-and-sync/14168afc0.c	contexto previo validado
+Alta PS en BeginPlay	0x1438ae540; GameState+0x688	decompiled-player-array-original/1438ae540.c	probado original
+AddPlayerState excluye inactivos	PS+0x22a bit0x20; 0x14360fda0	decompiled-player-array-original/14360fda0.c	probado original
+AddUnique conserva orden	0x140ae56b0; GameState+0x238	decompiled-player-array-original/140ae56b0.c	probado original
+Creador genérico AI+PS	0x1416162f0	decompiled-spawn1/1416162f0.c	probado; no atribuido a VS_AI
+Moba/Fighter/StayHome offsets	GM+0x318/+0x320/+0x328	gamemode-ai-properties.tsv	descriptores nativos
+Clases AI del CDO	OP_GameModeBP CDO	../../../../analysis-actor-bootstrap/possession-research/agent-sync/OP_GameModeBP-CDO-properties.tsv	asset existente
+SpawnedPlayerAIControllers	GS+0x5c8/+0x5d0	core-memory.tsv; decompiled-spawn1/1416162f0.c	descriptor y append
+Bot PlayerId	ArrayNum en GS+0x240	decompiled-spawn1/1416162f0.c	creador genérico
+ClientLoginID fallback	"%d%d" en 0x144ba6858	decompiled-spawn1/1416162f0.c	creador genérico
+Bot bIsABot=1	0x1438b2a10; PS+0x22a bit0x08	playerstate-flag-setters.tsv	instrucciones exactas
+SetUseCustomPlayerNames	0x141af1db0; FName 0x144cd79a0	name-writer-init.tsv; decompiled-wrappers/141af1db0.c	creador genérico
+Nombre de bot	CHAR.Bot_Hero_Name; CHAR.Bot_Default_Name	decompiled-wrappers/141a581c0.c	creador genérico y otras rutas
+Custom consume registros de sala	stride0x80; manager+0xb0/+0xc0	decompiled-team-manager/14145da20.c	custom=5
+Custom spawn condicionado a modo5	0x14187a360	decompiled-custom-start/14187a360.c	excluye VS_AI=3
+SpawnLocalAIController clona Character	0x141261240; AOP_Character 0x141acd920	decompiled-spawn-local-parent/; spawn-local-ai-instructions.tsv	no es roster inicial
+StayHome toma PS/Character existentes	0x1416187b0; GM+0x328	decompiled-custom-start/1416187b0.c	no es roster inicial
+all_locked sólo humanos	PS+0x459; +0x22a bit8; +0x5dc	decompiled-round-original/141676b60.c	VS_AI/None0
+Autoselección bots exige HST3 o modo8/9	0x141676b60	decompiled-round-original/141676b60.c	no se ejecuta en VS_AI/None0
+Timeout Picking filtra Owner PC	0x141676820	decompiled-round-original/141676820.c	no completa bots None0
+PlayerBotDataTable	DataManager+0x2248	decompiled-spawn1/1414a8090.c; inspect/OPDataManagerBP/	CDO apunta a DT_AIPlayer
+Selector catálogo por posición	0x1414e2240	decompiled-selection/1414e2240.c	HST3/modos8/9; no None0
+RandomSkins	0x141537630	decompiled-selection/141537630.c	modos8/9; no None0
+Roster VS_AI numérico	runtime	No localizado en las rutas analizadas	indeterminado

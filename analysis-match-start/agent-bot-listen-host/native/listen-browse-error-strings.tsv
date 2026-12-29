@@ -1,0 +1,19 @@
+address	encoding	value
+145417180	ascii	C
+145417180	utf16le	Console commands were used which are disallowed in netplay.  You must restart the game to create a match.
+145417158	ascii	U
+145417158	utf16le	UsedCheatCommands
+145459830	ascii	c
+145459830	utf16le	closed
+145459840	ascii	r
+145459840	utf16le	restart
+145459850	ascii	l
+145459850	utf16le	listen
+1454598f0	ascii	S
+1454598f0	utf16le	ServerOpen
+145459910	ascii	S
+145459910	utf16le	Servers can't open network URLs
+145459860	ascii	P
+145459860	utf16le	PendingNetGameInitFailure
+1454598a0	ascii	E
+1454598a0	utf16le	Error initializing the network driver.

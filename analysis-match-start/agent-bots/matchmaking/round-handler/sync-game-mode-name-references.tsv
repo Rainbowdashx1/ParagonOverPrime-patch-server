@@ -1,0 +1,4 @@
+kind	from_address	target_address	instruction_or_pointer
+pointer	144e3def8	144e3c0f0	F0 C0 E3 44 01 00 00 00
+pointer	144e427f0	144e3c0f0	F0 C0 E3 44 01 00 00 00
+pointer	145dca380	144e3c0f0	F0 C0 E3 44 01 00 00 00

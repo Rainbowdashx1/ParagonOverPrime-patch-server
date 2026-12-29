@@ -1,0 +1,5 @@
+export_index	object	uexp_export_start	script_start	stored_script_size	logical_script_size	entry_point	evidence
+23	SetSwitchEnableState	24950	138	82	54	2384 (0x950)	set-switch-enable-properties.tsv suffix contains 1d 50 09 00 00
+24	Show_LobbyPlayButton_BP	25182	138	82	54	1881 (0x759)	show-play-properties.tsv suffix contains 1d 59 07 00 00
+7	OnShowPlayButton	23116	32	14	18	9061 (0x2365)	on-show-play-properties.tsv contains 1d 65 23 00 00
+32	UpdateDisableStatus	26537	444	448	328	standalone	update-disable-properties.tsv and update-disable-instructions.tsv consumed 448/448 stored and 328/328 logical

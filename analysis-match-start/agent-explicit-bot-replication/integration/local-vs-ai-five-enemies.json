@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "teams": [
+    {
+      "machine_id": "E8DFB0A34B4447428B6D8FF59B4F9147",
+      "team": 1
+    }
+  ],
+  "bots": [
+    {
+      "team": 2,
+      "client_login_id": "local.vs_ai.sevarog",
+      "player_bot_name": "Bot Sevarog",
+      "hero_id": 1010,
+      "hero_skin_id": 1010001,
+      "lane": 1
+    },
+    {
+      "team": 2,
+      "client_login_id": "local.vs_ai.sparrow",
+      "player_bot_name": "Bot Sparrow",
+      "hero_id": 1009,
+      "hero_skin_id": 1009001,
+      "lane": 2
+    },
+    {
+      "team": 2,
+      "client_login_id": "local.vs_ai.steel",
+      "player_bot_name": "Bot Steel",
+      "hero_id": 1007,
+      "hero_skin_id": 1007001,
+      "lane": 3
+    },
+    {
+      "team": 2,
+      "client_login_id": "local.vs_ai.thefey",
+      "player_bot_name": "Bot TheFey",
+      "hero_id": 1013,
+      "hero_skin_id": 1013001,
+      "lane": 4
+    },
+    {
+      "team": 2,
+      "client_login_id": "local.vs_ai.grux",
+      "player_bot_name": "Bot Grux",
+      "hero_id": 1006,
+      "hero_skin_id": 1006001,
+      "lane": 5
+    }
+  ]
+}

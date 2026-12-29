@@ -1,0 +1,1771 @@
+index	stored_offset	logical_offset	end_stored	end_logical	opcode	mnemonic	depth	detail
+0	0	0	5	5	0x4c	PushExecutionFlow	0	target_logical=11817
+1	5	5	23	15	0x4e	ComputedJump	0	
+2	6	6	23	15	0x00	LocalVariable	1	path=[EntryPoint] owner=2:export1:ExecuteUbergraph_DraftMenu
+3	23	15	48	36	0x5f	LetObj	0	
+4	24	16	41	25	0x00	LocalVariable	1	path=[CallFunc_GetGameState_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+5	41	25	48	36	0x68	CallMath	1	function=-100:import99:GetGameState
+6	46	34	47	35	0x17	Self	2	
+7	47	35	48	36	0x16	EndFunctionParms	2	
+8	48	36	96	72	0x0f	Let	0	path=[] owner=0:null
+9	57	45	74	54	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Game_State] owner=2:export1:ExecuteUbergraph_DraftMenu
+10	74	54	96	72	0x2e	DynamicCast	1	-34:import33:OP_GameState
+11	79	63	96	72	0x00	LocalVariable	2	path=[CallFunc_GetGameState_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+12	96	72	141	101	0x0f	Let	0	path=[] owner=0:null
+13	105	81	122	90	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+14	122	90	141	101	0x38	Cast	1	cast_kind=0x47
+15	124	92	141	101	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Game_State] owner=2:export1:ExecuteUbergraph_DraftMenu
+16	141	101	163	115	0x07	JumpIfNot	0	offset_logical=450
+17	146	106	163	115	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+18	163	115	193	141	0x5f	LetObj	0	
+19	164	116	181	125	0x00	LocalVariable	1	path=[CallFunc_GetPlayerController_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+20	181	125	193	141	0x68	CallMath	1	function=-101:import100:GetPlayerController
+21	186	134	187	135	0x17	Self	2	
+22	187	135	192	140	0x1d	IntConst	2	value=0 (0x00000000)
+23	192	140	193	141	0x16	EndFunctionParms	2	
+24	193	141	279	199	0x0f	Let	0	path=[] owner=0:null
+25	202	150	219	159	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_State] owner=2:export1:ExecuteUbergraph_DraftMenu
+26	219	159	279	199	0x2e	DynamicCast	1	-36:import35:OP_PlayerState
+27	224	168	279	199	0x19	Context	2	skip_stored=9 result=path=[PlayerState] owner=-11:import10:Controller
+28	225	169	242	178	0x00	LocalVariable	3	path=[CallFunc_GetPlayerController_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+29	262	190	279	199	0x01	InstanceVariable	3	path=[PlayerState] owner=-11:import10:Controller
+30	279	199	324	228	0x0f	Let	0	path=[] owner=0:null
+31	288	208	305	217	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+32	305	217	324	228	0x38	Cast	1	cast_kind=0x47
+33	307	219	324	228	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Player_State] owner=2:export1:ExecuteUbergraph_DraftMenu
+34	324	228	346	242	0x07	JumpIfNot	0	offset_logical=450
+35	329	233	346	242	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+36	346	242	465	317	0x14	LetBool	0	
+37	347	243	364	252	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+38	364	252	465	317	0x68	CallMath	1	function=-105:import104:EqualEqual_ByteByte
+39	369	261	462	314	0x19	Context	2	skip_stored=9 result=path=[RoundStatus] owner=-43:import42:OPRoundHandlerComponent
+40	370	262	425	293	0x19	Context	3	skip_stored=9 result=path=[RoundHandlerComponent] owner=-34:import33:OP_GameState
+41	371	263	388	272	0x00	LocalVariable	4	path=[K2Node_DynamicCast_AsOP_Game_State] owner=2:export1:ExecuteUbergraph_DraftMenu
+42	408	284	425	293	0x01	InstanceVariable	4	path=[RoundHandlerComponent] owner=-34:import33:OP_GameState
+43	445	305	462	314	0x01	InstanceVariable	3	path=[RoundStatus] owner=-43:import42:OPRoundHandlerComponent
+44	462	314	464	316	0x24	ByteConst	2	byte=90
+45	464	316	465	317	0x16	EndFunctionParms	2	
+46	465	317	527	359	0x14	LetBool	0	
+47	466	318	483	327	0x00	LocalVariable	1	path=[CallFunc_IsHeroLockIn_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+48	483	327	527	359	0x19	Context	1	skip_stored=10 result=path=[CallFunc_IsHeroLockIn_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+49	484	328	501	337	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Player_State] owner=2:export1:ExecuteUbergraph_DraftMenu
+50	521	349	527	359	0x1c	FinalFunction	2	function=-115:import114:IsHeroLockIn
+51	526	358	527	359	0x16	EndFunctionParms	3	
+52	527	359	585	397	0x14	LetBool	0	
+53	528	360	545	369	0x00	LocalVariable	1	path=[CallFunc_BooleanAND_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+54	545	369	585	397	0x68	CallMath	1	function=-104:import103:BooleanAND
+55	550	378	567	387	0x00	LocalVariable	2	path=[CallFunc_IsHeroLockIn_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+56	567	387	584	396	0x00	LocalVariable	2	path=[CallFunc_EqualEqual_ByteByte_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+57	584	396	585	397	0x16	EndFunctionParms	2	
+58	585	397	607	411	0x07	JumpIfNot	0	offset_logical=450
+59	590	402	607	411	0x00	LocalVariable	1	path=[CallFunc_BooleanAND_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+60	607	411	649	449	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+61	608	412	625	421	0x01	InstanceVariable	1	path=[button_joinbattlehandle] owner=35:export34:DraftMenu_C
+62	637	433	649	449	0x1b	VirtualFunction	1	function=SetVisibility
+63	646	446	648	448	0x24	ByteConst	2	byte=0
+64	648	448	649	449	0x16	EndFunctionParms	2	
+65	649	449	650	450	0x4d	PopExecutionFlow	0	
+66	650	450	692	488	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+67	651	451	668	460	0x01	InstanceVariable	1	path=[button_joinbattlehandle] owner=35:export34:DraftMenu_C
+68	680	472	692	488	0x1b	VirtualFunction	1	function=SetVisibility
+69	689	485	691	487	0x24	ByteConst	2	byte=1
+70	691	487	692	488	0x16	EndFunctionParms	2	
+71	692	488	693	489	0x4d	PopExecutionFlow	0	
+72	693	489	718	510	0x14	LetBool	0	
+73	694	490	711	499	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+74	711	499	718	510	0x68	CallMath	1	function=-118:import117:IsOPSpectator
+75	716	508	717	509	0x17	Self	2	
+76	717	509	718	510	0x16	EndFunctionParms	2	
+77	718	510	740	524	0x07	JumpIfNot	0	offset_logical=525
+78	723	515	740	524	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+79	740	524	741	525	0x4d	PopExecutionFlow	0	
+80	741	525	783	563	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+81	742	526	759	535	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+82	771	547	783	563	0x1b	VirtualFunction	1	function=SetVisibility
+83	780	560	782	562	0x24	ByteConst	2	byte=4
+84	782	562	783	563	0x16	EndFunctionParms	2	
+85	783	563	819	595	0x19	Context	0	skip_stored=10 result=path=[] owner=0:null
+86	784	564	801	573	0x01	InstanceVariable	1	path=[Bind_PositionSelect] owner=-38:import37:OPBattleDraftMenuComponent
+87	813	585	819	595	0x1c	FinalFunction	1	function=-148:import147:ShowWidget
+88	818	594	819	595	0x16	EndFunctionParms	2	
+89	819	595	878	642	0x5f	LetObj	0	
+90	820	596	837	605	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_17] owner=2:export1:ExecuteUbergraph_DraftMenu
+91	837	605	878	642	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+92	842	614	859	623	0x01	InstanceVariable	2	path=[Bind_Desired_Ani] owner=35:export34:DraftMenu_C
+93	859	623	864	628	0x1e	FloatConst	2	float=0.0
+94	864	628	869	633	0x1d	IntConst	2	value=1 (0x00000001)
+95	869	633	871	635	0x24	ByteConst	2	byte=0
+96	871	635	876	640	0x1e	FloatConst	2	float=1.0
+97	876	640	877	641	0x28	False	2	
+98	877	641	878	642	0x16	EndFunctionParms	2	
+99	878	642	879	643	0x4d	PopExecutionFlow	0	
+100	879	643	904	664	0x14	LetBool	0	
+101	880	644	897	653	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+102	897	653	904	664	0x68	CallMath	1	function=-118:import117:IsOPSpectator
+103	902	662	903	663	0x17	Self	2	
+104	903	663	904	664	0x16	EndFunctionParms	2	
+105	904	664	926	678	0x07	JumpIfNot	0	offset_logical=679
+106	909	669	926	678	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+107	926	678	927	679	0x4d	PopExecutionFlow	0	
+108	927	679	969	717	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+109	928	680	945	689	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+110	957	701	969	717	0x1b	VirtualFunction	1	function=SetVisibility
+111	966	714	968	716	0x24	ByteConst	2	byte=4
+112	968	716	969	717	0x16	EndFunctionParms	2	
+113	969	717	1102	850	0x19	Context	0	skip_stored=111 result=path=[] owner=0:null
+114	970	718	987	727	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+115	999	739	1102	850	0x1b	VirtualFunction	1	function=SetText
+116	1008	752	1101	849	0x29	TextConst	2	text_kind=4 object=-303:import302:OverPrimeStringTable
+117	1014	762	1081	829	0x1f	StringConst	3	string=/Game/table/StringTable/OverPrimeStringTable.OverPrimeStringTable
+118	1081	829	1101	849	0x1f	StringConst	3	string=UI.Draft_Lane_Desc
+119	1101	849	1102	850	0x16	EndFunctionParms	2	
+120	1102	850	1138	882	0x19	Context	0	skip_stored=10 result=path=[] owner=0:null
+121	1103	851	1120	860	0x01	InstanceVariable	1	path=[Bind_PositionSelect] owner=-38:import37:OPBattleDraftMenuComponent
+122	1132	872	1138	882	0x1c	FinalFunction	1	function=-148:import147:ShowWidget
+123	1137	881	1138	882	0x16	EndFunctionParms	2	
+124	1138	882	1197	929	0x5f	LetObj	0	
+125	1139	883	1156	892	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+126	1156	892	1197	929	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+127	1161	901	1178	910	0x01	InstanceVariable	2	path=[Bind_Desired_Ani] owner=35:export34:DraftMenu_C
+128	1178	910	1183	915	0x1e	FloatConst	2	float=0.0
+129	1183	915	1188	920	0x1d	IntConst	2	value=1 (0x00000001)
+130	1188	920	1190	922	0x24	ByteConst	2	byte=0
+131	1190	922	1195	927	0x1e	FloatConst	2	float=1.0
+132	1195	927	1196	928	0x28	False	2	
+133	1196	928	1197	929	0x16	EndFunctionParms	2	
+134	1197	929	1198	930	0x4d	PopExecutionFlow	0	
+135	1198	930	1240	968	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+136	1199	931	1216	940	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Right] owner=-38:import37:OPBattleDraftMenuComponent
+137	1228	952	1240	968	0x1b	VirtualFunction	1	function=SetVisibility
+138	1237	965	1239	967	0x24	ByteConst	2	byte=1
+139	1239	967	1240	968	0x16	EndFunctionParms	2	
+140	1240	968	1282	1006	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+141	1241	969	1258	978	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Left] owner=-38:import37:OPBattleDraftMenuComponent
+142	1270	990	1282	1006	0x1b	VirtualFunction	1	function=SetVisibility
+143	1279	1003	1281	1005	0x24	ByteConst	2	byte=1
+144	1281	1005	1282	1006	0x16	EndFunctionParms	2	
+145	1282	1006	1324	1044	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+146	1283	1007	1300	1016	0x01	InstanceVariable	1	path=[Bind_View_HeroSelection] owner=-38:import37:OPBattleDraftMenuComponent
+147	1312	1028	1324	1044	0x1b	VirtualFunction	1	function=SetVisibility
+148	1321	1041	1323	1043	0x24	ByteConst	2	byte=1
+149	1323	1043	1324	1044	0x16	EndFunctionParms	2	
+150	1324	1044	1325	1045	0x4d	PopExecutionFlow	0	
+151	1325	1045	1367	1083	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+152	1326	1046	1343	1055	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Right] owner=-38:import37:OPBattleDraftMenuComponent
+153	1355	1067	1367	1083	0x1b	VirtualFunction	1	function=SetVisibility
+154	1364	1080	1366	1082	0x24	ByteConst	2	byte=1
+155	1366	1082	1367	1083	0x16	EndFunctionParms	2	
+156	1367	1083	1409	1121	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+157	1368	1084	1385	1093	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Left] owner=-38:import37:OPBattleDraftMenuComponent
+158	1397	1105	1409	1121	0x1b	VirtualFunction	1	function=SetVisibility
+159	1406	1118	1408	1120	0x24	ByteConst	2	byte=1
+160	1408	1120	1409	1121	0x16	EndFunctionParms	2	
+161	1409	1121	1451	1159	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+162	1410	1122	1427	1131	0x01	InstanceVariable	1	path=[Bind_View_HeroSelection] owner=-38:import37:OPBattleDraftMenuComponent
+163	1439	1143	1451	1159	0x1b	VirtualFunction	1	function=SetVisibility
+164	1448	1156	1450	1158	0x24	ByteConst	2	byte=1
+165	1450	1158	1451	1159	0x16	EndFunctionParms	2	
+166	1451	1159	1493	1197	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+167	1452	1160	1469	1169	0x01	InstanceVariable	1	path=[Object_Search] owner=35:export34:DraftMenu_C
+168	1481	1181	1493	1197	0x1b	VirtualFunction	1	function=SetVisibility
+169	1490	1194	1492	1196	0x24	ByteConst	2	byte=1
+170	1492	1196	1493	1197	0x16	EndFunctionParms	2	
+171	1493	1197	1535	1235	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+172	1494	1198	1511	1207	0x01	InstanceVariable	1	path=[Bind_Panel_PositionFilter] owner=-38:import37:OPBattleDraftMenuComponent
+173	1523	1219	1535	1235	0x1b	VirtualFunction	1	function=SetVisibility
+174	1532	1232	1534	1234	0x24	ByteConst	2	byte=1
+175	1534	1234	1535	1235	0x16	EndFunctionParms	2	
+176	1535	1235	1536	1236	0x4d	PopExecutionFlow	0	
+177	1536	1236	1541	1241	0x4c	PushExecutionFlow	0	target_logical=1531
+178	1541	1241	1563	1255	0x07	JumpIfNot	0	offset_logical=1255
+179	1546	1246	1563	1255	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyTeam] owner=2:export1:ExecuteUbergraph_DraftMenu
+180	1563	1255	1605	1293	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+181	1564	1256	1581	1265	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+182	1593	1277	1605	1293	0x1b	VirtualFunction	1	function=SetText
+183	1602	1290	1604	1292	0x29	TextConst	2	text_kind=0
+184	1604	1292	1605	1293	0x16	EndFunctionParms	2	
+185	1605	1293	1664	1340	0x5f	LetObj	0	
+186	1606	1294	1623	1303	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_11] owner=2:export1:ExecuteUbergraph_DraftMenu
+187	1623	1303	1664	1340	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+188	1628	1312	1645	1321	0x01	InstanceVariable	2	path=[Bind_TimeBarOnAni] owner=-38:import37:OPBattleDraftMenuComponent
+189	1645	1321	1650	1326	0x1e	FloatConst	2	float=0.0
+190	1650	1326	1655	1331	0x1d	IntConst	2	value=1 (0x00000001)
+191	1655	1331	1657	1333	0x24	ByteConst	2	byte=0
+192	1657	1333	1662	1338	0x1e	FloatConst	2	float=1.0
+193	1662	1338	1663	1339	0x28	False	2	
+194	1663	1339	1664	1340	0x16	EndFunctionParms	2	
+195	1664	1340	1706	1378	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+196	1665	1341	1682	1350	0x01	InstanceVariable	1	path=[Bind_View_HeroSelection] owner=-38:import37:OPBattleDraftMenuComponent
+197	1694	1362	1706	1378	0x1b	VirtualFunction	1	function=SetVisibility
+198	1703	1375	1705	1377	0x24	ByteConst	2	byte=1
+199	1705	1377	1706	1378	0x16	EndFunctionParms	2	
+200	1706	1378	1748	1416	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+201	1707	1379	1724	1388	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Left] owner=-38:import37:OPBattleDraftMenuComponent
+202	1736	1400	1748	1416	0x1b	VirtualFunction	1	function=SetVisibility
+203	1745	1413	1747	1415	0x24	ByteConst	2	byte=1
+204	1747	1415	1748	1416	0x16	EndFunctionParms	2	
+205	1748	1416	1790	1454	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+206	1749	1417	1766	1426	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Right] owner=-38:import37:OPBattleDraftMenuComponent
+207	1778	1438	1790	1454	0x1b	VirtualFunction	1	function=SetVisibility
+208	1787	1451	1789	1453	0x24	ByteConst	2	byte=1
+209	1789	1453	1790	1454	0x16	EndFunctionParms	2	
+210	1790	1454	1832	1492	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+211	1791	1455	1808	1464	0x01	InstanceVariable	1	path=[Bind_Panel_PositionFilter] owner=-38:import37:OPBattleDraftMenuComponent
+212	1820	1476	1832	1492	0x1b	VirtualFunction	1	function=SetVisibility
+213	1829	1489	1831	1491	0x24	ByteConst	2	byte=1
+214	1831	1491	1832	1492	0x16	EndFunctionParms	2	
+215	1832	1492	1874	1530	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+216	1833	1493	1850	1502	0x01	InstanceVariable	1	path=[Object_Search] owner=35:export34:DraftMenu_C
+217	1862	1514	1874	1530	0x1b	VirtualFunction	1	function=SetVisibility
+218	1871	1527	1873	1529	0x24	ByteConst	2	byte=1
+219	1873	1529	1874	1530	0x16	EndFunctionParms	2	
+220	1874	1530	1875	1531	0x4d	PopExecutionFlow	0	
+221	1875	1531	1897	1545	0x07	JumpIfNot	0	offset_logical=1255
+222	1880	1536	1897	1545	0x00	LocalVariable	1	path=[K2Node_Event_IsMyTurn_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+223	1897	1545	1939	1583	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+224	1898	1546	1915	1555	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+225	1927	1567	1939	1583	0x1b	VirtualFunction	1	function=SetText
+226	1936	1580	1938	1582	0x29	TextConst	2	text_kind=0
+227	1938	1582	1939	1583	0x16	EndFunctionParms	2	
+228	1939	1583	1998	1630	0x5f	LetObj	0	
+229	1940	1584	1957	1593	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_10] owner=2:export1:ExecuteUbergraph_DraftMenu
+230	1957	1593	1998	1630	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+231	1962	1602	1979	1611	0x01	InstanceVariable	2	path=[Bind_Picking_Ani] owner=35:export34:DraftMenu_C
+232	1979	1611	1984	1616	0x1e	FloatConst	2	float=0.0
+233	1984	1616	1989	1621	0x1d	IntConst	2	value=1 (0x00000001)
+234	1989	1621	1991	1623	0x24	ByteConst	2	byte=0
+235	1991	1623	1996	1628	0x1e	FloatConst	2	float=1.0
+236	1996	1628	1997	1629	0x28	False	2	
+237	1997	1629	1998	1630	0x16	EndFunctionParms	2	
+238	1998	1630	2040	1668	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+239	1999	1631	2016	1640	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Right] owner=-38:import37:OPBattleDraftMenuComponent
+240	2028	1652	2040	1668	0x1b	VirtualFunction	1	function=SetVisibility
+241	2037	1665	2039	1667	0x24	ByteConst	2	byte=4
+242	2039	1667	2040	1668	0x16	EndFunctionParms	2	
+243	2040	1668	2082	1706	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+244	2041	1669	2058	1678	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Left] owner=-38:import37:OPBattleDraftMenuComponent
+245	2070	1690	2082	1706	0x1b	VirtualFunction	1	function=SetVisibility
+246	2079	1703	2081	1705	0x24	ByteConst	2	byte=4
+247	2081	1705	2082	1706	0x16	EndFunctionParms	2	
+248	2082	1706	2124	1744	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+249	2083	1707	2100	1716	0x01	InstanceVariable	1	path=[Bind_View_HeroSelection] owner=-38:import37:OPBattleDraftMenuComponent
+250	2112	1728	2124	1744	0x1b	VirtualFunction	1	function=SetVisibility
+251	2121	1741	2123	1743	0x24	ByteConst	2	byte=4
+252	2123	1743	2124	1744	0x16	EndFunctionParms	2	
+253	2124	1744	2166	1782	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+254	2125	1745	2142	1754	0x01	InstanceVariable	1	path=[Object_Search] owner=35:export34:DraftMenu_C
+255	2154	1766	2166	1782	0x1b	VirtualFunction	1	function=SetVisibility
+256	2163	1779	2165	1781	0x24	ByteConst	2	byte=4
+257	2165	1781	2166	1782	0x16	EndFunctionParms	2	
+258	2166	1782	2208	1820	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+259	2167	1783	2184	1792	0x01	InstanceVariable	1	path=[Bind_Panel_PositionFilter] owner=-38:import37:OPBattleDraftMenuComponent
+260	2196	1804	2208	1820	0x1b	VirtualFunction	1	function=SetVisibility
+261	2205	1817	2207	1819	0x24	ByteConst	2	byte=4
+262	2207	1819	2208	1820	0x16	EndFunctionParms	2	
+263	2208	1820	2209	1821	0x4d	PopExecutionFlow	0	
+264	2209	1821	2341	1941	0x0f	Let	0	path=[___text_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+265	2226	1830	2243	1839	0x00	LocalVariable	1	path=[___text_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+266	2243	1839	2341	1941	0x29	TextConst	1	text_kind=4 object=-303:import302:OverPrimeStringTable
+267	2249	1849	2316	1916	0x1f	StringConst	2	string=/Game/table/StringTable/OverPrimeStringTable.OverPrimeStringTable
+268	2316	1916	2341	1941	0x1f	StringConst	2	string=UI.Draft_HeroBen_Notice
+269	2341	1941	2473	2061	0x0f	Let	0	path=[___text_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+270	2358	1950	2375	1959	0x00	LocalVariable	1	path=[___text_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+271	2375	1959	2473	2061	0x29	TextConst	1	text_kind=4 object=-303:import302:OverPrimeStringTable
+272	2381	1969	2448	2036	0x1f	StringConst	2	string=/Game/table/StringTable/OverPrimeStringTable.OverPrimeStringTable
+273	2448	2036	2473	2061	0x1f	StringConst	2	string=UI.Draft_HeroBen_Voting
+274	2473	2061	2508	2080	0x14	LetBool	0	
+275	2474	2062	2491	2071	0x00	LocalVariable	1	path=[___bool_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+276	2491	2071	2508	2080	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyTeam_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+277	2508	2080	2633	2169	0x19	Context	0	skip_stored=67 result=path=[] owner=0:null
+278	2509	2081	2526	2090	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+279	2538	2102	2633	2169	0x1b	VirtualFunction	1	function=SetText
+280	2547	2115	2632	2168	0x69	SwitchValue	2	cases=2 end_logical=2168 next_logical=2145 next_logical=2159
+281	2554	2122	2571	2131	0x00	LocalVariable	3	path=[___bool_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+282	2571	2131	2572	2132	0x28	False	3	
+283	2576	2136	2593	2145	0x00	LocalVariable	3	path=[___text_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+284	2593	2145	2594	2146	0x27	True	3	
+285	2598	2150	2615	2159	0x00	LocalVariable	3	path=[___text_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+286	2615	2159	2632	2168	0x00	LocalVariable	3	path=[K2Node_Select_Default_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+287	2632	2168	2633	2169	0x16	EndFunctionParms	2	
+288	2633	2169	2655	2183	0x07	JumpIfNot	0	offset_logical=2345
+289	2638	2174	2655	2183	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyTeam_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+290	2655	2183	2714	2230	0x5f	LetObj	0	
+291	2656	2184	2673	2193	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_8] owner=2:export1:ExecuteUbergraph_DraftMenu
+292	2673	2193	2714	2230	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+293	2678	2202	2695	2211	0x01	InstanceVariable	2	path=[Bind_Ally_Turn_Ani] owner=35:export34:DraftMenu_C
+294	2695	2211	2700	2216	0x1e	FloatConst	2	float=0.0
+295	2700	2216	2705	2221	0x1d	IntConst	2	value=1 (0x00000001)
+296	2705	2221	2707	2223	0x24	ByteConst	2	byte=0
+297	2707	2223	2712	2228	0x1e	FloatConst	2	float=1.0
+298	2712	2228	2713	2229	0x28	False	2	
+299	2713	2229	2714	2230	0x16	EndFunctionParms	2	
+300	2714	2230	2756	2268	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+301	2715	2231	2732	2240	0x01	InstanceVariable	1	path=[Bind_View_HeroSelection] owner=-38:import37:OPBattleDraftMenuComponent
+302	2744	2252	2756	2268	0x1b	VirtualFunction	1	function=SetVisibility
+303	2753	2265	2755	2267	0x24	ByteConst	2	byte=4
+304	2755	2267	2756	2268	0x16	EndFunctionParms	2	
+305	2756	2268	2798	2306	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+306	2757	2269	2774	2278	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Left] owner=-38:import37:OPBattleDraftMenuComponent
+307	2786	2290	2798	2306	0x1b	VirtualFunction	1	function=SetVisibility
+308	2795	2303	2797	2305	0x24	ByteConst	2	byte=4
+309	2797	2305	2798	2306	0x16	EndFunctionParms	2	
+310	2798	2306	2840	2344	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+311	2799	2307	2816	2316	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Right] owner=-38:import37:OPBattleDraftMenuComponent
+312	2828	2328	2840	2344	0x1b	VirtualFunction	1	function=SetVisibility
+313	2837	2341	2839	2343	0x24	ByteConst	2	byte=4
+314	2839	2343	2840	2344	0x16	EndFunctionParms	2	
+315	2840	2344	2841	2345	0x4d	PopExecutionFlow	0	
+316	2841	2345	2900	2392	0x5f	LetObj	0	
+317	2842	2346	2859	2355	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_9] owner=2:export1:ExecuteUbergraph_DraftMenu
+318	2859	2355	2900	2392	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+319	2864	2364	2881	2373	0x01	InstanceVariable	2	path=[Bind_Enemy_Turn_Ani] owner=35:export34:DraftMenu_C
+320	2881	2373	2886	2378	0x1e	FloatConst	2	float=0.0
+321	2886	2378	2891	2383	0x1d	IntConst	2	value=1 (0x00000001)
+322	2891	2383	2893	2385	0x24	ByteConst	2	byte=0
+323	2893	2385	2898	2390	0x1e	FloatConst	2	float=1.0
+324	2898	2390	2899	2391	0x28	False	2	
+325	2899	2391	2900	2392	0x16	EndFunctionParms	2	
+326	2900	2392	2942	2446	0x68	CallMath	0	function=-110:import109:Delay
+327	2905	2401	2906	2402	0x17	Self	1	
+328	2906	2402	2911	2407	0x1e	FloatConst	1	float=0.8
+329	2911	2407	2941	2445	0x2f	StructConst	1	struct=-284:import283:LatentActionInfo size=32
+330	2920	2420	2925	2425	0x5b	SkipOffsetConst	2	value=930 (0x000003a2)
+331	2925	2425	2930	2430	0x1d	IntConst	2	value=685755929 (0x28dfce19)
+332	2930	2430	2939	2443	0x21	NameConst	2	name=ExecuteUbergraph_DraftMenu
+333	2939	2443	2940	2444	0x17	Self	2	
+334	2940	2444	2941	2445	0x30	EndStructConst	2	
+335	2941	2445	2942	2446	0x16	EndFunctionParms	1	
+336	2942	2446	2943	2447	0x4d	PopExecutionFlow	0	
+337	2943	2447	2949	2457	0x1c	FinalFunction	0	function=-139:import138:OnSpellListShowAniFinished
+338	2948	2456	2949	2457	0x16	EndFunctionParms	1	
+339	2949	2457	2950	2458	0x4d	PopExecutionFlow	0	
+340	2950	2458	2956	2468	0x1c	FinalFunction	0	function=-138:import137:OnSpellListHideAniFinished
+341	2955	2467	2956	2468	0x16	EndFunctionParms	1	
+342	2956	2468	2957	2469	0x4d	PopExecutionFlow	0	
+343	2957	2469	2999	2507	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+344	2958	2470	2975	2479	0x01	InstanceVariable	1	path=[Bind_Spell_01] owner=-38:import37:OPBattleDraftMenuComponent
+345	2987	2491	2999	2507	0x1b	VirtualFunction	1	function=SetVisibility
+346	2996	2504	2998	2506	0x24	ByteConst	2	byte=1
+347	2998	2506	2999	2507	0x16	EndFunctionParms	2	
+348	2999	2507	3041	2545	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+349	3000	2508	3017	2517	0x01	InstanceVariable	1	path=[Bind_Spell_02] owner=-38:import37:OPBattleDraftMenuComponent
+350	3029	2529	3041	2545	0x1b	VirtualFunction	1	function=SetVisibility
+351	3038	2542	3040	2544	0x24	ByteConst	2	byte=1
+352	3040	2544	3041	2545	0x16	EndFunctionParms	2	
+353	3041	2545	3042	2546	0x4d	PopExecutionFlow	0	
+354	3042	2546	3084	2584	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+355	3043	2547	3060	2556	0x01	InstanceVariable	1	path=[Bind_Panel_MyTeam] owner=-38:import37:OPBattleDraftMenuComponent
+356	3072	2568	3084	2584	0x1b	VirtualFunction	1	function=SetVisibility
+357	3081	2581	3083	2583	0x24	ByteConst	2	byte=4
+358	3083	2583	3084	2584	0x16	EndFunctionParms	2	
+359	3084	2584	3126	2622	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+360	3085	2585	3102	2594	0x01	InstanceVariable	1	path=[Bind_Panel_EnemyTeam] owner=-38:import37:OPBattleDraftMenuComponent
+361	3114	2606	3126	2622	0x1b	VirtualFunction	1	function=SetVisibility
+362	3123	2619	3125	2621	0x24	ByteConst	2	byte=4
+363	3125	2621	3126	2622	0x16	EndFunctionParms	2	
+364	3126	2622	3168	2660	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+365	3127	2623	3144	2632	0x01	InstanceVariable	1	path=[Bind_Panel_Top] owner=-38:import37:OPBattleDraftMenuComponent
+366	3156	2644	3168	2660	0x1b	VirtualFunction	1	function=SetVisibility
+367	3165	2657	3167	2659	0x24	ByteConst	2	byte=4
+368	3167	2659	3168	2660	0x16	EndFunctionParms	2	
+369	3168	2660	3173	2665	0x06	Jump	0	target_logical=489
+370	3173	2665	3197	2685	0x14	LetBool	0	
+371	3174	2666	3191	2675	0x00	LocalVariable	1	path=[CallFunc_IsEditorMode_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+372	3191	2675	3197	2685	0x68	CallMath	1	function=-113:import112:IsEditorMode
+373	3196	2684	3197	2685	0x16	EndFunctionParms	2	
+374	3197	2685	3233	2705	0x0f	Let	0	path=[___byte_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+375	3214	2694	3231	2703	0x00	LocalVariable	1	path=[___byte_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+376	3231	2703	3233	2705	0x24	ByteConst	1	byte=1
+377	3233	2705	3269	2725	0x0f	Let	0	path=[___byte_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+378	3250	2714	3267	2723	0x00	LocalVariable	1	path=[___byte_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+379	3267	2723	3269	2725	0x24	ByteConst	1	byte=0
+380	3269	2725	3304	2744	0x14	LetBool	0	
+381	3270	2726	3287	2735	0x00	LocalVariable	1	path=[___bool_Variable_8] owner=2:export1:ExecuteUbergraph_DraftMenu
+382	3287	2735	3304	2744	0x00	LocalVariable	1	path=[CallFunc_IsEditorMode_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+383	3304	2744	3429	2833	0x19	Context	0	skip_stored=67 result=path=[] owner=0:null
+384	3305	2745	3322	2754	0x01	InstanceVariable	1	path=[TestButtonGroup] owner=35:export34:DraftMenu_C
+385	3334	2766	3429	2833	0x1b	VirtualFunction	1	function=SetVisibility
+386	3343	2779	3428	2832	0x69	SwitchValue	2	cases=2 end_logical=2832 next_logical=2809 next_logical=2823
+387	3350	2786	3367	2795	0x00	LocalVariable	3	path=[___bool_Variable_8] owner=2:export1:ExecuteUbergraph_DraftMenu
+388	3367	2795	3368	2796	0x28	False	3	
+389	3372	2800	3389	2809	0x00	LocalVariable	3	path=[___byte_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+390	3389	2809	3390	2810	0x27	True	3	
+391	3394	2814	3411	2823	0x00	LocalVariable	3	path=[___byte_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+392	3411	2823	3428	2832	0x00	LocalVariable	3	path=[K2Node_Select_Default_7] owner=2:export1:ExecuteUbergraph_DraftMenu
+393	3428	2832	3429	2833	0x16	EndFunctionParms	2	
+394	3429	2833	3430	2834	0x4d	PopExecutionFlow	0	
+395	3430	2834	3435	2839	0x4c	PushExecutionFlow	0	target_logical=3050
+396	3435	2839	3440	2844	0x4c	PushExecutionFlow	0	target_logical=2957
+397	3440	2844	3445	2849	0x4c	PushExecutionFlow	0	target_logical=2665
+398	3445	2849	3470	2870	0x14	LetBool	0	
+399	3446	2850	3463	2859	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+400	3463	2859	3470	2870	0x68	CallMath	1	function=-118:import117:IsOPSpectator
+401	3468	2868	3469	2869	0x17	Self	2	
+402	3469	2869	3470	2870	0x16	EndFunctionParms	2	
+403	3470	2870	3488	2880	0x4f	PopExecutionFlowIfNot	0	
+404	3471	2871	3488	2880	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+405	3488	2880	3530	2918	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+406	3489	2881	3506	2890	0x01	InstanceVariable	1	path=[Object_Search] owner=35:export34:DraftMenu_C
+407	3518	2902	3530	2918	0x1b	VirtualFunction	1	function=SetVisibility
+408	3527	2915	3529	2917	0x24	ByteConst	2	byte=1
+409	3529	2917	3530	2918	0x16	EndFunctionParms	2	
+410	3530	2918	3572	2956	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+411	3531	2919	3548	2928	0x01	InstanceVariable	1	path=[Bind_Panel_PositionFilter] owner=-38:import37:OPBattleDraftMenuComponent
+412	3560	2940	3572	2956	0x1b	VirtualFunction	1	function=SetVisibility
+413	3569	2953	3571	2955	0x24	ByteConst	2	byte=1
+414	3571	2955	3572	2956	0x16	EndFunctionParms	2	
+415	3572	2956	3573	2957	0x4d	PopExecutionFlow	0	
+416	3573	2957	3615	2995	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+417	3574	2958	3591	2967	0x01	InstanceVariable	1	path=[button_joinbattlehandle] owner=35:export34:DraftMenu_C
+418	3603	2979	3615	2995	0x1b	VirtualFunction	1	function=SetVisibility
+419	3612	2992	3614	2994	0x24	ByteConst	2	byte=1
+420	3614	2994	3615	2995	0x16	EndFunctionParms	2	
+421	3615	2995	3657	3049	0x68	CallMath	0	function=-110:import109:Delay
+422	3620	3004	3621	3005	0x17	Self	1	
+423	3621	3005	3626	3010	0x1e	FloatConst	1	float=0.2
+424	3626	3010	3656	3048	0x2f	StructConst	1	struct=-284:import283:LatentActionInfo size=32
+425	3635	3023	3640	3028	0x5b	SkipOffsetConst	2	value=15 (0x0000000f)
+426	3640	3028	3645	3033	0x1d	IntConst	2	value=-992604339 (0xc4d60f4d)
+427	3645	3033	3654	3046	0x21	NameConst	2	name=ExecuteUbergraph_DraftMenu
+428	3654	3046	3655	3047	0x17	Self	2	
+429	3655	3047	3656	3048	0x30	EndStructConst	2	
+430	3656	3048	3657	3049	0x16	EndFunctionParms	1	
+431	3657	3049	3658	3050	0x4d	PopExecutionFlow	0	
+432	3658	3050	3683	3071	0x5f	LetObj	0	
+433	3659	3051	3676	3060	0x00	LocalVariable	1	path=[CallFunc_GetChatClientData_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+434	3676	3060	3683	3071	0x68	CallMath	1	function=-145:import144:GetChatClientData
+435	3681	3069	3682	3070	0x17	Self	2	
+436	3682	3070	3683	3071	0x16	EndFunctionParms	2	
+437	3683	3071	3719	3103	0x19	Context	0	skip_stored=10 result=path=[] owner=0:null
+438	3684	3072	3701	3081	0x00	LocalVariable	1	path=[CallFunc_GetChatClientData_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+439	3713	3093	3719	3103	0x1c	FinalFunction	1	function=-146:import145:RequestFocus
+440	3718	3102	3719	3103	0x16	EndFunctionParms	2	
+441	3719	3103	3720	3104	0x4d	PopExecutionFlow	0	
+442	3720	3104	3750	3130	0x5f	LetObj	0	
+443	3721	3105	3738	3114	0x00	LocalVariable	1	path=[CallFunc_GetPlayerController_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+444	3738	3114	3750	3130	0x68	CallMath	1	function=-101:import100:GetPlayerController
+445	3743	3123	3744	3124	0x17	Self	2	
+446	3744	3124	3749	3129	0x1d	IntConst	2	value=0 (0x00000000)
+447	3749	3129	3750	3130	0x16	EndFunctionParms	2	
+448	3750	3130	3798	3166	0x0f	Let	0	path=[] owner=0:null
+449	3759	3139	3776	3148	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller] owner=2:export1:ExecuteUbergraph_DraftMenu
+450	3776	3148	3798	3166	0x2e	DynamicCast	1	-35:import34:OP_PlayerController
+451	3781	3157	3798	3166	0x00	LocalVariable	2	path=[CallFunc_GetPlayerController_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+452	3798	3166	3843	3195	0x0f	Let	0	path=[] owner=0:null
+453	3807	3175	3824	3184	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+454	3824	3184	3843	3195	0x38	Cast	1	cast_kind=0x47
+455	3826	3186	3843	3195	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Player_Controller] owner=2:export1:ExecuteUbergraph_DraftMenu
+456	3843	3195	3861	3205	0x4f	PopExecutionFlowIfNot	0	
+457	3844	3196	3861	3205	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+458	3861	3205	3903	3243	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+459	3862	3206	3879	3215	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller] owner=2:export1:ExecuteUbergraph_DraftMenu
+460	3891	3227	3903	3243	0x1b	VirtualFunction	1	function=JoinBattle
+461	3900	3240	3901	3241	0x28	False	2	
+462	3901	3241	3902	3242	0x28	False	2	
+463	3902	3242	3903	3243	0x16	EndFunctionParms	2	
+464	3903	3243	3904	3244	0x4d	PopExecutionFlow	0	
+465	3904	3244	3934	3270	0x5f	LetObj	0	
+466	3905	3245	3922	3254	0x00	LocalVariable	1	path=[CallFunc_GetPlayerController_ReturnValue_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+467	3922	3254	3934	3270	0x68	CallMath	1	function=-101:import100:GetPlayerController
+468	3927	3263	3928	3264	0x17	Self	2	
+469	3928	3264	3933	3269	0x1d	IntConst	2	value=0 (0x00000000)
+470	3933	3269	3934	3270	0x16	EndFunctionParms	2	
+471	3934	3270	4020	3328	0x0f	Let	0	path=[] owner=0:null
+472	3943	3279	3960	3288	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_State_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+473	3960	3288	4020	3328	0x2e	DynamicCast	1	-36:import35:OP_PlayerState
+474	3965	3297	4020	3328	0x19	Context	2	skip_stored=9 result=path=[PlayerState] owner=-11:import10:Controller
+475	3966	3298	3983	3307	0x00	LocalVariable	3	path=[CallFunc_GetPlayerController_ReturnValue_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+476	4003	3319	4020	3328	0x01	InstanceVariable	3	path=[PlayerState] owner=-11:import10:Controller
+477	4020	3328	4065	3357	0x0f	Let	0	path=[] owner=0:null
+478	4029	3337	4046	3346	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_8] owner=2:export1:ExecuteUbergraph_DraftMenu
+479	4046	3346	4065	3357	0x38	Cast	1	cast_kind=0x47
+480	4048	3348	4065	3357	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Player_State_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+481	4065	3357	4083	3367	0x4f	PopExecutionFlowIfNot	0	
+482	4066	3358	4083	3367	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_8] owner=2:export1:ExecuteUbergraph_DraftMenu
+483	4083	3367	4113	3393	0x5f	LetObj	0	
+484	4084	3368	4101	3377	0x00	LocalVariable	1	path=[CallFunc_GetPlayerController_ReturnValue_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+485	4101	3377	4113	3393	0x68	CallMath	1	function=-101:import100:GetPlayerController
+486	4106	3386	4107	3387	0x17	Self	2	
+487	4107	3387	4112	3392	0x1d	IntConst	2	value=0 (0x00000000)
+488	4112	3392	4113	3393	0x16	EndFunctionParms	2	
+489	4113	3393	4187	3447	0x19	Context	0	skip_stored=32 result=path=[] owner=0:null
+490	4114	3394	4131	3403	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_State_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+491	4143	3415	4187	3447	0x1b	VirtualFunction	1	function=SetIsOPSpectator
+492	4152	3428	4169	3437	0x00	LocalVariable	2	path=[K2Node_CustomEvent_Enabled] owner=2:export1:ExecuteUbergraph_DraftMenu
+493	4169	3437	4186	3446	0x00	LocalVariable	2	path=[CallFunc_GetPlayerController_ReturnValue_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+494	4186	3446	4187	3447	0x16	EndFunctionParms	2	
+495	4187	3447	4188	3448	0x4d	PopExecutionFlow	0	
+496	4188	3448	4218	3474	0x5f	LetObj	0	
+497	4189	3449	4206	3458	0x00	LocalVariable	1	path=[CallFunc_GetPlayerController_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+498	4206	3458	4218	3474	0x68	CallMath	1	function=-101:import100:GetPlayerController
+499	4211	3467	4212	3468	0x17	Self	2	
+500	4212	3468	4217	3473	0x1d	IntConst	2	value=0 (0x00000000)
+501	4217	3473	4218	3474	0x16	EndFunctionParms	2	
+502	4218	3474	4266	3510	0x0f	Let	0	path=[] owner=0:null
+503	4227	3483	4244	3492	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+504	4244	3492	4266	3510	0x2e	DynamicCast	1	-35:import34:OP_PlayerController
+505	4249	3501	4266	3510	0x00	LocalVariable	2	path=[CallFunc_GetPlayerController_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+506	4266	3510	4311	3539	0x0f	Let	0	path=[] owner=0:null
+507	4275	3519	4292	3528	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+508	4292	3528	4311	3539	0x38	Cast	1	cast_kind=0x47
+509	4294	3530	4311	3539	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Player_Controller_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+510	4311	3539	4329	3549	0x4f	PopExecutionFlowIfNot	0	
+511	4312	3540	4329	3549	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+512	4329	3549	4369	3585	0x19	Context	0	skip_stored=14 result=path=[] owner=0:null
+513	4330	3550	4347	3559	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+514	4359	3571	4369	3585	0x1b	VirtualFunction	1	function=RequestChangeTeam
+515	4368	3584	4369	3585	0x16	EndFunctionParms	2	
+516	4369	3585	4370	3586	0x4d	PopExecutionFlow	0	
+517	4370	3586	4381	3601	0x45	CallDelegateByName	0	function=SetIsOPSpectatorCE
+518	4379	3599	4380	3600	0x27	True	1	
+519	4380	3600	4381	3601	0x16	EndFunctionParms	1	
+520	4381	3601	4382	3602	0x4d	PopExecutionFlow	0	
+521	4382	3602	4425	3633	0x14	LetBool	0	
+522	4383	3603	4400	3612	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+523	4400	3612	4425	3633	0x68	CallMath	1	function=-105:import104:EqualEqual_ByteByte
+524	4405	3621	4422	3630	0x01	InstanceVariable	2	path=[LatestRoundState] owner=-38:import37:OPBattleDraftMenuComponent
+525	4422	3630	4424	3632	0x24	ByteConst	2	byte=0
+526	4424	3632	4425	3633	0x16	EndFunctionParms	2	
+527	4425	3633	4443	3643	0x4f	PopExecutionFlowIfNot	0	
+528	4426	3634	4443	3643	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+529	4443	3643	4448	3648	0x06	Jump	0	target_logical=3586
+530	4448	3648	4478	3674	0x5f	LetObj	0	
+531	4449	3649	4466	3658	0x00	LocalVariable	1	path=[CallFunc_GetPlayerController_ReturnValue_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+532	4466	3658	4478	3674	0x68	CallMath	1	function=-101:import100:GetPlayerController
+533	4471	3667	4472	3668	0x17	Self	2	
+534	4472	3668	4477	3673	0x1d	IntConst	2	value=0 (0x00000000)
+535	4477	3673	4478	3674	0x16	EndFunctionParms	2	
+536	4478	3674	4526	3710	0x0f	Let	0	path=[] owner=0:null
+537	4487	3683	4504	3692	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+538	4504	3692	4526	3710	0x2e	DynamicCast	1	-35:import34:OP_PlayerController
+539	4509	3701	4526	3710	0x00	LocalVariable	2	path=[CallFunc_GetPlayerController_ReturnValue_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+540	4526	3710	4571	3739	0x0f	Let	0	path=[] owner=0:null
+541	4535	3719	4552	3728	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+542	4552	3728	4571	3739	0x38	Cast	1	cast_kind=0x47
+543	4554	3730	4571	3739	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Player_Controller_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+544	4571	3739	4589	3749	0x4f	PopExecutionFlowIfNot	0	
+545	4572	3740	4589	3749	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+546	4589	3749	4631	3787	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+547	4590	3750	4607	3759	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+548	4619	3771	4631	3787	0x1b	VirtualFunction	1	function=JoinBattle
+549	4628	3784	4629	3785	0x28	False	2	
+550	4629	3785	4630	3786	0x27	True	2	
+551	4630	3786	4631	3787	0x16	EndFunctionParms	2	
+552	4631	3787	4638	3798	0x1c	FinalFunction	0	function=-119:import118:CloseMenuHandle
+553	4636	3796	4637	3797	0x27	True	1	
+554	4637	3797	4638	3798	0x16	EndFunctionParms	1	
+555	4638	3798	4639	3799	0x4d	PopExecutionFlow	0	
+556	4639	3799	4669	3825	0x5f	LetObj	0	
+557	4640	3800	4657	3809	0x00	LocalVariable	1	path=[CallFunc_GetPlayerController_ReturnValue_8] owner=2:export1:ExecuteUbergraph_DraftMenu
+558	4657	3809	4669	3825	0x68	CallMath	1	function=-101:import100:GetPlayerController
+559	4662	3818	4663	3819	0x17	Self	2	
+560	4663	3819	4668	3824	0x1d	IntConst	2	value=0 (0x00000000)
+561	4668	3824	4669	3825	0x16	EndFunctionParms	2	
+562	4669	3825	4717	3861	0x0f	Let	0	path=[] owner=0:null
+563	4678	3834	4695	3843	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+564	4695	3843	4717	3861	0x2e	DynamicCast	1	-35:import34:OP_PlayerController
+565	4700	3852	4717	3861	0x00	LocalVariable	2	path=[CallFunc_GetPlayerController_ReturnValue_8] owner=2:export1:ExecuteUbergraph_DraftMenu
+566	4717	3861	4762	3890	0x0f	Let	0	path=[] owner=0:null
+567	4726	3870	4743	3879	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_9] owner=2:export1:ExecuteUbergraph_DraftMenu
+568	4743	3879	4762	3890	0x38	Cast	1	cast_kind=0x47
+569	4745	3881	4762	3890	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Player_Controller_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+570	4762	3890	4780	3900	0x4f	PopExecutionFlowIfNot	0	
+571	4763	3891	4780	3900	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_9] owner=2:export1:ExecuteUbergraph_DraftMenu
+572	4780	3900	4817	3933	0x19	Context	0	skip_stored=11 result=path=[] owner=0:null
+573	4781	3901	4798	3910	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+574	4810	3922	4817	3933	0x1c	FinalFunction	1	function=-114:import113:ShowESCMenu
+575	4815	3931	4816	3932	0x2a	NoObject	2	
+576	4816	3932	4817	3933	0x16	EndFunctionParms	2	
+577	4817	3933	4818	3934	0x4d	PopExecutionFlow	0	
+578	4818	3934	4843	3955	0x14	LetBool	0	
+579	4819	3935	4836	3944	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+580	4836	3944	4843	3955	0x68	CallMath	1	function=-118:import117:IsOPSpectator
+581	4841	3953	4842	3954	0x17	Self	2	
+582	4842	3954	4843	3955	0x16	EndFunctionParms	2	
+583	4843	3955	4865	3969	0x07	JumpIfNot	0	offset_logical=3983
+584	4848	3960	4865	3969	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+585	4865	3969	4887	3983	0x07	JumpIfNot	0	offset_logical=4175
+586	4870	3974	4887	3983	0x01	InstanceVariable	1	path=[IsSetObserverStart] owner=35:export34:DraftMenu_C
+587	4887	3983	4892	3988	0x4c	PushExecutionFlow	0	target_logical=4234
+588	4892	3988	4935	4019	0x14	LetBool	0	
+589	4893	3989	4910	3998	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+590	4910	3998	4935	4019	0x68	CallMath	1	function=-105:import104:EqualEqual_ByteByte
+591	4915	4007	4932	4016	0x00	LocalVariable	2	path=[K2Node_Event_RoundState_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+592	4932	4016	4934	4018	0x24	ByteConst	2	byte=0
+593	4934	4018	4935	4019	0x16	EndFunctionParms	2	
+594	4935	4019	4975	4047	0x0f	Let	0	path=[CallFunc_GetRoundStatusDescription_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+595	4952	4028	4969	4037	0x00	LocalVariable	1	path=[CallFunc_GetRoundStatusDescription_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+596	4969	4037	4975	4047	0x1c	FinalFunction	1	function=-121:import120:GetRoundStatusDescription
+597	4974	4046	4975	4047	0x16	EndFunctionParms	2	
+598	4975	4047	5049	4101	0x19	Context	0	skip_stored=32 result=path=[] owner=0:null
+599	4976	4048	4993	4057	0x01	InstanceVariable	1	path=[DraftMenuNotify] owner=35:export34:DraftMenu_C
+600	5005	4069	5049	4101	0x45	CallDelegateByName	1	function=StartBoom
+601	5014	4082	5031	4091	0x00	LocalVariable	2	path=[CallFunc_GetRoundStatusDescription_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+602	5031	4091	5048	4100	0x00	LocalVariable	2	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+603	5048	4100	5049	4101	0x16	EndFunctionParms	2	
+604	5049	4101	5089	4129	0x0f	Let	0	path=[CallFunc_GetRoundStatusTitle_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+605	5066	4110	5083	4119	0x00	LocalVariable	1	path=[CallFunc_GetRoundStatusTitle_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+606	5083	4119	5089	4129	0x1c	FinalFunction	1	function=-122:import121:GetRoundStatusTitle
+607	5088	4128	5089	4129	0x16	EndFunctionParms	2	
+608	5089	4129	5146	4174	0x19	Context	0	skip_stored=23 result=path=[] owner=0:null
+609	5090	4130	5107	4139	0x01	InstanceVariable	1	path=[Bind_Text_RoundStatus] owner=-38:import37:OPBattleDraftMenuComponent
+610	5119	4151	5146	4174	0x1b	VirtualFunction	1	function=SetText
+611	5128	4164	5145	4173	0x00	LocalVariable	2	path=[CallFunc_GetRoundStatusTitle_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+612	5145	4173	5146	4174	0x16	EndFunctionParms	2	
+613	5146	4174	5147	4175	0x4d	PopExecutionFlow	0	
+614	5147	4175	5166	4186	0x14	LetBool	0	
+615	5148	4176	5165	4185	0x01	InstanceVariable	1	path=[IsSetObserverStart] owner=35:export34:DraftMenu_C
+616	5165	4185	5166	4186	0x27	True	1	
+617	5166	4186	5225	4233	0x5f	LetObj	0	
+618	5167	4187	5184	4196	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_21] owner=2:export1:ExecuteUbergraph_DraftMenu
+619	5184	4196	5225	4233	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+620	5189	4205	5206	4214	0x01	InstanceVariable	2	path=[Bind_Open_Ani] owner=35:export34:DraftMenu_C
+621	5206	4214	5211	4219	0x1e	FloatConst	2	float=0.0
+622	5211	4219	5216	4224	0x1d	IntConst	2	value=1 (0x00000001)
+623	5216	4224	5218	4226	0x24	ByteConst	2	byte=0
+624	5218	4226	5223	4231	0x1e	FloatConst	2	float=1.0
+625	5223	4231	5224	4232	0x28	False	2	
+626	5224	4232	5225	4233	0x16	EndFunctionParms	2	
+627	5225	4233	5226	4234	0x4d	PopExecutionFlow	0	
+628	5226	4234	5269	4265	0x14	LetBool	0	
+629	5227	4235	5244	4244	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+630	5244	4244	5269	4265	0x68	CallMath	1	function=-108:import107:NotEqual_ByteByte
+631	5249	4253	5266	4262	0x00	LocalVariable	2	path=[K2Node_Event_RoundState_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+632	5266	4262	5268	4264	0x24	ByteConst	2	byte=0
+633	5268	4264	5269	4265	0x16	EndFunctionParms	2	
+634	5269	4265	5291	4279	0x07	JumpIfNot	0	offset_logical=4744
+635	5274	4270	5291	4279	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+636	5291	4279	5334	4310	0x14	LetBool	0	
+637	5292	4280	5309	4289	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+638	5309	4289	5334	4310	0x68	CallMath	1	function=-108:import107:NotEqual_ByteByte
+639	5314	4298	5331	4307	0x00	LocalVariable	2	path=[K2Node_Event_RoundState_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+640	5331	4307	5333	4309	0x24	ByteConst	2	byte=10
+641	5333	4309	5334	4310	0x16	EndFunctionParms	2	
+642	5334	4310	5356	4324	0x07	JumpIfNot	0	offset_logical=4707
+643	5339	4315	5356	4324	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+644	5356	4324	5399	4355	0x14	LetBool	0	
+645	5357	4325	5374	4334	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+646	5374	4334	5399	4355	0x68	CallMath	1	function=-108:import107:NotEqual_ByteByte
+647	5379	4343	5396	4352	0x00	LocalVariable	2	path=[K2Node_Event_RoundState_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+648	5396	4352	5398	4354	0x24	ByteConst	2	byte=20
+649	5398	4354	5399	4355	0x16	EndFunctionParms	2	
+650	5399	4355	5421	4369	0x07	JumpIfNot	0	offset_logical=4550
+651	5404	4360	5421	4369	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+652	5421	4369	5464	4400	0x14	LetBool	0	
+653	5422	4370	5439	4379	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+654	5439	4379	5464	4400	0x68	CallMath	1	function=-108:import107:NotEqual_ByteByte
+655	5444	4388	5461	4397	0x00	LocalVariable	2	path=[K2Node_Event_RoundState_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+656	5461	4397	5463	4399	0x24	ByteConst	2	byte=30
+657	5463	4399	5464	4400	0x16	EndFunctionParms	2	
+658	5464	4400	5486	4414	0x07	JumpIfNot	0	offset_logical=4828
+659	5469	4405	5486	4414	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+660	5486	4414	5529	4445	0x14	LetBool	0	
+661	5487	4415	5504	4424	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+662	5504	4424	5529	4445	0x68	CallMath	1	function=-108:import107:NotEqual_ByteByte
+663	5509	4433	5526	4442	0x00	LocalVariable	2	path=[K2Node_Event_RoundState_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+664	5526	4442	5528	4444	0x24	ByteConst	2	byte=50
+665	5528	4444	5529	4445	0x16	EndFunctionParms	2	
+666	5529	4445	5551	4459	0x07	JumpIfNot	0	offset_logical=5026
+667	5534	4450	5551	4459	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+668	5551	4459	5594	4490	0x14	LetBool	0	
+669	5552	4460	5569	4469	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+670	5569	4469	5594	4490	0x68	CallMath	1	function=-108:import107:NotEqual_ByteByte
+671	5574	4478	5591	4487	0x00	LocalVariable	2	path=[K2Node_Event_RoundState_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+672	5591	4487	5593	4489	0x24	ByteConst	2	byte=70
+673	5593	4489	5594	4490	0x16	EndFunctionParms	2	
+674	5594	4490	5616	4504	0x07	JumpIfNot	0	offset_logical=5281
+675	5599	4495	5616	4504	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+676	5616	4504	5659	4535	0x14	LetBool	0	
+677	5617	4505	5634	4514	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+678	5634	4514	5659	4535	0x68	CallMath	1	function=-108:import107:NotEqual_ByteByte
+679	5639	4523	5656	4532	0x00	LocalVariable	2	path=[K2Node_Event_RoundState_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+680	5656	4532	5658	4534	0x24	ByteConst	2	byte=80
+681	5658	4534	5659	4535	0x16	EndFunctionParms	2	
+682	5659	4535	5681	4549	0x07	JumpIfNot	0	offset_logical=5367
+683	5664	4540	5681	4549	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+684	5681	4549	5682	4550	0x4d	PopExecutionFlow	0	
+685	5682	4550	5724	4588	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+686	5683	4551	5700	4560	0x01	InstanceVariable	1	path=[Bind_DraftNotice_Message] owner=35:export34:DraftMenu_C
+687	5712	4572	5724	4588	0x1b	VirtualFunction	1	function=SetVisibility
+688	5721	4585	5723	4587	0x24	ByteConst	2	byte=1
+689	5723	4587	5724	4588	0x16	EndFunctionParms	2	
+690	5724	4588	5766	4626	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+691	5725	4589	5742	4598	0x01	InstanceVariable	1	path=[Bind_Panel_Top] owner=-38:import37:OPBattleDraftMenuComponent
+692	5754	4610	5766	4626	0x1b	VirtualFunction	1	function=SetVisibility
+693	5763	4623	5765	4625	0x24	ByteConst	2	byte=4
+694	5765	4625	5766	4626	0x16	EndFunctionParms	2	
+695	5766	4626	5808	4664	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+696	5767	4627	5784	4636	0x01	InstanceVariable	1	path=[Bind_Panel_MyTeam] owner=-38:import37:OPBattleDraftMenuComponent
+697	5796	4648	5808	4664	0x1b	VirtualFunction	1	function=SetVisibility
+698	5805	4661	5807	4663	0x24	ByteConst	2	byte=4
+699	5807	4663	5808	4664	0x16	EndFunctionParms	2	
+700	5808	4664	5850	4702	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+701	5809	4665	5826	4674	0x01	InstanceVariable	1	path=[Bind_Panel_EnemyTeam] owner=-38:import37:OPBattleDraftMenuComponent
+702	5838	4686	5850	4702	0x1b	VirtualFunction	1	function=SetVisibility
+703	5847	4699	5849	4701	0x24	ByteConst	2	byte=4
+704	5849	4701	5850	4702	0x16	EndFunctionParms	2	
+705	5850	4702	5855	4707	0x06	Jump	0	target_logical=643
+706	5855	4707	5895	4743	0x19	Context	0	skip_stored=14 result=path=[] owner=0:null
+707	5856	4708	5873	4717	0x01	InstanceVariable	1	path=[Bind_DraftNotice_Message] owner=35:export34:DraftMenu_C
+708	5885	4729	5895	4743	0x45	CallDelegateByName	1	function=PlayCount
+709	5894	4742	5895	4743	0x16	EndFunctionParms	2	
+710	5895	4743	5896	4744	0x4d	PopExecutionFlow	0	
+711	5896	4744	5936	4780	0x19	Context	0	skip_stored=14 result=path=[] owner=0:null
+712	5897	4745	5914	4754	0x01	InstanceVariable	1	path=[Bind_DraftNotice_Message] owner=35:export34:DraftMenu_C
+713	5926	4766	5936	4780	0x45	CallDelegateByName	1	function=PlayWaiting
+714	5935	4779	5936	4780	0x16	EndFunctionParms	2	
+715	5936	4780	5995	4827	0x5f	LetObj	0	
+716	5937	4781	5954	4790	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+717	5954	4790	5995	4827	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+718	5959	4799	5976	4808	0x01	InstanceVariable	2	path=[Bind_Open_Ani] owner=35:export34:DraftMenu_C
+719	5976	4808	5981	4813	0x1e	FloatConst	2	float=0.0
+720	5981	4813	5986	4818	0x1d	IntConst	2	value=1 (0x00000001)
+721	5986	4818	5988	4820	0x24	ByteConst	2	byte=0
+722	5988	4820	5993	4825	0x1e	FloatConst	2	float=1.0
+723	5993	4825	5994	4826	0x28	False	2	
+724	5994	4826	5995	4827	0x16	EndFunctionParms	2	
+725	5995	4827	5996	4828	0x4d	PopExecutionFlow	0	
+726	5996	4828	6038	4866	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+727	5997	4829	6014	4838	0x01	InstanceVariable	1	path=[Bind_DraftNotice_Message] owner=35:export34:DraftMenu_C
+728	6026	4850	6038	4866	0x1b	VirtualFunction	1	function=SetVisibility
+729	6035	4863	6037	4865	0x24	ByteConst	2	byte=1
+730	6037	4865	6038	4866	0x16	EndFunctionParms	2	
+731	6038	4866	6114	4922	0x5f	LetObj	0	
+732	6039	4867	6056	4876	0x00	LocalVariable	1	path=[CallFunc_CreatePlayAnimationProxyObject_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+733	6056	4876	6114	4922	0x68	CallMath	1	function=-157:import156:CreatePlayAnimationProxyObject
+734	6061	4885	6078	4894	0x00	LocalVariable	2	path=[CallFunc_CreatePlayAnimationProxyObject_Result] owner=2:export1:ExecuteUbergraph_DraftMenu
+735	6078	4894	6079	4895	0x17	Self	2	
+736	6079	4895	6096	4904	0x01	InstanceVariable	2	path=[Bind_TimeBarOffAni] owner=-38:import37:OPBattleDraftMenuComponent
+737	6096	4904	6101	4909	0x1e	FloatConst	2	float=0.0
+738	6101	4909	6106	4914	0x1d	IntConst	2	value=1 (0x00000001)
+739	6106	4914	6108	4916	0x24	ByteConst	2	byte=0
+740	6108	4916	6113	4921	0x1e	FloatConst	2	float=1.0
+741	6113	4921	6114	4922	0x16	EndFunctionParms	2	
+742	6114	4922	6155	4951	0x14	LetBool	0	
+743	6115	4923	6132	4932	0x00	LocalVariable	1	path=[CallFunc_IsValid_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+744	6132	4932	6155	4951	0x68	CallMath	1	function=-111:import110:IsValid
+745	6137	4941	6154	4950	0x00	LocalVariable	2	path=[CallFunc_CreatePlayAnimationProxyObject_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+746	6154	4950	6155	4951	0x16	EndFunctionParms	2	
+747	6155	4951	6173	4961	0x4f	PopExecutionFlowIfNot	0	
+748	6156	4952	6173	4961	0x00	LocalVariable	1	path=[CallFunc_IsValid_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+749	6173	4961	6200	4984	0x61	BindDelegate	0	name=Finished_E125A1F341E803F5BDFCD39C2B25BDBB
+750	6182	4974	6199	4983	0x00	LocalVariable	1	path=[K2Node_CreateDelegate_OutputDelegate] owner=2:export1:ExecuteUbergraph_DraftMenu
+751	6199	4983	6200	4984	0x17	Self	1	
+752	6200	4984	6273	5025	0x5c	AddMulticastDelegate	0	
+753	6201	4985	6256	5016	0x19	Context	1	skip_stored=9 result=path=[Finished] owner=-75:import74:WidgetAnimationPlayCallbackProxy
+754	6202	4986	6219	4995	0x00	LocalVariable	2	path=[CallFunc_CreatePlayAnimationProxyObject_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+755	6239	5007	6256	5016	0x01	InstanceVariable	2	path=[Finished] owner=-75:import74:WidgetAnimationPlayCallbackProxy
+756	6256	5016	6273	5025	0x00	LocalVariable	1	path=[K2Node_CreateDelegate_OutputDelegate] owner=2:export1:ExecuteUbergraph_DraftMenu
+757	6273	5025	6274	5026	0x4d	PopExecutionFlow	0	
+758	6274	5026	6316	5064	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+759	6275	5027	6292	5036	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+760	6304	5048	6316	5064	0x1b	VirtualFunction	1	function=SetVisibility
+761	6313	5061	6315	5063	0x24	ByteConst	2	byte=1
+762	6315	5063	6316	5064	0x16	EndFunctionParms	2	
+763	6316	5064	6352	5096	0x19	Context	0	skip_stored=10 result=path=[] owner=0:null
+764	6317	5065	6334	5074	0x01	InstanceVariable	1	path=[Bind_PositionSelect] owner=-38:import37:OPBattleDraftMenuComponent
+765	6346	5086	6352	5096	0x1c	FinalFunction	1	function=-147:import146:HideWidget
+766	6351	5095	6352	5096	0x16	EndFunctionParms	2	
+767	6352	5096	6377	5117	0x5f	LetObj	0	
+768	6353	5097	6370	5106	0x00	LocalVariable	1	path=[CallFunc_GetOPGameState_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+769	6370	5106	6377	5117	0x68	CallMath	1	function=-117:import116:GetOPGameState
+770	6375	5115	6376	5116	0x17	Self	2	
+771	6376	5116	6377	5117	0x16	EndFunctionParms	2	
+772	6377	5117	6458	5170	0x14	LetBool	0	
+773	6378	5118	6395	5127	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+774	6395	5127	6458	5170	0x68	CallMath	1	function=-105:import104:EqualEqual_ByteByte
+775	6400	5136	6455	5167	0x19	Context	2	skip_stored=9 result=path=[HeroSelectionType] owner=-34:import33:OP_GameState
+776	6401	5137	6418	5146	0x00	LocalVariable	3	path=[CallFunc_GetOPGameState_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+777	6438	5158	6455	5167	0x01	InstanceVariable	3	path=[HeroSelectionType] owner=-34:import33:OP_GameState
+778	6455	5167	6457	5169	0x24	ByteConst	2	byte=3
+779	6457	5169	6458	5170	0x16	EndFunctionParms	2	
+780	6458	5170	6493	5189	0x14	LetBool	0	
+781	6459	5171	6476	5180	0x00	LocalVariable	1	path=[___bool_Variable_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+782	6476	5180	6493	5189	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+783	6493	5189	6620	5280	0x5f	LetObj	0	
+784	6494	5190	6511	5199	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_24] owner=2:export1:ExecuteUbergraph_DraftMenu
+785	6511	5199	6620	5280	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+786	6516	5208	6601	5261	0x69	SwitchValue	2	cases=2 end_logical=5261 next_logical=5238 next_logical=5252
+787	6523	5215	6540	5224	0x00	LocalVariable	3	path=[___bool_Variable_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+788	6540	5224	6541	5225	0x28	False	3	
+789	6545	5229	6562	5238	0x01	InstanceVariable	3	path=[Bind_Picking_Ani] owner=35:export34:DraftMenu_C
+790	6562	5238	6563	5239	0x27	True	3	
+791	6567	5243	6584	5252	0x01	InstanceVariable	3	path=[Bind_Aram_Open] owner=-38:import37:OPBattleDraftMenuComponent
+792	6584	5252	6601	5261	0x00	LocalVariable	3	path=[K2Node_Select_Default_8] owner=2:export1:ExecuteUbergraph_DraftMenu
+793	6601	5261	6606	5266	0x1e	FloatConst	2	float=0.0
+794	6606	5266	6611	5271	0x1d	IntConst	2	value=1 (0x00000001)
+795	6611	5271	6613	5273	0x24	ByteConst	2	byte=0
+796	6613	5273	6618	5278	0x1e	FloatConst	2	float=1.0
+797	6618	5278	6619	5279	0x28	False	2	
+798	6619	5279	6620	5280	0x16	EndFunctionParms	2	
+799	6620	5280	6621	5281	0x4d	PopExecutionFlow	0	
+800	6621	5281	6663	5319	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+801	6622	5282	6639	5291	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+802	6651	5303	6663	5319	0x1b	VirtualFunction	1	function=SetVisibility
+803	6660	5316	6662	5318	0x24	ByteConst	2	byte=1
+804	6662	5318	6663	5319	0x16	EndFunctionParms	2	
+805	6663	5319	6722	5366	0x5f	LetObj	0	
+806	6664	5320	6681	5329	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_20] owner=2:export1:ExecuteUbergraph_DraftMenu
+807	6681	5329	6722	5366	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+808	6686	5338	6703	5347	0x01	InstanceVariable	2	path=[Bind_SkinSelectorCloseAni] owner=-38:import37:OPBattleDraftMenuComponent
+809	6703	5347	6708	5352	0x1e	FloatConst	2	float=0.0
+810	6708	5352	6713	5357	0x1d	IntConst	2	value=1 (0x00000001)
+811	6713	5357	6715	5359	0x24	ByteConst	2	byte=0
+812	6715	5359	6720	5364	0x1e	FloatConst	2	float=1.0
+813	6720	5364	6721	5365	0x28	False	2	
+814	6721	5365	6722	5366	0x16	EndFunctionParms	2	
+815	6722	5366	6723	5367	0x4d	PopExecutionFlow	0	
+816	6723	5367	6748	5388	0x14	LetBool	0	
+817	6724	5368	6741	5377	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+818	6741	5377	6748	5388	0x68	CallMath	1	function=-118:import117:IsOPSpectator
+819	6746	5386	6747	5387	0x17	Self	2	
+820	6747	5387	6748	5388	0x16	EndFunctionParms	2	
+821	6748	5388	6770	5402	0x07	JumpIfNot	0	offset_logical=5403
+822	6753	5393	6770	5402	0x00	LocalVariable	1	path=[CallFunc_IsOPSpectator_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+823	6770	5402	6771	5403	0x4d	PopExecutionFlow	0	
+824	6771	5403	6830	5450	0x5f	LetObj	0	
+825	6772	5404	6789	5413	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+826	6789	5413	6830	5450	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+827	6794	5422	6811	5431	0x01	InstanceVariable	2	path=[Bind_Battle_Ready] owner=35:export34:DraftMenu_C
+828	6811	5431	6816	5436	0x1e	FloatConst	2	float=0.0
+829	6816	5436	6821	5441	0x1d	IntConst	2	value=1 (0x00000001)
+830	6821	5441	6823	5443	0x24	ByteConst	2	byte=0
+831	6823	5443	6828	5448	0x1e	FloatConst	2	float=1.0
+832	6828	5448	6829	5449	0x28	False	2	
+833	6829	5449	6830	5450	0x16	EndFunctionParms	2	
+834	6830	5450	6831	5451	0x4d	PopExecutionFlow	0	
+835	6831	5451	6836	5456	0x06	Jump	0	target_logical=3648
+836	6836	5456	6879	5487	0x14	LetBool	0	
+837	6837	5457	6854	5466	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+838	6854	5466	6879	5487	0x68	CallMath	1	function=-105:import104:EqualEqual_ByteByte
+839	6859	5475	6876	5484	0x01	InstanceVariable	2	path=[LatestRoundState] owner=-38:import37:OPBattleDraftMenuComponent
+840	6876	5484	6878	5486	0x24	ByteConst	2	byte=10
+841	6878	5486	6879	5487	0x16	EndFunctionParms	2	
+842	6879	5487	6897	5497	0x4f	PopExecutionFlowIfNot	0	
+843	6880	5488	6897	5497	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+844	6897	5497	6943	5531	0x14	LetBool	0	
+845	6898	5498	6915	5507	0x00	LocalVariable	1	path=[CallFunc_LessEqual_IntInt_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+846	6915	5507	6943	5531	0x68	CallMath	1	function=-107:import106:LessEqual_IntInt
+847	6920	5516	6937	5525	0x00	LocalVariable	2	path=[K2Node_Event_RoundTime] owner=2:export1:ExecuteUbergraph_DraftMenu
+848	6937	5525	6942	5530	0x1d	IntConst	2	value=3 (0x00000003)
+849	6942	5530	6943	5531	0x16	EndFunctionParms	2	
+850	6943	5531	6961	5541	0x4f	PopExecutionFlowIfNot	0	
+851	6944	5532	6961	5541	0x00	LocalVariable	1	path=[CallFunc_LessEqual_IntInt_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+852	6961	5541	7030	5590	0x0f	Let	0	path=[CallFunc_Conv_IntToText_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+853	6978	5550	6995	5559	0x00	LocalVariable	1	path=[CallFunc_Conv_IntToText_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+854	6995	5559	7030	5590	0x68	CallMath	1	function=-112:import111:Conv_IntToText
+855	7000	5568	7017	5577	0x00	LocalVariable	2	path=[K2Node_Event_RoundTime] owner=2:export1:ExecuteUbergraph_DraftMenu
+856	7017	5577	7018	5578	0x28	False	2	
+857	7018	5578	7019	5579	0x27	True	2	
+858	7019	5579	7024	5584	0x1d	IntConst	2	value=1 (0x00000001)
+859	7024	5584	7029	5589	0x1d	IntConst	2	value=324 (0x00000144)
+860	7029	5589	7030	5590	0x16	EndFunctionParms	2	
+861	7030	5590	7088	5636	0x19	Context	0	skip_stored=24 result=path=[] owner=0:null
+862	7031	5591	7048	5600	0x01	InstanceVariable	1	path=[DraftMenuNotify] owner=35:export34:DraftMenu_C
+863	7060	5612	7088	5636	0x45	CallDelegateByName	1	function=StartBoom
+864	7069	5625	7086	5634	0x00	LocalVariable	2	path=[CallFunc_Conv_IntToText_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+865	7086	5634	7087	5635	0x28	False	2	
+866	7087	5635	7088	5636	0x16	EndFunctionParms	2	
+867	7088	5636	7089	5637	0x4d	PopExecutionFlow	0	
+868	7089	5637	7108	5648	0x14	LetBool	0	
+869	7090	5638	7107	5647	0x01	InstanceVariable	1	path=[CloseAnimPlayed] owner=35:export34:DraftMenu_C
+870	7107	5647	7108	5648	0x27	True	1	
+871	7108	5648	7130	5662	0x07	JumpIfNot	0	offset_logical=5663
+872	7113	5653	7130	5662	0x01	InstanceVariable	1	path=[CloseUIOnly] owner=35:export34:DraftMenu_C
+873	7130	5662	7131	5663	0x4d	PopExecutionFlow	0	
+874	7131	5663	7138	5674	0x1c	FinalFunction	0	function=-119:import118:CloseMenuHandle
+875	7136	5672	7137	5673	0x28	False	1	
+876	7137	5673	7138	5674	0x16	EndFunctionParms	1	
+877	7138	5674	7139	5675	0x4d	PopExecutionFlow	0	
+878	7139	5675	7161	5689	0x07	JumpIfNot	0	offset_logical=5694
+879	7144	5680	7161	5689	0x01	InstanceVariable	1	path=[CloseAnimPlayed] owner=35:export34:DraftMenu_C
+880	7161	5689	7166	5694	0x06	Jump	0	target_logical=5648
+881	7166	5694	7223	5731	0x0f	Let	0	path=[CallFunc_GetAnimationCurrentTime_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+882	7183	5703	7200	5712	0x00	LocalVariable	1	path=[CallFunc_GetAnimationCurrentTime_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+883	7200	5712	7223	5731	0x1c	FinalFunction	1	function=-153:import152:GetAnimationCurrentTime
+884	7205	5721	7222	5730	0x01	InstanceVariable	2	path=[Bind_SceneCloseAni] owner=-38:import37:OPBattleDraftMenuComponent
+885	7222	5730	7223	5731	0x16	EndFunctionParms	2	
+886	7223	5731	7294	5782	0x5f	LetObj	0	
+887	7224	5732	7241	5741	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_14] owner=2:export1:ExecuteUbergraph_DraftMenu
+888	7241	5741	7294	5782	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+889	7246	5750	7263	5759	0x01	InstanceVariable	2	path=[Bind_SceneCloseAni] owner=-38:import37:OPBattleDraftMenuComponent
+890	7263	5759	7280	5768	0x00	LocalVariable	2	path=[CallFunc_GetAnimationCurrentTime_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+891	7280	5768	7285	5773	0x1d	IntConst	2	value=1 (0x00000001)
+892	7285	5773	7287	5775	0x24	ByteConst	2	byte=0
+893	7287	5775	7292	5780	0x1e	FloatConst	2	float=1.0
+894	7292	5780	7293	5781	0x28	False	2	
+895	7293	5781	7294	5782	0x16	EndFunctionParms	2	
+896	7294	5782	7295	5783	0x4d	PopExecutionFlow	0	
+897	7295	5783	7354	5830	0x5f	LetObj	0	
+898	7296	5784	7313	5793	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+899	7313	5793	7354	5830	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+900	7318	5802	7335	5811	0x01	InstanceVariable	2	path=[SpectatorsNotice] owner=35:export34:DraftMenu_C
+901	7335	5811	7340	5816	0x1e	FloatConst	2	float=0.0
+902	7340	5816	7345	5821	0x1d	IntConst	2	value=1 (0x00000001)
+903	7345	5821	7347	5823	0x24	ByteConst	2	byte=0
+904	7347	5823	7352	5828	0x1e	FloatConst	2	float=1.0
+905	7352	5828	7353	5829	0x28	False	2	
+906	7353	5829	7354	5830	0x16	EndFunctionParms	2	
+907	7354	5830	7355	5831	0x4d	PopExecutionFlow	0	
+908	7355	5831	7367	5847	0x1b	VirtualFunction	0	function=SetVisibility
+909	7364	5844	7366	5846	0x24	ByteConst	1	byte=0
+910	7366	5846	7367	5847	0x16	EndFunctionParms	1	
+911	7367	5847	7372	5852	0x06	Jump	0	target_logical=5783
+912	7372	5852	7431	5899	0x5f	LetObj	0	
+913	7373	5853	7390	5862	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+914	7390	5862	7431	5899	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+915	7395	5871	7412	5880	0x01	InstanceVariable	2	path=[SpectatorsNotice] owner=35:export34:DraftMenu_C
+916	7412	5880	7417	5885	0x1e	FloatConst	2	float=0.0
+917	7417	5885	7422	5890	0x1d	IntConst	2	value=1 (0x00000001)
+918	7422	5890	7424	5892	0x24	ByteConst	2	byte=1
+919	7424	5892	7429	5897	0x1e	FloatConst	2	float=1.0
+920	7429	5897	7430	5898	0x28	False	2	
+921	7430	5898	7431	5899	0x16	EndFunctionParms	2	
+922	7431	5899	7432	5900	0x4d	PopExecutionFlow	0	
+923	7432	5900	7475	5931	0x14	LetBool	0	
+924	7433	5901	7450	5910	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+925	7450	5910	7475	5931	0x68	CallMath	1	function=-108:import107:NotEqual_ByteByte
+926	7455	5919	7472	5928	0x00	LocalVariable	2	path=[K2Node_Event_RoundState] owner=2:export1:ExecuteUbergraph_DraftMenu
+927	7472	5928	7474	5930	0x24	ByteConst	2	byte=50
+928	7474	5930	7475	5931	0x16	EndFunctionParms	2	
+929	7475	5931	7497	5945	0x07	JumpIfNot	0	offset_logical=5831
+930	7480	5936	7497	5945	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+931	7497	5945	7540	5976	0x14	LetBool	0	
+932	7498	5946	7515	5955	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+933	7515	5955	7540	5976	0x68	CallMath	1	function=-108:import107:NotEqual_ByteByte
+934	7520	5964	7537	5973	0x00	LocalVariable	2	path=[K2Node_Event_RoundState] owner=2:export1:ExecuteUbergraph_DraftMenu
+935	7537	5973	7539	5975	0x24	ByteConst	2	byte=70
+936	7539	5975	7540	5976	0x16	EndFunctionParms	2	
+937	7540	5976	7562	5990	0x07	JumpIfNot	0	offset_logical=5852
+938	7545	5981	7562	5990	0x00	LocalVariable	1	path=[K2Node_SwitchEnum_CmpSuccess_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+939	7562	5990	7563	5991	0x4d	PopExecutionFlow	0	
+940	7563	5991	7593	6017	0x5f	LetObj	0	
+941	7564	5992	7581	6001	0x00	LocalVariable	1	path=[CallFunc_GetPlayerController_ReturnValue_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+942	7581	6001	7593	6017	0x68	CallMath	1	function=-101:import100:GetPlayerController
+943	7586	6010	7587	6011	0x17	Self	2	
+944	7587	6011	7592	6016	0x1d	IntConst	2	value=0 (0x00000000)
+945	7592	6016	7593	6017	0x16	EndFunctionParms	2	
+946	7593	6017	7641	6053	0x0f	Let	0	path=[] owner=0:null
+947	7602	6026	7619	6035	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+948	7619	6035	7641	6053	0x2e	DynamicCast	1	-35:import34:OP_PlayerController
+949	7624	6044	7641	6053	0x00	LocalVariable	2	path=[CallFunc_GetPlayerController_ReturnValue_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+950	7641	6053	7686	6082	0x0f	Let	0	path=[] owner=0:null
+951	7650	6062	7667	6071	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+952	7667	6071	7686	6082	0x38	Cast	1	cast_kind=0x47
+953	7669	6073	7686	6082	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Player_Controller_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+954	7686	6082	7704	6092	0x4f	PopExecutionFlowIfNot	0	
+955	7687	6083	7704	6092	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+956	7704	6092	7749	6133	0x19	Context	0	skip_stored=19 result=path=[] owner=0:null
+957	7705	6093	7722	6102	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+958	7734	6114	7749	6133	0x1b	VirtualFunction	1	function=RequestAdjustWaitingTime
+959	7743	6127	7748	6132	0x1d	IntConst	2	value=20 (0x00000014)
+960	7748	6132	7749	6133	0x16	EndFunctionParms	2	
+961	7749	6133	7750	6134	0x4d	PopExecutionFlow	0	
+962	7750	6134	7833	6193	0x0f	Let	0	path=[CallFunc_Array_Length_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+963	7767	6143	7784	6152	0x00	LocalVariable	1	path=[CallFunc_Array_Length_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+964	7784	6152	7833	6193	0x19	Context	1	skip_stored=19 result=path=[CallFunc_Array_Length_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+965	7785	6153	7790	6162	0x20	ObjectConst	2	object=-164:import163:Default__KismetArrayLibrary
+966	7810	6174	7833	6193	0x1c	FinalFunction	2	function=-102:import101:Array_Length
+967	7815	6183	7832	6192	0x00	LocalVariable	3	path=[K2Node_Event_EnemyTeams] owner=2:export1:ExecuteUbergraph_DraftMenu
+968	7832	6192	7833	6193	0x16	EndFunctionParms	3	
+969	7833	6193	7916	6252	0x0f	Let	0	path=[CallFunc_Array_Length_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+970	7850	6202	7867	6211	0x00	LocalVariable	1	path=[CallFunc_Array_Length_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+971	7867	6211	7916	6252	0x19	Context	1	skip_stored=19 result=path=[CallFunc_Array_Length_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+972	7868	6212	7873	6221	0x20	ObjectConst	2	object=-164:import163:Default__KismetArrayLibrary
+973	7893	6233	7916	6252	0x1c	FinalFunction	2	function=-102:import101:Array_Length
+974	7898	6242	7915	6251	0x00	LocalVariable	3	path=[K2Node_Event_MyTeams] owner=2:export1:ExecuteUbergraph_DraftMenu
+975	7915	6251	7916	6252	0x16	EndFunctionParms	3	
+976	7916	6252	7990	6298	0x0f	Let	0	path=[CallFunc_Add_IntInt_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+977	7933	6261	7950	6270	0x00	LocalVariable	1	path=[CallFunc_Add_IntInt_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+978	7950	6270	7990	6298	0x68	CallMath	1	function=-103:import102:Add_IntInt
+979	7955	6279	7972	6288	0x00	LocalVariable	2	path=[CallFunc_Array_Length_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+980	7972	6288	7989	6297	0x00	LocalVariable	2	path=[CallFunc_Array_Length_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+981	7989	6297	7990	6298	0x16	EndFunctionParms	2	
+982	7990	6298	8047	6343	0x19	Context	0	skip_stored=23 result=path=[] owner=0:null
+983	7991	6299	8008	6308	0x01	InstanceVariable	1	path=[Bind_DraftNotice_Message] owner=35:export34:DraftMenu_C
+984	8020	6320	8047	6343	0x45	CallDelegateByName	1	function=SetConnectedUserCount
+985	8029	6333	8046	6342	0x00	LocalVariable	2	path=[CallFunc_Add_IntInt_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+986	8046	6342	8047	6343	0x16	EndFunctionParms	2	
+987	8047	6343	8048	6344	0x4d	PopExecutionFlow	0	
+988	8048	6344	8090	6382	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+989	8049	6345	8066	6354	0x01	InstanceVariable	1	path=[Bind_Banned] owner=35:export34:DraftMenu_C
+990	8078	6366	8090	6382	0x1b	VirtualFunction	1	function=SetVisibility
+991	8087	6379	8089	6381	0x24	ByteConst	2	byte=3
+992	8089	6381	8090	6382	0x16	EndFunctionParms	2	
+993	8090	6382	8132	6420	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+994	8091	6383	8108	6392	0x01	InstanceVariable	1	path=[Bind_Ban_Pick] owner=35:export34:DraftMenu_C
+995	8120	6404	8132	6420	0x1b	VirtualFunction	1	function=SetVisibility
+996	8129	6417	8131	6419	0x24	ByteConst	2	byte=3
+997	8131	6419	8132	6420	0x16	EndFunctionParms	2	
+998	8132	6420	8174	6458	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+999	8133	6421	8150	6430	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+1000	8162	6442	8174	6458	0x1b	VirtualFunction	1	function=SetVisibility
+1001	8171	6455	8173	6457	0x24	ByteConst	2	byte=4
+1002	8173	6457	8174	6458	0x16	EndFunctionParms	2	
+1003	8174	6458	8306	6578	0x0f	Let	0	path=[___text_Variable_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1004	8191	6467	8208	6476	0x00	LocalVariable	1	path=[___text_Variable_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1005	8208	6476	8306	6578	0x29	TextConst	1	text_kind=4 object=-303:import302:OverPrimeStringTable
+1006	8214	6486	8281	6553	0x1f	StringConst	2	string=/Game/table/StringTable/OverPrimeStringTable.OverPrimeStringTable
+1007	8281	6553	8306	6578	0x1f	StringConst	2	string=UI.Draft_HeroBen_Notice
+1008	8306	6578	8438	6698	0x0f	Let	0	path=[___text_Variable_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+1009	8323	6587	8340	6596	0x00	LocalVariable	1	path=[___text_Variable_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+1010	8340	6596	8438	6698	0x29	TextConst	1	text_kind=4 object=-303:import302:OverPrimeStringTable
+1011	8346	6606	8413	6673	0x1f	StringConst	2	string=/Game/table/StringTable/OverPrimeStringTable.OverPrimeStringTable
+1012	8413	6673	8438	6698	0x1f	StringConst	2	string=UI.Draft_HeroBen_Voting
+1013	8438	6698	8473	6717	0x14	LetBool	0	
+1014	8439	6699	8456	6708	0x00	LocalVariable	1	path=[___bool_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1015	8456	6708	8473	6717	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyTeam_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1016	8473	6717	8598	6806	0x19	Context	0	skip_stored=67 result=path=[] owner=0:null
+1017	8474	6718	8491	6727	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+1018	8503	6739	8598	6806	0x1b	VirtualFunction	1	function=SetText
+1019	8512	6752	8597	6805	0x69	SwitchValue	2	cases=2 end_logical=6805 next_logical=6782 next_logical=6796
+1020	8519	6759	8536	6768	0x00	LocalVariable	3	path=[___bool_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1021	8536	6768	8537	6769	0x28	False	3	
+1022	8541	6773	8558	6782	0x00	LocalVariable	3	path=[___text_Variable_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+1023	8558	6782	8559	6783	0x27	True	3	
+1024	8563	6787	8580	6796	0x00	LocalVariable	3	path=[___text_Variable_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1025	8580	6796	8597	6805	0x00	LocalVariable	3	path=[K2Node_Select_Default] owner=2:export1:ExecuteUbergraph_DraftMenu
+1026	8597	6805	8598	6806	0x16	EndFunctionParms	2	
+1027	8598	6806	8603	6811	0x4c	PushExecutionFlow	0	target_logical=6844
+1028	8603	6811	8639	6843	0x19	Context	0	skip_stored=10 result=path=[] owner=0:null
+1029	8604	6812	8621	6821	0x01	InstanceVariable	1	path=[Bind_PositionSelect] owner=-38:import37:OPBattleDraftMenuComponent
+1030	8633	6833	8639	6843	0x1c	FinalFunction	1	function=-147:import146:HideWidget
+1031	8638	6842	8639	6843	0x16	EndFunctionParms	2	
+1032	8639	6843	8640	6844	0x4d	PopExecutionFlow	0	
+1033	8640	6844	8662	6858	0x07	JumpIfNot	0	offset_logical=7020
+1034	8645	6849	8662	6858	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyTeam_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1035	8662	6858	8704	6896	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1036	8663	6859	8680	6868	0x01	InstanceVariable	1	path=[Bind_View_HeroSelection] owner=-38:import37:OPBattleDraftMenuComponent
+1037	8692	6880	8704	6896	0x1b	VirtualFunction	1	function=SetVisibility
+1038	8701	6893	8703	6895	0x24	ByteConst	2	byte=4
+1039	8703	6895	8704	6896	0x16	EndFunctionParms	2	
+1040	8704	6896	8746	6934	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1041	8705	6897	8722	6906	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Left] owner=-38:import37:OPBattleDraftMenuComponent
+1042	8734	6918	8746	6934	0x1b	VirtualFunction	1	function=SetVisibility
+1043	8743	6931	8745	6933	0x24	ByteConst	2	byte=4
+1044	8745	6933	8746	6934	0x16	EndFunctionParms	2	
+1045	8746	6934	8788	6972	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1046	8747	6935	8764	6944	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Right] owner=-38:import37:OPBattleDraftMenuComponent
+1047	8776	6956	8788	6972	0x1b	VirtualFunction	1	function=SetVisibility
+1048	8785	6969	8787	6971	0x24	ByteConst	2	byte=4
+1049	8787	6971	8788	6972	0x16	EndFunctionParms	2	
+1050	8788	6972	8847	7019	0x5f	LetObj	0	
+1051	8789	6973	8806	6982	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_15] owner=2:export1:ExecuteUbergraph_DraftMenu
+1052	8806	6982	8847	7019	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1053	8811	6991	8828	7000	0x01	InstanceVariable	2	path=[Bind_BanPick_Start_Ally_Ani] owner=35:export34:DraftMenu_C
+1054	8828	7000	8833	7005	0x1e	FloatConst	2	float=0.0
+1055	8833	7005	8838	7010	0x1d	IntConst	2	value=1 (0x00000001)
+1056	8838	7010	8840	7012	0x24	ByteConst	2	byte=0
+1057	8840	7012	8845	7017	0x1e	FloatConst	2	float=1.0
+1058	8845	7017	8846	7018	0x28	False	2	
+1059	8846	7018	8847	7019	0x16	EndFunctionParms	2	
+1060	8847	7019	8848	7020	0x4d	PopExecutionFlow	0	
+1061	8848	7020	8890	7058	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1062	8849	7021	8866	7030	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Right] owner=-38:import37:OPBattleDraftMenuComponent
+1063	8878	7042	8890	7058	0x1b	VirtualFunction	1	function=SetVisibility
+1064	8887	7055	8889	7057	0x24	ByteConst	2	byte=1
+1065	8889	7057	8890	7058	0x16	EndFunctionParms	2	
+1066	8890	7058	8932	7096	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1067	8891	7059	8908	7068	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Left] owner=-38:import37:OPBattleDraftMenuComponent
+1068	8920	7080	8932	7096	0x1b	VirtualFunction	1	function=SetVisibility
+1069	8929	7093	8931	7095	0x24	ByteConst	2	byte=1
+1070	8931	7095	8932	7096	0x16	EndFunctionParms	2	
+1071	8932	7096	8974	7134	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1072	8933	7097	8950	7106	0x01	InstanceVariable	1	path=[Bind_View_HeroSelection] owner=-38:import37:OPBattleDraftMenuComponent
+1073	8962	7118	8974	7134	0x1b	VirtualFunction	1	function=SetVisibility
+1074	8971	7131	8973	7133	0x24	ByteConst	2	byte=1
+1075	8973	7133	8974	7134	0x16	EndFunctionParms	2	
+1076	8974	7134	9033	7181	0x5f	LetObj	0	
+1077	8975	7135	8992	7144	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_16] owner=2:export1:ExecuteUbergraph_DraftMenu
+1078	8992	7144	9033	7181	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1079	8997	7153	9014	7162	0x01	InstanceVariable	2	path=[Bind_BanPick_Start_Enemy_Ani] owner=35:export34:DraftMenu_C
+1080	9014	7162	9019	7167	0x1e	FloatConst	2	float=0.0
+1081	9019	7167	9024	7172	0x1d	IntConst	2	value=1 (0x00000001)
+1082	9024	7172	9026	7174	0x24	ByteConst	2	byte=0
+1083	9026	7174	9031	7179	0x1e	FloatConst	2	float=1.0
+1084	9031	7179	9032	7180	0x28	False	2	
+1085	9032	7180	9033	7181	0x16	EndFunctionParms	2	
+1086	9033	7181	9034	7182	0x4d	PopExecutionFlow	0	
+1087	9034	7182	9080	7216	0x14	LetBool	0	
+1088	9035	7183	9052	7192	0x00	LocalVariable	1	path=[K2Node_SwitchInteger_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+1089	9052	7192	9080	7216	0x68	CallMath	1	function=-109:import108:NotEqual_IntInt
+1090	9057	7201	9074	7210	0x00	LocalVariable	2	path=[K2Node_Event_Phase] owner=2:export1:ExecuteUbergraph_DraftMenu
+1091	9074	7210	9079	7215	0x1d	IntConst	2	value=1 (0x00000001)
+1092	9079	7215	9080	7216	0x16	EndFunctionParms	2	
+1093	9080	7216	9102	7230	0x07	JumpIfNot	0	offset_logical=7430
+1094	9085	7221	9102	7230	0x00	LocalVariable	1	path=[K2Node_SwitchInteger_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+1095	9102	7230	9148	7264	0x14	LetBool	0	
+1096	9103	7231	9120	7240	0x00	LocalVariable	1	path=[K2Node_SwitchInteger_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+1097	9120	7240	9148	7264	0x68	CallMath	1	function=-109:import108:NotEqual_IntInt
+1098	9125	7249	9142	7258	0x00	LocalVariable	2	path=[K2Node_Event_Phase] owner=2:export1:ExecuteUbergraph_DraftMenu
+1099	9142	7258	9147	7263	0x1d	IntConst	2	value=2 (0x00000002)
+1100	9147	7263	9148	7264	0x16	EndFunctionParms	2	
+1101	9148	7264	9170	7278	0x07	JumpIfNot	0	offset_logical=7375
+1102	9153	7269	9170	7278	0x00	LocalVariable	1	path=[K2Node_SwitchInteger_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+1103	9170	7278	9216	7312	0x14	LetBool	0	
+1104	9171	7279	9188	7288	0x00	LocalVariable	1	path=[K2Node_SwitchInteger_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+1105	9188	7288	9216	7312	0x68	CallMath	1	function=-109:import108:NotEqual_IntInt
+1106	9193	7297	9210	7306	0x00	LocalVariable	2	path=[K2Node_Event_Phase] owner=2:export1:ExecuteUbergraph_DraftMenu
+1107	9210	7306	9215	7311	0x1d	IntConst	2	value=3 (0x00000003)
+1108	9215	7311	9216	7312	0x16	EndFunctionParms	2	
+1109	9216	7312	9238	7326	0x07	JumpIfNot	0	offset_logical=7375
+1110	9221	7317	9238	7326	0x00	LocalVariable	1	path=[K2Node_SwitchInteger_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+1111	9238	7326	9284	7360	0x14	LetBool	0	
+1112	9239	7327	9256	7336	0x00	LocalVariable	1	path=[K2Node_SwitchInteger_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+1113	9256	7336	9284	7360	0x68	CallMath	1	function=-109:import108:NotEqual_IntInt
+1114	9261	7345	9278	7354	0x00	LocalVariable	2	path=[K2Node_Event_Phase] owner=2:export1:ExecuteUbergraph_DraftMenu
+1115	9278	7354	9283	7359	0x1d	IntConst	2	value=4 (0x00000004)
+1116	9283	7359	9284	7360	0x16	EndFunctionParms	2	
+1117	9284	7360	9306	7374	0x07	JumpIfNot	0	offset_logical=7375
+1118	9289	7365	9306	7374	0x00	LocalVariable	1	path=[K2Node_SwitchInteger_CmpSuccess] owner=2:export1:ExecuteUbergraph_DraftMenu
+1119	9306	7374	9307	7375	0x4d	PopExecutionFlow	0	
+1120	9307	7375	9349	7429	0x68	CallMath	0	function=-110:import109:Delay
+1121	9312	7384	9313	7385	0x17	Self	1	
+1122	9313	7385	9318	7390	0x1e	FloatConst	1	float=3.0
+1123	9318	7390	9348	7428	0x2f	StructConst	1	struct=-284:import283:LatentActionInfo size=32
+1124	9327	7403	9332	7408	0x5b	SkipOffsetConst	2	value=1821 (0x0000071d)
+1125	9332	7408	9337	7413	0x1d	IntConst	2	value=-1261005825 (0xb4d693ff)
+1126	9337	7413	9346	7426	0x21	NameConst	2	name=ExecuteUbergraph_DraftMenu
+1127	9346	7426	9347	7427	0x17	Self	2	
+1128	9347	7427	9348	7428	0x30	EndStructConst	2	
+1129	9348	7428	9349	7429	0x16	EndFunctionParms	1	
+1130	9349	7429	9350	7430	0x4d	PopExecutionFlow	0	
+1131	9350	7430	9482	7550	0x0f	Let	0	path=[___text_Variable_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+1132	9367	7439	9384	7448	0x00	LocalVariable	1	path=[___text_Variable_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+1133	9384	7448	9482	7550	0x29	TextConst	1	text_kind=4 object=-303:import302:OverPrimeStringTable
+1134	9390	7458	9457	7525	0x1f	StringConst	2	string=/Game/table/StringTable/OverPrimeStringTable.OverPrimeStringTable
+1135	9457	7525	9482	7550	0x1f	StringConst	2	string=UI.Draft_HeroBen_Notice
+1136	9482	7550	9614	7670	0x0f	Let	0	path=[___text_Variable_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+1137	9499	7559	9516	7568	0x00	LocalVariable	1	path=[___text_Variable_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+1138	9516	7568	9614	7670	0x29	TextConst	1	text_kind=4 object=-303:import302:OverPrimeStringTable
+1139	9522	7578	9589	7645	0x1f	StringConst	2	string=/Game/table/StringTable/OverPrimeStringTable.OverPrimeStringTable
+1140	9589	7645	9614	7670	0x1f	StringConst	2	string=UI.Draft_HeroBen_Voting
+1141	9614	7670	9649	7689	0x14	LetBool	0	
+1142	9615	7671	9632	7680	0x00	LocalVariable	1	path=[___bool_Variable_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+1143	9632	7680	9649	7689	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyTeam_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1144	9649	7689	9774	7778	0x19	Context	0	skip_stored=67 result=path=[] owner=0:null
+1145	9650	7690	9667	7699	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+1146	9679	7711	9774	7778	0x1b	VirtualFunction	1	function=SetText
+1147	9688	7724	9773	7777	0x69	SwitchValue	2	cases=2 end_logical=7777 next_logical=7754 next_logical=7768
+1148	9695	7731	9712	7740	0x00	LocalVariable	3	path=[___bool_Variable_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+1149	9712	7740	9713	7741	0x28	False	3	
+1150	9717	7745	9734	7754	0x00	LocalVariable	3	path=[___text_Variable_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+1151	9734	7754	9735	7755	0x27	True	3	
+1152	9739	7759	9756	7768	0x00	LocalVariable	3	path=[___text_Variable_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+1153	9756	7768	9773	7777	0x00	LocalVariable	3	path=[K2Node_Select_Default_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1154	9773	7777	9774	7778	0x16	EndFunctionParms	2	
+1155	9774	7778	9775	7779	0x4d	PopExecutionFlow	0	
+1156	9775	7779	9817	7833	0x68	CallMath	0	function=-110:import109:Delay
+1157	9780	7788	9781	7789	0x17	Self	1	
+1158	9781	7789	9786	7794	0x1e	FloatConst	1	float=1.0
+1159	9786	7794	9816	7832	0x2f	StructConst	1	struct=-284:import283:LatentActionInfo size=32
+1160	9795	7807	9800	7812	0x5b	SkipOffsetConst	2	value=1236 (0x000004d4)
+1161	9800	7812	9805	7817	0x1d	IntConst	2	value=954563961 (0x38e57d79)
+1162	9805	7817	9814	7830	0x21	NameConst	2	name=ExecuteUbergraph_DraftMenu
+1163	9814	7830	9815	7831	0x17	Self	2	
+1164	9815	7831	9816	7832	0x30	EndStructConst	2	
+1165	9816	7832	9817	7833	0x16	EndFunctionParms	1	
+1166	9817	7833	9818	7834	0x4d	PopExecutionFlow	0	
+1167	9818	7834	9824	7844	0x1c	FinalFunction	0	function=-143:import142:UpdateHeroList
+1168	9823	7843	9824	7844	0x16	EndFunctionParms	1	
+1169	9824	7844	9825	7845	0x4d	PopExecutionFlow	0	
+1170	9825	7845	9830	7850	0x06	Jump	0	target_logical=7834
+1171	9830	7850	9835	7855	0x06	Jump	0	target_logical=2834
+1172	9835	7855	9876	7884	0x0f	Let	0	path=[CallFunc_GetLocalTeam_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+1173	9852	7864	9869	7873	0x00	LocalVariable	1	path=[CallFunc_GetLocalTeam_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+1174	9869	7873	9876	7884	0x68	CallMath	1	function=-116:import115:GetLocalTeam
+1175	9874	7882	9875	7883	0x17	Self	2	
+1176	9875	7883	9876	7884	0x16	EndFunctionParms	2	
+1177	9876	7884	9934	7922	0x14	LetBool	0	
+1178	9877	7885	9894	7894	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+1179	9894	7894	9934	7922	0x68	CallMath	1	function=-105:import104:EqualEqual_ByteByte
+1180	9899	7903	9916	7912	0x00	LocalVariable	2	path=[K2Node_Event_EndTeamNum] owner=2:export1:ExecuteUbergraph_DraftMenu
+1181	9916	7912	9933	7921	0x00	LocalVariable	2	path=[CallFunc_GetLocalTeam_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+1182	9933	7921	9934	7922	0x16	EndFunctionParms	2	
+1183	9934	7922	9952	7932	0x4f	PopExecutionFlowIfNot	0	
+1184	9935	7923	9952	7932	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+1185	9952	7932	9953	7933	0x4d	PopExecutionFlow	0	
+1186	9953	7933	10012	7980	0x5f	LetObj	0	
+1187	9954	7934	9971	7943	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+1188	9971	7943	10012	7980	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1189	9976	7952	9993	7961	0x01	InstanceVariable	2	path=[Bind_BanPick_Ally_Ani] owner=35:export34:DraftMenu_C
+1190	9993	7961	9998	7966	0x1e	FloatConst	2	float=0.0
+1191	9998	7966	10003	7971	0x1d	IntConst	2	value=1 (0x00000001)
+1192	10003	7971	10005	7973	0x24	ByteConst	2	byte=0
+1193	10005	7973	10010	7978	0x1e	FloatConst	2	float=1.0
+1194	10010	7978	10011	7979	0x28	False	2	
+1195	10011	7979	10012	7980	0x16	EndFunctionParms	2	
+1196	10012	7980	10013	7981	0x4d	PopExecutionFlow	0	
+1197	10013	7981	10072	8028	0x5f	LetObj	0	
+1198	10014	7982	10031	7991	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_7] owner=2:export1:ExecuteUbergraph_DraftMenu
+1199	10031	7991	10072	8028	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1200	10036	8000	10053	8009	0x01	InstanceVariable	2	path=[Bind_BanPick_Enemy_Ani] owner=35:export34:DraftMenu_C
+1201	10053	8009	10058	8014	0x1e	FloatConst	2	float=0.0
+1202	10058	8014	10063	8019	0x1d	IntConst	2	value=1 (0x00000001)
+1203	10063	8019	10065	8021	0x24	ByteConst	2	byte=0
+1204	10065	8021	10070	8026	0x1e	FloatConst	2	float=1.0
+1205	10070	8026	10071	8027	0x28	False	2	
+1206	10071	8027	10072	8028	0x16	EndFunctionParms	2	
+1207	10072	8028	10073	8029	0x4d	PopExecutionFlow	0	
+1208	10073	8029	10137	8081	0x0f	Let	0	path=[___struct_Variable_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1209	10090	8038	10107	8047	0x00	LocalVariable	1	path=[___struct_Variable_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1210	10107	8047	10137	8081	0x2f	StructConst	1	struct=-282:import281:LinearColor size=16
+1211	10116	8060	10121	8065	0x1e	FloatConst	2	float=0.219526
+1212	10121	8065	10126	8070	0x1e	FloatConst	2	float=0.114435
+1213	10126	8070	10131	8075	0x1e	FloatConst	2	float=0.114435
+1214	10131	8075	10136	8080	0x1e	FloatConst	2	float=1.0
+1215	10136	8080	10137	8081	0x30	EndStructConst	2	
+1216	10137	8081	10201	8133	0x0f	Let	0	path=[___struct_Variable_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+1217	10154	8090	10171	8099	0x00	LocalVariable	1	path=[___struct_Variable_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+1218	10171	8099	10201	8133	0x2f	StructConst	1	struct=-282:import281:LinearColor size=16
+1219	10180	8112	10185	8117	0x1e	FloatConst	2	float=0.152926
+1220	10185	8117	10190	8122	0x1e	FloatConst	2	float=0.250158
+1221	10190	8122	10195	8127	0x1e	FloatConst	2	float=0.361307
+1222	10195	8127	10200	8132	0x1e	FloatConst	2	float=1.0
+1223	10200	8132	10201	8133	0x30	EndStructConst	2	
+1224	10201	8133	10236	8152	0x14	LetBool	0	
+1225	10202	8134	10219	8143	0x00	LocalVariable	1	path=[___bool_Variable_7] owner=2:export1:ExecuteUbergraph_DraftMenu
+1226	10219	8143	10236	8152	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyTurn] owner=2:export1:ExecuteUbergraph_DraftMenu
+1227	10236	8152	10372	8232	0x0f	Let	0	path=[SpecifiedColor] owner=-289:import288:SlateColor
+1228	10253	8161	10287	8179	0x42	StructMemberContext	1	path=[SpecifiedColor] owner=-289:import288:SlateColor
+1229	10270	8170	10287	8179	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateColor] owner=2:export1:ExecuteUbergraph_DraftMenu
+1230	10287	8179	10372	8232	0x69	SwitchValue	1	cases=2 end_logical=8232 next_logical=8209 next_logical=8223
+1231	10294	8186	10311	8195	0x00	LocalVariable	2	path=[___bool_Variable_7] owner=2:export1:ExecuteUbergraph_DraftMenu
+1232	10311	8195	10312	8196	0x28	False	2	
+1233	10316	8200	10333	8209	0x00	LocalVariable	2	path=[___struct_Variable_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1234	10333	8209	10334	8210	0x27	True	2	
+1235	10338	8214	10355	8223	0x00	LocalVariable	2	path=[___struct_Variable_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+1236	10355	8223	10372	8232	0x00	LocalVariable	2	path=[K2Node_Select_Default_4] owner=2:export1:ExecuteUbergraph_DraftMenu
+1237	10372	8232	10425	8261	0x0f	Let	0	path=[ColorUseRule] owner=-289:import288:SlateColor
+1238	10389	8241	10423	8259	0x42	StructMemberContext	1	path=[ColorUseRule] owner=-289:import288:SlateColor
+1239	10406	8250	10423	8259	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateColor] owner=2:export1:ExecuteUbergraph_DraftMenu
+1240	10423	8259	10425	8261	0x24	ByteConst	1	byte=0
+1241	10425	8261	10478	8302	0x19	Context	0	skip_stored=19 result=path=[] owner=0:null
+1242	10426	8262	10443	8271	0x01	InstanceVariable	1	path=[Bind_Text_RoundStatus] owner=-38:import37:OPBattleDraftMenuComponent
+1243	10455	8283	10478	8302	0x1c	FinalFunction	1	function=-151:import150:SetColorAndOpacity
+1244	10460	8292	10477	8301	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateColor] owner=2:export1:ExecuteUbergraph_DraftMenu
+1245	10477	8301	10478	8302	0x16	EndFunctionParms	2	
+1246	10478	8302	10501	8321	0x5f	LetObj	0	
+1247	10479	8303	10496	8312	0x00	LocalVariable	1	path=[___object_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+1248	10496	8312	10501	8321	0x20	ObjectConst	1	object=-319:import318:T_Common_Loading_Bar_Ally
+1249	10501	8321	10524	8340	0x5f	LetObj	0	
+1250	10502	8322	10519	8331	0x00	LocalVariable	1	path=[___object_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1251	10519	8331	10524	8340	0x20	ObjectConst	1	object=-320:import319:T_Common_Loading_Bar_Enemy
+1252	10524	8340	10559	8359	0x14	LetBool	0	
+1253	10525	8341	10542	8350	0x00	LocalVariable	1	path=[___bool_Variable_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+1254	10542	8350	10559	8359	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyTurn] owner=2:export1:ExecuteUbergraph_DraftMenu
+1255	10559	8359	10630	8410	0x0f	Let	0	path=[ImageSize] owner=-288:import287:SlateBrush
+1256	10576	8368	10610	8386	0x42	StructMemberContext	1	path=[ImageSize] owner=-288:import287:SlateBrush
+1257	10593	8377	10610	8386	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateBrush] owner=2:export1:ExecuteUbergraph_DraftMenu
+1258	10610	8386	10630	8410	0x2f	StructConst	1	struct=-283:import282:Vector2D size=8
+1259	10619	8399	10624	8404	0x1e	FloatConst	2	float=32.0
+1260	10624	8404	10629	8409	0x1e	FloatConst	2	float=32.0
+1261	10629	8409	10630	8410	0x30	EndStructConst	2	
+1262	10630	8410	10711	8471	0x0f	Let	0	path=[Margin] owner=-288:import287:SlateBrush
+1263	10647	8419	10681	8437	0x42	StructMemberContext	1	path=[Margin] owner=-288:import287:SlateBrush
+1264	10664	8428	10681	8437	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateBrush] owner=2:export1:ExecuteUbergraph_DraftMenu
+1265	10681	8437	10711	8471	0x2f	StructConst	1	struct=-287:import286:Margin size=16
+1266	10690	8450	10695	8455	0x1e	FloatConst	2	float=0.0
+1267	10695	8455	10700	8460	0x1e	FloatConst	2	float=0.0
+1268	10700	8460	10705	8465	0x1e	FloatConst	2	float=0.0
+1269	10705	8465	10710	8470	0x1e	FloatConst	2	float=0.0
+1270	10710	8470	10711	8471	0x30	EndStructConst	2	
+1271	10711	8471	10804	8548	0x0f	Let	0	path=[TintColor] owner=-288:import287:SlateBrush
+1272	10728	8480	10762	8498	0x42	StructMemberContext	1	path=[TintColor] owner=-288:import287:SlateBrush
+1273	10745	8489	10762	8498	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateBrush] owner=2:export1:ExecuteUbergraph_DraftMenu
+1274	10762	8498	10804	8548	0x2f	StructConst	1	struct=-289:import288:SlateColor size=40
+1275	10771	8511	10801	8545	0x2f	StructConst	2	struct=-282:import281:LinearColor size=16
+1276	10780	8524	10785	8529	0x1e	FloatConst	3	float=1.0
+1277	10785	8529	10790	8534	0x1e	FloatConst	3	float=1.0
+1278	10790	8534	10795	8539	0x1e	FloatConst	3	float=1.0
+1279	10795	8539	10800	8544	0x1e	FloatConst	3	float=1.0
+1280	10800	8544	10801	8545	0x30	EndStructConst	3	
+1281	10801	8545	10803	8547	0x24	ByteConst	2	byte=0
+1282	10803	8547	10804	8548	0x30	EndStructConst	2	
+1283	10804	8548	10924	8620	0x5f	LetObj	0	
+1284	10805	8549	10839	8567	0x42	StructMemberContext	1	path=[ResourceObject] owner=-288:import287:SlateBrush
+1285	10822	8558	10839	8567	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateBrush] owner=2:export1:ExecuteUbergraph_DraftMenu
+1286	10839	8567	10924	8620	0x69	SwitchValue	1	cases=2 end_logical=8620 next_logical=8597 next_logical=8611
+1287	10846	8574	10863	8583	0x00	LocalVariable	2	path=[___bool_Variable_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+1288	10863	8583	10864	8584	0x28	False	2	
+1289	10868	8588	10885	8597	0x00	LocalVariable	2	path=[___object_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1290	10885	8597	10886	8598	0x27	True	2	
+1291	10890	8602	10907	8611	0x00	LocalVariable	2	path=[___object_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+1292	10907	8611	10924	8620	0x00	LocalVariable	2	path=[K2Node_Select_Default_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+1293	10924	8620	10977	8649	0x0f	Let	0	path=[DrawAs] owner=-288:import287:SlateBrush
+1294	10941	8629	10975	8647	0x42	StructMemberContext	1	path=[DrawAs] owner=-288:import287:SlateBrush
+1295	10958	8638	10975	8647	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateBrush] owner=2:export1:ExecuteUbergraph_DraftMenu
+1296	10975	8647	10977	8649	0x24	ByteConst	1	byte=3
+1297	10977	8649	11030	8678	0x0f	Let	0	path=[Tiling] owner=-288:import287:SlateBrush
+1298	10994	8658	11028	8676	0x42	StructMemberContext	1	path=[Tiling] owner=-288:import287:SlateBrush
+1299	11011	8667	11028	8676	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateBrush] owner=2:export1:ExecuteUbergraph_DraftMenu
+1300	11028	8676	11030	8678	0x24	ByteConst	1	byte=0
+1301	11030	8678	11083	8707	0x0f	Let	0	path=[Mirroring] owner=-288:import287:SlateBrush
+1302	11047	8687	11081	8705	0x42	StructMemberContext	1	path=[Mirroring] owner=-288:import287:SlateBrush
+1303	11064	8696	11081	8705	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateBrush] owner=2:export1:ExecuteUbergraph_DraftMenu
+1304	11081	8705	11083	8707	0x24	ByteConst	1	byte=0
+1305	11083	8707	11136	8748	0x19	Context	0	skip_stored=19 result=path=[] owner=0:null
+1306	11084	8708	11101	8717	0x01	InstanceVariable	1	path=[Bind_TimeBar_R] owner=-38:import37:OPBattleDraftMenuComponent
+1307	11113	8729	11136	8748	0x1c	FinalFunction	1	function=-149:import148:SetProgressBarBrush
+1308	11118	8738	11135	8747	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateBrush] owner=2:export1:ExecuteUbergraph_DraftMenu
+1309	11135	8747	11136	8748	0x16	EndFunctionParms	2	
+1310	11136	8748	11189	8789	0x19	Context	0	skip_stored=19 result=path=[] owner=0:null
+1311	11137	8749	11154	8758	0x01	InstanceVariable	1	path=[Bind_TimeBar_L] owner=-38:import37:OPBattleDraftMenuComponent
+1312	11166	8770	11189	8789	0x1c	FinalFunction	1	function=-149:import148:SetProgressBarBrush
+1313	11171	8779	11188	8788	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateBrush] owner=2:export1:ExecuteUbergraph_DraftMenu
+1314	11188	8788	11189	8789	0x16	EndFunctionParms	2	
+1315	11189	8789	11253	8841	0x0f	Let	0	path=[___struct_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+1316	11206	8798	11223	8807	0x00	LocalVariable	1	path=[___struct_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+1317	11223	8807	11253	8841	0x2f	StructConst	1	struct=-282:import281:LinearColor size=16
+1318	11232	8820	11237	8825	0x1e	FloatConst	2	float=0.009721
+1319	11237	8825	11242	8830	0x1e	FloatConst	2	float=0.08022
+1320	11242	8830	11247	8835	0x1e	FloatConst	2	float=0.046665
+1321	11247	8835	11252	8840	0x1e	FloatConst	2	float=0.098039
+1322	11252	8840	11253	8841	0x30	EndStructConst	2	
+1323	11253	8841	11317	8893	0x0f	Let	0	path=[___struct_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1324	11270	8850	11287	8859	0x00	LocalVariable	1	path=[___struct_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1325	11287	8859	11317	8893	0x2f	StructConst	1	struct=-282:import281:LinearColor size=16
+1326	11296	8872	11301	8877	0x1e	FloatConst	2	float=0.08022
+1327	11301	8877	11306	8882	0x1e	FloatConst	2	float=0.005182
+1328	11306	8882	11311	8887	0x1e	FloatConst	2	float=0.008023
+1329	11311	8887	11316	8892	0x1e	FloatConst	2	float=0.098039
+1330	11316	8892	11317	8893	0x30	EndStructConst	2	
+1331	11317	8893	11352	8912	0x14	LetBool	0	
+1332	11318	8894	11335	8903	0x00	LocalVariable	1	path=[___bool_Variable_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1333	11335	8903	11352	8912	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyTurn] owner=2:export1:ExecuteUbergraph_DraftMenu
+1334	11352	8912	11473	8997	0x19	Context	0	skip_stored=63 result=path=[] owner=0:null
+1335	11353	8913	11370	8922	0x01	InstanceVariable	1	path=[Image_Turn_Light] owner=35:export34:DraftMenu_C
+1336	11382	8934	11473	8997	0x1c	FinalFunction	1	function=-150:import149:SetColorAndOpacity
+1337	11387	8943	11472	8996	0x69	SwitchValue	2	cases=2 end_logical=8996 next_logical=8973 next_logical=8987
+1338	11394	8950	11411	8959	0x00	LocalVariable	3	path=[___bool_Variable_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1339	11411	8959	11412	8960	0x28	False	3	
+1340	11416	8964	11433	8973	0x00	LocalVariable	3	path=[___struct_Variable_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1341	11433	8973	11434	8974	0x27	True	3	
+1342	11438	8978	11455	8987	0x00	LocalVariable	3	path=[___struct_Variable] owner=2:export1:ExecuteUbergraph_DraftMenu
+1343	11455	8987	11472	8996	0x00	LocalVariable	3	path=[K2Node_Select_Default_6] owner=2:export1:ExecuteUbergraph_DraftMenu
+1344	11472	8996	11473	8997	0x16	EndFunctionParms	2	
+1345	11473	8997	11474	8998	0x4d	PopExecutionFlow	0	
+1346	11474	8998	11516	9052	0x68	CallMath	0	function=-110:import109:Delay
+1347	11479	9007	11480	9008	0x17	Self	1	
+1348	11480	9008	11485	9013	0x1e	FloatConst	1	float=0.0
+1349	11485	9013	11515	9051	0x2f	StructConst	1	struct=-284:import283:LatentActionInfo size=32
+1350	11494	9026	11499	9031	0x5b	SkipOffsetConst	2	value=1045 (0x00000415)
+1351	11499	9031	11504	9036	0x1d	IntConst	2	value=-134458605 (0xf7fc5313)
+1352	11504	9036	11513	9049	0x21	NameConst	2	name=ExecuteUbergraph_DraftMenu
+1353	11513	9049	11514	9050	0x17	Self	2	
+1354	11514	9050	11515	9051	0x30	EndStructConst	2	
+1355	11515	9051	11516	9052	0x16	EndFunctionParms	1	
+1356	11516	9052	11517	9053	0x4d	PopExecutionFlow	0	
+1357	11517	9053	11539	9067	0x07	JumpIfNot	0	offset_logical=9343
+1358	11522	9058	11539	9067	0x00	LocalVariable	1	path=[K2Node_Event_IsMyTurn_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1359	11539	9067	11581	9105	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1360	11540	9068	11557	9077	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+1361	11569	9089	11581	9105	0x1b	VirtualFunction	1	function=SetText
+1362	11578	9102	11580	9104	0x29	TextConst	2	text_kind=0
+1363	11580	9104	11581	9105	0x16	EndFunctionParms	2	
+1364	11581	9105	11640	9152	0x5f	LetObj	0	
+1365	11582	9106	11599	9115	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_12] owner=2:export1:ExecuteUbergraph_DraftMenu
+1366	11599	9115	11640	9152	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1367	11604	9124	11621	9133	0x01	InstanceVariable	2	path=[Bind_Picking_Ani] owner=35:export34:DraftMenu_C
+1368	11621	9133	11626	9138	0x1e	FloatConst	2	float=0.0
+1369	11626	9138	11631	9143	0x1d	IntConst	2	value=1 (0x00000001)
+1370	11631	9143	11633	9145	0x24	ByteConst	2	byte=0
+1371	11633	9145	11638	9150	0x1e	FloatConst	2	float=1.0
+1372	11638	9150	11639	9151	0x28	False	2	
+1373	11639	9151	11640	9152	0x16	EndFunctionParms	2	
+1374	11640	9152	11682	9190	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1375	11641	9153	11658	9162	0x01	InstanceVariable	1	path=[Bind_View_HeroSelection] owner=-38:import37:OPBattleDraftMenuComponent
+1376	11670	9174	11682	9190	0x1b	VirtualFunction	1	function=SetVisibility
+1377	11679	9187	11681	9189	0x24	ByteConst	2	byte=4
+1378	11681	9189	11682	9190	0x16	EndFunctionParms	2	
+1379	11682	9190	11724	9228	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1380	11683	9191	11700	9200	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Left] owner=-38:import37:OPBattleDraftMenuComponent
+1381	11712	9212	11724	9228	0x1b	VirtualFunction	1	function=SetVisibility
+1382	11721	9225	11723	9227	0x24	ByteConst	2	byte=4
+1383	11723	9227	11724	9228	0x16	EndFunctionParms	2	
+1384	11724	9228	11766	9266	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1385	11725	9229	11742	9238	0x01	InstanceVariable	1	path=[Bind_Panel_HeroList_Right] owner=-38:import37:OPBattleDraftMenuComponent
+1386	11754	9250	11766	9266	0x1b	VirtualFunction	1	function=SetVisibility
+1387	11763	9263	11765	9265	0x24	ByteConst	2	byte=4
+1388	11765	9265	11766	9266	0x16	EndFunctionParms	2	
+1389	11766	9266	11808	9304	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1390	11767	9267	11784	9276	0x01	InstanceVariable	1	path=[Bind_Panel_PositionFilter] owner=-38:import37:OPBattleDraftMenuComponent
+1391	11796	9288	11808	9304	0x1b	VirtualFunction	1	function=SetVisibility
+1392	11805	9301	11807	9303	0x24	ByteConst	2	byte=4
+1393	11807	9303	11808	9304	0x16	EndFunctionParms	2	
+1394	11808	9304	11850	9342	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1395	11809	9305	11826	9314	0x01	InstanceVariable	1	path=[Object_Search] owner=35:export34:DraftMenu_C
+1396	11838	9326	11850	9342	0x1b	VirtualFunction	1	function=SetVisibility
+1397	11847	9339	11849	9341	0x24	ByteConst	2	byte=4
+1398	11849	9341	11850	9342	0x16	EndFunctionParms	2	
+1399	11850	9342	11851	9343	0x4d	PopExecutionFlow	0	
+1400	11851	9343	11893	9381	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1401	11852	9344	11869	9353	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+1402	11881	9365	11893	9381	0x1b	VirtualFunction	1	function=SetText
+1403	11890	9378	11892	9380	0x29	TextConst	2	text_kind=0
+1404	11892	9380	11893	9381	0x16	EndFunctionParms	2	
+1405	11893	9381	11952	9428	0x5f	LetObj	0	
+1406	11894	9382	11911	9391	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_13] owner=2:export1:ExecuteUbergraph_DraftMenu
+1407	11911	9391	11952	9428	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1408	11916	9400	11933	9409	0x01	InstanceVariable	2	path=[Bind_TimeBarOnAni] owner=-38:import37:OPBattleDraftMenuComponent
+1409	11933	9409	11938	9414	0x1e	FloatConst	2	float=0.0
+1410	11938	9414	11943	9419	0x1d	IntConst	2	value=1 (0x00000001)
+1411	11943	9419	11945	9421	0x24	ByteConst	2	byte=0
+1412	11945	9421	11950	9426	0x1e	FloatConst	2	float=1.0
+1413	11950	9426	11951	9427	0x28	False	2	
+1414	11951	9427	11952	9428	0x16	EndFunctionParms	2	
+1415	11952	9428	11957	9433	0x06	Jump	0	target_logical=8998
+1416	11957	9433	12015	9471	0x14	LetBool	0	
+1417	11958	9434	11975	9443	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ObjectObject_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+1418	11975	9443	12015	9471	0x68	CallMath	1	function=-106:import105:EqualEqual_ObjectObject
+1419	11980	9452	11997	9461	0x00	LocalVariable	2	path=[K2Node_Event_Animation] owner=2:export1:ExecuteUbergraph_DraftMenu
+1420	11997	9461	12014	9470	0x01	InstanceVariable	2	path=[Bind_SceneCloseAni] owner=-38:import37:OPBattleDraftMenuComponent
+1421	12014	9470	12015	9471	0x16	EndFunctionParms	2	
+1422	12015	9471	12033	9481	0x4f	PopExecutionFlowIfNot	0	
+1423	12016	9472	12033	9481	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ObjectObject_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+1424	12033	9481	12038	9486	0x06	Jump	0	target_logical=5637
+1425	12038	9486	12073	9505	0x14	LetBool	0	
+1426	12039	9487	12056	9496	0x01	InstanceVariable	1	path=[CloseUIOnly] owner=35:export34:DraftMenu_C
+1427	12056	9496	12073	9505	0x00	LocalVariable	1	path=[K2Node_Event_CloseUIOnly] owner=2:export1:ExecuteUbergraph_DraftMenu
+1428	12073	9505	12078	9510	0x06	Jump	0	target_logical=5675
+1429	12078	9510	12176	9604	0x19	Context	0	skip_stored=72 result=path=[] owner=0:null
+1430	12079	9511	12096	9520	0x01	InstanceVariable	1	path=[DraftMenuNotify] owner=35:export34:DraftMenu_C
+1431	12108	9532	12176	9604	0x45	CallDelegateByName	1	function=StartBoom
+1432	12117	9545	12172	9600	0x29	TextConst	2	text_kind=1
+1433	12119	9547	12138	9566	0x1f	StringConst	3	string=Next is your turn
+1434	12138	9566	12172	9600	0x1f	StringConst	3	string=642D9DB2428CD173CEC723BC78CF889B
+1435	12172	9600	12174	9602	0x1f	StringConst	2	string=
+1436	12174	9602	12175	9603	0x28	False	2	
+1437	12175	9603	12176	9604	0x16	EndFunctionParms	2	
+1438	12176	9604	12177	9605	0x4d	PopExecutionFlow	0	
+1439	12177	9605	12258	9666	0x0f	Let	0	path=[SpecifiedColor] owner=-289:import288:SlateColor
+1440	12194	9614	12228	9632	0x42	StructMemberContext	1	path=[SpecifiedColor] owner=-289:import288:SlateColor
+1441	12211	9623	12228	9632	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateColor_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1442	12228	9632	12258	9666	0x2f	StructConst	1	struct=-282:import281:LinearColor size=16
+1443	12237	9645	12242	9650	0x1e	FloatConst	2	float=0.061246
+1444	12242	9650	12247	9655	0x1e	FloatConst	2	float=0.371238
+1445	12247	9655	12252	9660	0x1e	FloatConst	2	float=0.242281
+1446	12252	9660	12257	9665	0x1e	FloatConst	2	float=1.0
+1447	12257	9665	12258	9666	0x30	EndStructConst	2	
+1448	12258	9666	12311	9695	0x0f	Let	0	path=[ColorUseRule] owner=-289:import288:SlateColor
+1449	12275	9675	12309	9693	0x42	StructMemberContext	1	path=[ColorUseRule] owner=-289:import288:SlateColor
+1450	12292	9684	12309	9693	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateColor_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1451	12309	9693	12311	9695	0x24	ByteConst	1	byte=0
+1452	12311	9695	12364	9736	0x19	Context	0	skip_stored=19 result=path=[] owner=0:null
+1453	12312	9696	12329	9705	0x01	InstanceVariable	1	path=[Text_Ban_Ally] owner=35:export34:DraftMenu_C
+1454	12341	9717	12364	9736	0x1c	FinalFunction	1	function=-151:import150:SetColorAndOpacity
+1455	12346	9726	12363	9735	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateColor_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1456	12363	9735	12364	9736	0x16	EndFunctionParms	2	
+1457	12364	9736	12369	9741	0x06	Jump	0	target_logical=7933
+1458	12369	9741	12450	9802	0x0f	Let	0	path=[SpecifiedColor] owner=-289:import288:SlateColor
+1459	12386	9750	12420	9768	0x42	StructMemberContext	1	path=[SpecifiedColor] owner=-289:import288:SlateColor
+1460	12403	9759	12420	9768	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateColor_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1461	12420	9768	12450	9802	0x2f	StructConst	1	struct=-282:import281:LinearColor size=16
+1462	12429	9781	12434	9786	0x1e	FloatConst	2	float=0.577581
+1463	12434	9786	12439	9791	0x1e	FloatConst	2	float=0.171441
+1464	12439	9791	12444	9796	0x1e	FloatConst	2	float=0.187821
+1465	12444	9796	12449	9801	0x1e	FloatConst	2	float=1.0
+1466	12449	9801	12450	9802	0x30	EndStructConst	2	
+1467	12450	9802	12503	9831	0x0f	Let	0	path=[ColorUseRule] owner=-289:import288:SlateColor
+1468	12467	9811	12501	9829	0x42	StructMemberContext	1	path=[ColorUseRule] owner=-289:import288:SlateColor
+1469	12484	9820	12501	9829	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateColor_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1470	12501	9829	12503	9831	0x24	ByteConst	1	byte=0
+1471	12503	9831	12556	9872	0x19	Context	0	skip_stored=19 result=path=[] owner=0:null
+1472	12504	9832	12521	9841	0x01	InstanceVariable	1	path=[Text_Ban_Enemy] owner=35:export34:DraftMenu_C
+1473	12533	9853	12556	9872	0x1c	FinalFunction	1	function=-151:import150:SetColorAndOpacity
+1474	12538	9862	12555	9871	0x00	LocalVariable	2	path=[K2Node_MakeStruct_SlateColor_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1475	12555	9871	12556	9872	0x16	EndFunctionParms	2	
+1476	12556	9872	12561	9877	0x06	Jump	0	target_logical=7981
+1477	12561	9877	12583	9891	0x07	JumpIfNot	0	offset_logical=10101
+1478	12566	9882	12583	9891	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyPick_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1479	12583	9891	12625	9929	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1480	12584	9892	12601	9901	0x01	InstanceVariable	1	path=[Text_Name_Ally] owner=35:export34:DraftMenu_C
+1481	12613	9913	12625	9929	0x1b	VirtualFunction	1	function=SetVisibility
+1482	12622	9926	12624	9928	0x24	ByteConst	2	byte=4
+1483	12624	9928	12625	9929	0x16	EndFunctionParms	2	
+1484	12625	9929	12667	9967	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1485	12626	9930	12643	9939	0x01	InstanceVariable	1	path=[Image_Ally_Hero] owner=35:export34:DraftMenu_C
+1486	12655	9951	12667	9967	0x1b	VirtualFunction	1	function=SetVisibility
+1487	12664	9964	12666	9966	0x24	ByteConst	2	byte=4
+1488	12666	9966	12667	9967	0x16	EndFunctionParms	2	
+1489	12667	9967	12709	10005	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1490	12668	9968	12685	9977	0x01	InstanceVariable	1	path=[Text_Ban_Ally] owner=35:export34:DraftMenu_C
+1491	12697	9989	12709	10005	0x1b	VirtualFunction	1	function=SetVisibility
+1492	12706	10002	12708	10004	0x24	ByteConst	2	byte=4
+1493	12708	10004	12709	10005	0x16	EndFunctionParms	2	
+1494	12709	10005	12766	10050	0x19	Context	0	skip_stored=23 result=path=[] owner=0:null
+1495	12710	10006	12727	10015	0x01	InstanceVariable	1	path=[Text_Name_Ally] owner=35:export34:DraftMenu_C
+1496	12739	10027	12766	10050	0x1b	VirtualFunction	1	function=SetText
+1497	12748	10040	12765	10049	0x00	LocalVariable	2	path=[K2Node_Event_HeroName] owner=2:export1:ExecuteUbergraph_DraftMenu
+1498	12765	10049	12766	10050	0x16	EndFunctionParms	2	
+1499	12766	10050	12824	10096	0x19	Context	0	skip_stored=24 result=path=[] owner=0:null
+1500	12767	10051	12784	10060	0x01	InstanceVariable	1	path=[Image_Ally_Hero] owner=35:export34:DraftMenu_C
+1501	12796	10072	12824	10096	0x1b	VirtualFunction	1	function=SetBrushFromTexture
+1502	12805	10085	12822	10094	0x00	LocalVariable	2	path=[K2Node_Event_HeroPortrait] owner=2:export1:ExecuteUbergraph_DraftMenu
+1503	12822	10094	12823	10095	0x28	False	2	
+1504	12823	10095	12824	10096	0x16	EndFunctionParms	2	
+1505	12824	10096	12829	10101	0x06	Jump	0	target_logical=9605
+1506	12829	10101	12871	10139	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1507	12830	10102	12847	10111	0x01	InstanceVariable	1	path=[Text_Name_Enemy] owner=35:export34:DraftMenu_C
+1508	12859	10123	12871	10139	0x1b	VirtualFunction	1	function=SetVisibility
+1509	12868	10136	12870	10138	0x24	ByteConst	2	byte=4
+1510	12870	10138	12871	10139	0x16	EndFunctionParms	2	
+1511	12871	10139	12913	10177	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1512	12872	10140	12889	10149	0x01	InstanceVariable	1	path=[Image_Enemy_Hero] owner=35:export34:DraftMenu_C
+1513	12901	10161	12913	10177	0x1b	VirtualFunction	1	function=SetVisibility
+1514	12910	10174	12912	10176	0x24	ByteConst	2	byte=4
+1515	12912	10176	12913	10177	0x16	EndFunctionParms	2	
+1516	12913	10177	12955	10215	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1517	12914	10178	12931	10187	0x01	InstanceVariable	1	path=[Text_Ban_Enemy] owner=35:export34:DraftMenu_C
+1518	12943	10199	12955	10215	0x1b	VirtualFunction	1	function=SetVisibility
+1519	12952	10212	12954	10214	0x24	ByteConst	2	byte=4
+1520	12954	10214	12955	10215	0x16	EndFunctionParms	2	
+1521	12955	10215	13012	10260	0x19	Context	0	skip_stored=23 result=path=[] owner=0:null
+1522	12956	10216	12973	10225	0x01	InstanceVariable	1	path=[Text_Name_Enemy] owner=35:export34:DraftMenu_C
+1523	12985	10237	13012	10260	0x1b	VirtualFunction	1	function=SetText
+1524	12994	10250	13011	10259	0x00	LocalVariable	2	path=[K2Node_Event_HeroName] owner=2:export1:ExecuteUbergraph_DraftMenu
+1525	13011	10259	13012	10260	0x16	EndFunctionParms	2	
+1526	13012	10260	13070	10306	0x19	Context	0	skip_stored=24 result=path=[] owner=0:null
+1527	13013	10261	13030	10270	0x01	InstanceVariable	1	path=[Image_Enemy_Hero] owner=35:export34:DraftMenu_C
+1528	13042	10282	13070	10306	0x1b	VirtualFunction	1	function=SetBrushFromTexture
+1529	13051	10295	13068	10304	0x00	LocalVariable	2	path=[K2Node_Event_HeroPortrait] owner=2:export1:ExecuteUbergraph_DraftMenu
+1530	13068	10304	13069	10305	0x28	False	2	
+1531	13069	10305	13070	10306	0x16	EndFunctionParms	2	
+1532	13070	10306	13075	10311	0x06	Jump	0	target_logical=9741
+1533	13075	10311	13097	10325	0x07	JumpIfNot	0	offset_logical=10487
+1534	13080	10316	13097	10325	0x00	LocalVariable	1	path=[K2Node_Event_IsAllyPick] owner=2:export1:ExecuteUbergraph_DraftMenu
+1535	13097	10325	13139	10363	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1536	13098	10326	13115	10335	0x01	InstanceVariable	1	path=[Text_Name_Ally] owner=35:export34:DraftMenu_C
+1537	13127	10347	13139	10363	0x1b	VirtualFunction	1	function=SetVisibility
+1538	13136	10360	13138	10362	0x24	ByteConst	2	byte=1
+1539	13138	10362	13139	10363	0x16	EndFunctionParms	2	
+1540	13139	10363	13181	10401	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1541	13140	10364	13157	10373	0x01	InstanceVariable	1	path=[Image_Ally_Hero] owner=35:export34:DraftMenu_C
+1542	13169	10385	13181	10401	0x1b	VirtualFunction	1	function=SetVisibility
+1543	13178	10398	13180	10400	0x24	ByteConst	2	byte=1
+1544	13180	10400	13181	10401	0x16	EndFunctionParms	2	
+1545	13181	10401	13223	10439	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1546	13182	10402	13199	10411	0x01	InstanceVariable	1	path=[Text_Ban_Ally] owner=35:export34:DraftMenu_C
+1547	13211	10423	13223	10439	0x1b	VirtualFunction	1	function=SetVisibility
+1548	13220	10436	13222	10438	0x24	ByteConst	2	byte=1
+1549	13222	10438	13223	10439	0x16	EndFunctionParms	2	
+1550	13223	10439	13282	10486	0x5f	LetObj	0	
+1551	13224	10440	13241	10449	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_18] owner=2:export1:ExecuteUbergraph_DraftMenu
+1552	13241	10449	13282	10486	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1553	13246	10458	13263	10467	0x01	InstanceVariable	2	path=[Bind_BanPick_Ally_Ani] owner=35:export34:DraftMenu_C
+1554	13263	10467	13268	10472	0x1e	FloatConst	2	float=0.0
+1555	13268	10472	13273	10477	0x1d	IntConst	2	value=1 (0x00000001)
+1556	13273	10477	13275	10479	0x24	ByteConst	2	byte=0
+1557	13275	10479	13280	10484	0x1e	FloatConst	2	float=1.0
+1558	13280	10484	13281	10485	0x28	False	2	
+1559	13281	10485	13282	10486	0x16	EndFunctionParms	2	
+1560	13282	10486	13283	10487	0x4d	PopExecutionFlow	0	
+1561	13283	10487	13325	10525	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1562	13284	10488	13301	10497	0x01	InstanceVariable	1	path=[Text_Name_Enemy] owner=35:export34:DraftMenu_C
+1563	13313	10509	13325	10525	0x1b	VirtualFunction	1	function=SetVisibility
+1564	13322	10522	13324	10524	0x24	ByteConst	2	byte=1
+1565	13324	10524	13325	10525	0x16	EndFunctionParms	2	
+1566	13325	10525	13367	10563	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1567	13326	10526	13343	10535	0x01	InstanceVariable	1	path=[Image_Enemy_Hero] owner=35:export34:DraftMenu_C
+1568	13355	10547	13367	10563	0x1b	VirtualFunction	1	function=SetVisibility
+1569	13364	10560	13366	10562	0x24	ByteConst	2	byte=1
+1570	13366	10562	13367	10563	0x16	EndFunctionParms	2	
+1571	13367	10563	13409	10601	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1572	13368	10564	13385	10573	0x01	InstanceVariable	1	path=[Text_Ban_Enemy] owner=35:export34:DraftMenu_C
+1573	13397	10585	13409	10601	0x1b	VirtualFunction	1	function=SetVisibility
+1574	13406	10598	13408	10600	0x24	ByteConst	2	byte=1
+1575	13408	10600	13409	10601	0x16	EndFunctionParms	2	
+1576	13409	10601	13468	10648	0x5f	LetObj	0	
+1577	13410	10602	13427	10611	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_19] owner=2:export1:ExecuteUbergraph_DraftMenu
+1578	13427	10611	13468	10648	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1579	13432	10620	13449	10629	0x01	InstanceVariable	2	path=[Bind_BanPick_Enemy_Ani] owner=35:export34:DraftMenu_C
+1580	13449	10629	13454	10634	0x1e	FloatConst	2	float=0.0
+1581	13454	10634	13459	10639	0x1d	IntConst	2	value=1 (0x00000001)
+1582	13459	10639	13461	10641	0x24	ByteConst	2	byte=0
+1583	13461	10641	13466	10646	0x1e	FloatConst	2	float=1.0
+1584	13466	10646	13467	10647	0x28	False	2	
+1585	13467	10647	13468	10648	0x16	EndFunctionParms	2	
+1586	13468	10648	13469	10649	0x4d	PopExecutionFlow	0	
+1587	13469	10649	13491	10663	0x07	JumpIfNot	0	offset_logical=10800
+1588	13474	10654	13491	10663	0x00	LocalVariable	1	path=[K2Node_Event_IsMyTurn] owner=2:export1:ExecuteUbergraph_DraftMenu
+1589	13491	10663	13627	10799	0x19	Context	0	skip_stored=114 result=path=[] owner=0:null
+1590	13492	10664	13509	10673	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+1591	13521	10685	13627	10799	0x1b	VirtualFunction	1	function=SetText
+1592	13530	10698	13626	10798	0x29	TextConst	2	text_kind=4 object=-303:import302:OverPrimeStringTable
+1593	13536	10708	13603	10775	0x1f	StringConst	3	string=/Game/table/StringTable/OverPrimeStringTable.OverPrimeStringTable
+1594	13603	10775	13626	10798	0x1f	StringConst	3	string=UI.Draft_Lanefix_Desc
+1595	13626	10798	13627	10799	0x16	EndFunctionParms	2	
+1596	13627	10799	13628	10800	0x4d	PopExecutionFlow	0	
+1597	13628	10800	13670	10838	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1598	13629	10801	13646	10810	0x01	InstanceVariable	1	path=[ObserverNotifyMessage] owner=35:export34:DraftMenu_C
+1599	13658	10822	13670	10838	0x1b	VirtualFunction	1	function=SetText
+1600	13667	10835	13669	10837	0x29	TextConst	2	text_kind=0
+1601	13669	10837	13670	10838	0x16	EndFunctionParms	2	
+1602	13670	10838	13671	10839	0x4d	PopExecutionFlow	0	
+1603	13671	10839	13730	10886	0x5f	LetObj	0	
+1604	13672	10840	13689	10849	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_22] owner=2:export1:ExecuteUbergraph_DraftMenu
+1605	13689	10849	13730	10886	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1606	13694	10858	13711	10867	0x01	InstanceVariable	2	path=[Bind_SpellPopup] owner=35:export34:DraftMenu_C
+1607	13711	10867	13716	10872	0x1e	FloatConst	2	float=0.0
+1608	13716	10872	13721	10877	0x1d	IntConst	2	value=1 (0x00000001)
+1609	13721	10877	13723	10879	0x24	ByteConst	2	byte=0
+1610	13723	10879	13728	10884	0x1e	FloatConst	2	float=1.0
+1611	13728	10884	13729	10885	0x28	False	2	
+1612	13729	10885	13730	10886	0x16	EndFunctionParms	2	
+1613	13730	10886	13808	10936	0x0f	Let	0	path=[CallFunc_GetEndTime_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+1614	13747	10895	13764	10904	0x00	LocalVariable	1	path=[CallFunc_GetEndTime_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+1615	13764	10904	13808	10936	0x19	Context	1	skip_stored=10 result=path=[CallFunc_GetEndTime_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+1616	13765	10905	13782	10914	0x01	InstanceVariable	2	path=[Bind_SpellPopup] owner=35:export34:DraftMenu_C
+1617	13802	10926	13808	10936	0x1c	FinalFunction	2	function=-156:import155:GetEndTime
+1618	13807	10935	13808	10936	0x16	EndFunctionParms	3	
+1619	13808	10936	13862	10994	0x68	CallMath	0	function=-110:import109:Delay
+1620	13813	10945	13814	10946	0x17	Self	1	
+1621	13814	10946	13831	10955	0x00	LocalVariable	1	path=[CallFunc_GetEndTime_ReturnValue] owner=2:export1:ExecuteUbergraph_DraftMenu
+1622	13831	10955	13861	10993	0x2f	StructConst	1	struct=-284:import283:LatentActionInfo size=32
+1623	13840	10968	13845	10973	0x5b	SkipOffsetConst	2	value=2447 (0x0000098f)
+1624	13845	10973	13850	10978	0x1d	IntConst	2	value=-1094640757 (0xbec11b8b)
+1625	13850	10978	13859	10991	0x21	NameConst	2	name=ExecuteUbergraph_DraftMenu
+1626	13859	10991	13860	10992	0x17	Self	2	
+1627	13860	10992	13861	10993	0x30	EndStructConst	2	
+1628	13861	10993	13862	10994	0x16	EndFunctionParms	1	
+1629	13862	10994	13863	10995	0x4d	PopExecutionFlow	0	
+1630	13863	10995	13922	11042	0x5f	LetObj	0	
+1631	13864	10996	13881	11005	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_23] owner=2:export1:ExecuteUbergraph_DraftMenu
+1632	13881	11005	13922	11042	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1633	13886	11014	13903	11023	0x01	InstanceVariable	2	path=[Bind_SpellPopup] owner=35:export34:DraftMenu_C
+1634	13903	11023	13908	11028	0x1e	FloatConst	2	float=0.0
+1635	13908	11028	13913	11033	0x1d	IntConst	2	value=1 (0x00000001)
+1636	13913	11033	13915	11035	0x24	ByteConst	2	byte=1
+1637	13915	11035	13920	11040	0x1e	FloatConst	2	float=2.0
+1638	13920	11040	13921	11041	0x28	False	2	
+1639	13921	11041	13922	11042	0x16	EndFunctionParms	2	
+1640	13922	11042	14000	11092	0x0f	Let	0	path=[CallFunc_GetEndTime_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1641	13939	11051	13956	11060	0x00	LocalVariable	1	path=[CallFunc_GetEndTime_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1642	13956	11060	14000	11092	0x19	Context	1	skip_stored=10 result=path=[CallFunc_GetEndTime_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1643	13957	11061	13974	11070	0x01	InstanceVariable	2	path=[Bind_SpellPopup] owner=35:export34:DraftMenu_C
+1644	13994	11082	14000	11092	0x1c	FinalFunction	2	function=-156:import155:GetEndTime
+1645	13999	11091	14000	11092	0x16	EndFunctionParms	3	
+1646	14000	11092	14054	11150	0x68	CallMath	0	function=-110:import109:Delay
+1647	14005	11101	14006	11102	0x17	Self	1	
+1648	14006	11102	14023	11111	0x00	LocalVariable	1	path=[CallFunc_GetEndTime_ReturnValue_2] owner=2:export1:ExecuteUbergraph_DraftMenu
+1649	14023	11111	14053	11149	0x2f	StructConst	1	struct=-284:import283:LatentActionInfo size=32
+1650	14032	11124	14037	11129	0x5b	SkipOffsetConst	2	value=2458 (0x0000099a)
+1651	14037	11129	14042	11134	0x1d	IntConst	2	value=1691611973 (0x64d3f345)
+1652	14042	11134	14051	11147	0x21	NameConst	2	name=ExecuteUbergraph_DraftMenu
+1653	14051	11147	14052	11148	0x17	Self	2	
+1654	14052	11148	14053	11149	0x30	EndStructConst	2	
+1655	14053	11149	14054	11150	0x16	EndFunctionParms	1	
+1656	14054	11150	14055	11151	0x4d	PopExecutionFlow	0	
+1657	14055	11151	14114	11198	0x5f	LetObj	0	
+1658	14056	11152	14073	11161	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_26] owner=2:export1:ExecuteUbergraph_DraftMenu
+1659	14073	11161	14114	11198	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1660	14078	11170	14095	11179	0x01	InstanceVariable	2	path=[ShowSpellSlot] owner=35:export34:DraftMenu_C
+1661	14095	11179	14100	11184	0x1e	FloatConst	2	float=0.0
+1662	14100	11184	14105	11189	0x1d	IntConst	2	value=1 (0x00000001)
+1663	14105	11189	14107	11191	0x24	ByteConst	2	byte=1
+1664	14107	11191	14112	11196	0x1e	FloatConst	2	float=1.0
+1665	14112	11196	14113	11197	0x28	False	2	
+1666	14113	11197	14114	11198	0x16	EndFunctionParms	2	
+1667	14114	11198	14192	11248	0x0f	Let	0	path=[CallFunc_GetEndTime_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1668	14131	11207	14148	11216	0x00	LocalVariable	1	path=[CallFunc_GetEndTime_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1669	14148	11216	14192	11248	0x19	Context	1	skip_stored=10 result=path=[CallFunc_GetEndTime_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1670	14149	11217	14166	11226	0x01	InstanceVariable	2	path=[ShowSpellSlot] owner=35:export34:DraftMenu_C
+1671	14186	11238	14192	11248	0x1c	FinalFunction	2	function=-156:import155:GetEndTime
+1672	14191	11247	14192	11248	0x16	EndFunctionParms	3	
+1673	14192	11248	14246	11306	0x68	CallMath	0	function=-110:import109:Delay
+1674	14197	11257	14198	11258	0x17	Self	1	
+1675	14198	11258	14215	11267	0x00	LocalVariable	1	path=[CallFunc_GetEndTime_ReturnValue_3] owner=2:export1:ExecuteUbergraph_DraftMenu
+1676	14215	11267	14245	11305	0x2f	StructConst	1	struct=-284:import283:LatentActionInfo size=32
+1677	14224	11280	14229	11285	0x5b	SkipOffsetConst	2	value=2469 (0x000009a5)
+1678	14229	11285	14234	11290	0x1d	IntConst	2	value=-134863884 (0xf7f623f4)
+1679	14234	11290	14243	11303	0x21	NameConst	2	name=ExecuteUbergraph_DraftMenu
+1680	14243	11303	14244	11304	0x17	Self	2	
+1681	14244	11304	14245	11305	0x30	EndStructConst	2	
+1682	14245	11305	14246	11306	0x16	EndFunctionParms	1	
+1683	14246	11306	14247	11307	0x4d	PopExecutionFlow	0	
+1684	14247	11307	14306	11354	0x5f	LetObj	0	
+1685	14248	11308	14265	11317	0x00	LocalVariable	1	path=[CallFunc_PlayAnimation_ReturnValue_25] owner=2:export1:ExecuteUbergraph_DraftMenu
+1686	14265	11317	14306	11354	0x1c	FinalFunction	1	function=-155:import154:PlayAnimation
+1687	14270	11326	14287	11335	0x01	InstanceVariable	2	path=[ShowSpellSlot] owner=35:export34:DraftMenu_C
+1688	14287	11335	14292	11340	0x1e	FloatConst	2	float=0.0
+1689	14292	11340	14297	11345	0x1d	IntConst	2	value=1 (0x00000001)
+1690	14297	11345	14299	11347	0x24	ByteConst	2	byte=0
+1691	14299	11347	14304	11352	0x1e	FloatConst	2	float=1.0
+1692	14304	11352	14305	11353	0x28	False	2	
+1693	14305	11353	14306	11354	0x16	EndFunctionParms	2	
+1694	14306	11354	14348	11392	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1695	14307	11355	14324	11364	0x01	InstanceVariable	1	path=[Bind_Spell_01] owner=-38:import37:OPBattleDraftMenuComponent
+1696	14336	11376	14348	11392	0x1b	VirtualFunction	1	function=SetVisibility
+1697	14345	11389	14347	11391	0x24	ByteConst	2	byte=0
+1698	14347	11391	14348	11392	0x16	EndFunctionParms	2	
+1699	14348	11392	14390	11430	0x19	Context	0	skip_stored=16 result=path=[] owner=0:null
+1700	14349	11393	14366	11402	0x01	InstanceVariable	1	path=[Bind_Spell_02] owner=-38:import37:OPBattleDraftMenuComponent
+1701	14378	11414	14390	11430	0x1b	VirtualFunction	1	function=SetVisibility
+1702	14387	11427	14389	11429	0x24	ByteConst	2	byte=0
+1703	14389	11429	14390	11430	0x16	EndFunctionParms	2	
+1704	14390	11430	14391	11431	0x4d	PopExecutionFlow	0	
+1705	14391	11431	14396	11436	0x06	Jump	0	target_logical=5991
+1706	14396	11436	14426	11462	0x5f	LetObj	0	
+1707	14397	11437	14414	11446	0x00	LocalVariable	1	path=[CallFunc_GetPlayerController_ReturnValue_7] owner=2:export1:ExecuteUbergraph_DraftMenu
+1708	14414	11446	14426	11462	0x68	CallMath	1	function=-101:import100:GetPlayerController
+1709	14419	11455	14420	11456	0x17	Self	2	
+1710	14420	11456	14425	11461	0x1d	IntConst	2	value=0 (0x00000000)
+1711	14425	11461	14426	11462	0x16	EndFunctionParms	2	
+1712	14426	11462	14474	11498	0x0f	Let	0	path=[] owner=0:null
+1713	14435	11471	14452	11480	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+1714	14452	11480	14474	11498	0x2e	DynamicCast	1	-35:import34:OP_PlayerController
+1715	14457	11489	14474	11498	0x00	LocalVariable	2	path=[CallFunc_GetPlayerController_ReturnValue_7] owner=2:export1:ExecuteUbergraph_DraftMenu
+1716	14474	11498	14519	11527	0x0f	Let	0	path=[] owner=0:null
+1717	14483	11507	14500	11516	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_7] owner=2:export1:ExecuteUbergraph_DraftMenu
+1718	14500	11516	14519	11527	0x38	Cast	1	cast_kind=0x47
+1719	14502	11518	14519	11527	0x00	LocalVariable	2	path=[K2Node_DynamicCast_AsOP_Player_Controller_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+1720	14519	11527	14537	11537	0x4f	PopExecutionFlowIfNot	0	
+1721	14520	11528	14537	11537	0x00	LocalVariable	1	path=[K2Node_DynamicCast_bSuccess_7] owner=2:export1:ExecuteUbergraph_DraftMenu
+1722	14537	11537	14582	11578	0x19	Context	0	skip_stored=19 result=path=[] owner=0:null
+1723	14538	11538	14555	11547	0x00	LocalVariable	1	path=[K2Node_DynamicCast_AsOP_Player_Controller_5] owner=2:export1:ExecuteUbergraph_DraftMenu
+1724	14567	11559	14582	11578	0x1b	VirtualFunction	1	function=RequestAdjustWaitingTime
+1725	14576	11572	14581	11577	0x1d	IntConst	2	value=-20 (0xffffffec)
+1726	14581	11577	14582	11578	0x16	EndFunctionParms	2	
+1727	14582	11578	14583	11579	0x4d	PopExecutionFlow	0	
+1728	14583	11579	14588	11584	0x06	Jump	0	target_logical=3448
+1729	14588	11584	14593	11589	0x06	Jump	0	target_logical=3602
+1730	14593	11589	14598	11594	0x06	Jump	0	target_logical=9510
+1731	14598	11594	14639	11631	0x19	Context	0	skip_stored=15 result=path=[] owner=0:null
+1732	14599	11595	14616	11604	0x01	InstanceVariable	1	path=[Bind_Button_JoinBattle] owner=-38:import37:OPBattleDraftMenuComponent
+1733	14628	11616	14639	11631	0x1b	VirtualFunction	1	function=SetIsEnabled
+1734	14637	11629	14638	11630	0x28	False	2	
+1735	14638	11630	14639	11631	0x16	EndFunctionParms	2	
+1736	14639	11631	14680	11668	0x19	Context	0	skip_stored=15 result=path=[] owner=0:null
+1737	14640	11632	14657	11641	0x01	InstanceVariable	1	path=[Bind_Button_ForceStart_With_Bot] owner=-38:import37:OPBattleDraftMenuComponent
+1738	14669	11653	14680	11668	0x1b	VirtualFunction	1	function=SetIsEnabled
+1739	14678	11666	14679	11667	0x28	False	2	
+1740	14679	11667	14680	11668	0x16	EndFunctionParms	2	
+1741	14680	11668	14721	11705	0x19	Context	0	skip_stored=15 result=path=[] owner=0:null
+1742	14681	11669	14698	11678	0x01	InstanceVariable	1	path=[Bind_Button_ForceStart_With_Bot_Draft] owner=-38:import37:OPBattleDraftMenuComponent
+1743	14710	11690	14721	11705	0x1b	VirtualFunction	1	function=SetIsEnabled
+1744	14719	11703	14720	11704	0x28	False	2	
+1745	14720	11704	14721	11705	0x16	EndFunctionParms	2	
+1746	14721	11705	14762	11742	0x19	Context	0	skip_stored=15 result=path=[] owner=0:null
+1747	14722	11706	14739	11715	0x01	InstanceVariable	1	path=[Bind_Button_ForceStart_Player_vs_AI] owner=-38:import37:OPBattleDraftMenuComponent
+1748	14751	11727	14762	11742	0x1b	VirtualFunction	1	function=SetIsEnabled
+1749	14760	11740	14761	11741	0x28	False	2	
+1750	14761	11741	14762	11742	0x16	EndFunctionParms	2	
+1751	14762	11742	14803	11779	0x19	Context	0	skip_stored=15 result=path=[] owner=0:null
+1752	14763	11743	14780	11752	0x01	InstanceVariable	1	path=[Bind_Button_ChangeTeam] owner=35:export34:DraftMenu_C
+1753	14792	11764	14803	11779	0x1b	VirtualFunction	1	function=SetIsEnabled
+1754	14801	11777	14802	11778	0x28	False	2	
+1755	14802	11778	14803	11779	0x16	EndFunctionParms	2	
+1756	14803	11779	14844	11816	0x19	Context	0	skip_stored=15 result=path=[] owner=0:null
+1757	14804	11780	14821	11789	0x01	InstanceVariable	1	path=[Bind_Button_ChangeToSpectator] owner=35:export34:DraftMenu_C
+1758	14833	11801	14844	11816	0x1b	VirtualFunction	1	function=SetIsEnabled
+1759	14842	11814	14843	11815	0x28	False	2	
+1760	14843	11815	14844	11816	0x16	EndFunctionParms	2	
+1761	14844	11816	14845	11817	0x4d	PopExecutionFlow	0	
+1762	14845	11817	14847	11819	0x04	Return	0	
+1763	14846	11818	14847	11819	0x0b	Nothing	1	
+1764	14847	11819	14848	11820	0x53	EndOfScript	0	
+summary	stored_consumed	14848
+summary	logical_consumed	11820
+summary	expected_stored	14848
+summary	expected_logical	11820
+summary	root_count	410

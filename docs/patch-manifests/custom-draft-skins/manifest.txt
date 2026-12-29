@@ -1,0 +1,129 @@
+mode=unlock_custom_draft_skins
+flag=--unlock-custom-draft-skins
+artifact_kind=source_plus_isolated_candidate_not_installed
+
+base_path=server/target/agent-custom-draft-access/ParagonClient-Win64-Shipping-custom-draft-access.exe
+base_sha256=980f29f04224becb24c7903e7b3e179d97e8db75a5e48313bb6a6d018dac2caf
+base_length=107014536
+virgin_path=E:/SteamLibrary/steamapps/common/Overprime/Overprime/Binaries/Win64/ParagonClient-Win64-Shipping.exe.original
+virgin_sha256=6b1abb00239a9f83625edf8942feaf6940dc80ee7b2aaa9f1f0933242325bde4
+candidate_path=server/target/agent-custom-draft-skins/ParagonClient-Win64-Shipping-custom-draft-skins.exe
+candidate_sha256=d88b86a9d6b7a4da9b668ab054b7bf2fa1fdebed2900d0cb2e854f1478721a10
+candidate_length=107014536
+patcher_source_path=server/src/bin/patch_client.rs
+patcher_source_sha256=a825ecdad1e01c9e02bd1bd24b2faf30ad72cd9e4ade5c4436e2fcc997dceda0
+patcher_validation_binary_sha256=c53e09f7be3e9076c7519a5fa0a8eaa8b6cb259f8017c26c7f47c6e8426a0048
+changed_positions=8
+
+prefilter_window_raw=0x189a2d0
+prefilter_window_va=0x14189acd0
+prefilter_window_length=36
+prefilter_window_original=48 8b cd e8 f8 0f ca ff 48 8b c8 48 8b 13 e8 3d 51 ca ff 84 c0 75 2b 48 63 6e 08 8d 45 01 89 46 08 3b 46 0c
+prefilter_window_patched=48 8b cd e8 f8 0f ca ff 48 8b c8 48 8b 13 e8 3d 51 ca ff 84 c0 90 90 48 63 6e 08 8d 45 01 89 46 08 3b 46 0c
+prefilter_call_raw=0x189a2de
+prefilter_call_va=0x14189acde
+prefilter_call_target=0x14153fe20
+prefilter_branch_raw=0x189a2e5
+prefilter_branch_va=0x14189ace5
+prefilter_branch_rva=0x189ace5
+prefilter_branch_original=75 2b
+prefilter_branch_patched=90 90
+prefilter_original_jnz_destination=0x14189ad12
+prefilter_continuation_va=0x14189ace7
+prefilter_continuation_bytes=48 63 6e 08
+
+card_window_raw=0x1873d00
+card_window_va=0x141874700
+card_window_length=28
+card_window_original=48 8b cf e8 c8 75 cc ff 48 8b c8 48 8b 14 eb e8 0c b7 cc ff 84 c0 0f 85 9c 03 00 00
+card_window_patched=48 8b cf e8 c8 75 cc ff 48 8b c8 48 8b 14 eb e8 0c b7 cc ff 84 c0 90 90 90 90 90 90
+card_call_raw=0x1873d0f
+card_call_va=0x14187470f
+card_call_target=0x14153fe20
+card_branch_raw=0x1873d16
+card_branch_va=0x141874716
+card_branch_rva=0x1874716
+card_branch_original=0f 85 9c 03 00 00
+card_branch_patched=90 90 90 90 90 90
+card_original_jnz_destination=0x141874ab8
+card_continuation_va=0x14187471c
+card_continuation_bytes=ff c6
+
+is_skin_disabled_global_modified=false
+hero_group_id_mapping_modified=false
+hero_skin_data_lookup_modified=false
+catalog_or_skin_ids_added=0
+has_skin_or_inventory_modified=false
+card_owned_banned_state_modified=false
+
+banned_click_guard_raw=0x1890a2a
+banned_click_guard_va=0x14189142a
+banned_click_guard_bytes=80 ba a6 02 00 00 00 48 8b da 48 8b f9 0f 85 4d 01 00 00
+banned_click_guard_preserved=true
+is_skin_banned_modified=false
+selection_additional_patch=false
+click_chain=card delegate 0x141891420 -> 0x1418946e0 -> SelectHeroSkin writer 0x141ae1520 -> thunk 0x141aead40 -> RPC158 handler 0x141771f30 -> PS91 writer 0x1417aa2b0 -> receiver 0x141af52a0 -> setter 0x1417aa2c0
+click_native_guards=IsSkinBanned card+0x2a6, other-card animation, duplicate selection, valid PC, nonzero SkinID, valid PlayerState, non-spectator
+player_state_write=PS+0x5d4 SelectedHeroSkinID; unchanged
+selection_product_disabled_or_activation_gate_found=false
+
+collection_heroes_preserved=raw 0x197f19b six NOPs
+hashero_preserved=raw 0x14ebda4 eb 0f
+hasskin_preserved=raw 0x14ec2ee 90 90; param2/inventory search unchanged
+collection_aspectos_preserved=raw 0x19802e1 patched 16-byte context; six NOPs at 0x19802e8
+collection_gesto_preserved=raw 0x197e17e patched 16-byte context; six NOPs at 0x197e185
+karma_pc159_preserved=raw 0x17718c0 90 90
+karma_draft_preserved=raw 0x18774da eb 08
+karma_collection_preserved=raw 0x1995efc eb 08
+new_karma_bytes=0
+addbot_availability_preserved=raw 0x145bfe1 patched 38-byte window; NOPs at 0x145c001
+addbot_onclick_hook_preserved=raw 0x199f202 length 6
+addbot_random_hook_preserved=raw 0x19acdcc length 5
+addbot_changed_hook_preserved=raw 0x19ace12 length 7
+addbot_oplog_blob_preserved=raw 0x660b600 length 0x8f0
+addbot_defaults_cave_preserved=raw 0x660bef0 VA 0x1468d38f0 length 0x110
+addbot_oplog_virtual_size=0xa00
+draft_access_grid_preserved=raw 0x189c2c4 patched 64-byte window; six NOPs at 0x189c2db
+draft_access_bot_preserved=raw 0x1615ef8 patched 16-byte window; eb 0b at 0x1615eff
+
+# Full base->candidate diff, sorted by raw offset.
+diff.1=raw 0x1873d16 VA 0x141874716 0f -> 90
+diff.2=raw 0x1873d17 VA 0x141874717 85 -> 90
+diff.3=raw 0x1873d18 VA 0x141874718 9c -> 90
+diff.4=raw 0x1873d19 VA 0x141874719 03 -> 90
+diff.5=raw 0x1873d1a VA 0x14187471a 00 -> 90
+diff.6=raw 0x1873d1b VA 0x14187471b 00 -> 90
+diff.7=raw 0x189a2e5 VA 0x14189ace5 75 -> 90
+diff.8=raw 0x189a2e6 VA 0x14189ace6 2b -> 90
+
+# Real commands, from server/.
+build_command=cargo build --offline --bin patch_client --target-dir target/agent-custom-draft-skins/work/cargo-target
+generate_command=target/agent-custom-draft-skins/work/cargo-target/debug/patch_client.exe --input target/agent-custom-draft-access/ParagonClient-Win64-Shipping-custom-draft-access.exe --output target/agent-custom-draft-skins/ParagonClient-Win64-Shipping-custom-draft-skins.exe --unlock-custom-draft-skins
+generation=PASS patched_sha256=d88b86a9d6b7a4da9b668ab054b7bf2fa1fdebed2900d0cb2e854f1478721a10 changed_positions=8
+deterministic_generation=PASS same SHA-256 and cmp full-file equality
+idempotence=PASS rejected candidate input without output
+wrong_base=PASS rejected virgin 6b1abb input without output
+incompatible_flags=PASS rejected Karma, draft-heroes, defaults and CDN combinations without output
+previous_draft_access_regression=PASS regenerated 980f and cmp full-file equality
+independent_pe_diff=PASS exactly eight positions; same length; PE32+ VA/RVA/raw mappings verified on virgin/base/candidate
+independent_original_windows=PASS virgin 6b1abb and base 980f prefilter36/card28/banned-click19 windows identical
+independent_branch_targets=PASS both IsSkinDisabled CALLs, original JNZ targets and candidate fallthrough continuations
+independent_no_overlap=PASS patch ranges disjoint and all other bytes unchanged
+independent_preconditions=PASS Collection/HasHero/HasSkin/Karma/Aspectos/Gesto/AddBot/defaults/draft-access/cave/oplog preserved
+independent_click_chain=PASS callback/emitter/RPC158/PS91/setter unchanged
+independent_population_model=PASS Aurora1016 disabled original cards0; candidate base1016001+nonbase visible; HeroGroupID/IDs preserved; missing HeroSkinData/empty catalog still cards0
+independent_ownership_model=PASS default owned, nonbase HasSkin=false remains visible with owned=false
+independent_click_model=PASS nonbase1016003 reaches PS+0x5d4; banned/spectator/invalid PS/duplicate/animation reject
+independent_validation=ALL_INDEPENDENT_CUSTOM_DRAFT_SKINS_CHECKS_PASSED
+candidate_ghidra_disassembly=PASS two NOP/fallthrough sites with CALL/TEST preserved; banned click JNZ preserved
+cargo_fmt_check=PASS cargo fmt --all -- --check
+cargo_test_offline=PASS 0 unit tests; lib/main/patch_client/doc-tests ok
+cargo_build_offline=PASS
+
+installed=false
+visual_validated=false
+installed_client_patched_sha256=980f29f04224becb24c7903e7b3e179d97e8db75a5e48313bb6a6d018dac2caf
+installed_steam_sha256=980f29f04224becb24c7903e7b3e179d97e8db75a5e48313bb6a6d018dac2caf
+server_modified=false
+services_restarted=false
+ui_executed=false

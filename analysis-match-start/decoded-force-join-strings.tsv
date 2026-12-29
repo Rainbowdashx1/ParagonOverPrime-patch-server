@@ -1,0 +1,23 @@
+address	encoding	value
+144b81d18	ascii	penalty_release
+144b81d18	utf16le	数慮瑬役敲敬獡e獉獅慣数
+144605940	ascii	:
+144605940	utf16le	:
+144b81d28	ascii	IsEscape
+144b81d28	utf16le	獉獅慣数
+144b81d38	ascii	is_mapped_othermatch
+144b81d38	utf16le	獩浟灡数彤瑯敨浲瑡档
+144b81e20	ascii	Delay_Time_for_Force_Join
+144b81e20	utf16le	敄慬役楔敭晟牯䙟牯散䩟楯n
+144b81e40	ascii	connection_check_ok
+144b81e40	utf16le	潣湮捥楴湯损敨正潟k
+144b81e58	ascii	U
+144b81e58	utf16le	UI.Battle_DraftMenu_Ready
+144b81dc0	ascii	Y
+144b81dc0	utf16le	You escaped last match. Do you want to rejoin?
+144b81d88	ascii	U
+144b81d88	utf16le	User Profile ClientData
+144b81d50	ascii	I
+144b81d50	utf16le	IsUserGoBackToPreviousRound
+1455ad678	ascii	C
+1455ad678	utf16le	ClientUnmutePlayer

@@ -1,0 +1,139 @@
+{
+  "base": {
+    "path": "C:\\Users\\Pablo\\overprime-revival\\client-patched\\ParagonClient-Win64-Shipping.exe",
+    "sha256": "64f97625534afccb79e562823eb8404f6951f43128dd5b8c38589123ede1d641",
+    "size": 107000712
+  },
+  "final_candidate": {
+    "path": "C:\\Users\\Pablo\\overprime-revival\\server\\target\\agent-selection-integration\\ParagonClient-Win64-Shipping-selection-lifecycle-onboarding.exe",
+    "sha256": "1082d8438c04310c077ecd680bfc0b85f25cc0717d652b9604e7040df91b13d7",
+    "size": 107000712,
+    "changed_positions": 487,
+    "changed_ranges_raw_half_open": [
+      "0x556608-0x5566c4",
+      "0x575336-0x575339",
+      "0x57533b-0x575343",
+      "0x575345-0x57534b",
+      "0x57534d-0x575351",
+      "0x575353-0x575359",
+      "0x57535a-0x575361",
+      "0x575363-0x575378",
+      "0x575379-0x57540b",
+      "0x575410-0x575461",
+      "0x1526d30-0x1526d35",
+      "0x1934526-0x193452a",
+      "0x1934550-0x1934554",
+      "0x197f891-0x197f895"
+    ],
+    "matches_composition_diff_exactly": true,
+    "outside_composition_differences": 0,
+    "all_other_bytes_preserved": true
+  },
+  "lifecycle": {
+    "variant": "dedupe_native_state_188",
+    "old_171_stub_used": false,
+    "hook_raw": "0x197f890",
+    "hook_va": "0x141980290",
+    "hook_original": "E8 6B 18 A7 02",
+    "hook_replacement": "E8 73 6D BD FE",
+    "stub_raw": "0x556608",
+    "stub_va": "0x140557008",
+    "stub_length": 188,
+    "stub_sha256": "f9b009c837f6fd1542ef6575116c5afaaa9a14cef2e0e4f7085b228c8d9f2d29",
+    "cave_length": 248,
+    "cave_tail_cc_preserved": 60,
+    "call_targets": [
+      "0x1443f1b00",
+      "0x1414df2a0",
+      "0x1414ddc50",
+      "0x14194ef00",
+      "0x141500c20",
+      "0x141501e00",
+      "0x1414e1050",
+      "0x1414d3b90"
+    ],
+    "conditional_branch_target": "0x1405570bf",
+    "return_continuation_va": "0x141980295",
+    "epilogue": "48 83 C4 38 C3"
+  },
+  "selection": {
+    "stub_raw": "0x575331",
+    "stub_length": 218,
+    "selection_only_control_sha256": "005b3bac6b147a4ef1088e32ff4d9354e3631900c768164369f92bf0f84ac104",
+    "selection_only_control_unchanged": true
+  },
+  "onboarding": {
+    "stub_raw": "0x575410",
+    "stub_length": 81,
+    "relocated": true,
+    "old_0x575390_incompatible_with_selection": true
+  },
+  "previous_candidate": {
+    "path": "C:\\Users\\Pablo\\overprime-revival\\server\\target\\agent-selection-integration\\ParagonClient-Win64-Shipping-selection-onboarding.exe",
+    "manifest": "C:\\Users\\Pablo\\overprime-revival\\server\\target\\agent-selection-integration\\candidate-selection-onboarding.json",
+    "sha256": "93b159ee26fce058054425ceface138ffd73f7fddab2af0e5b21274037f74f13",
+    "preserved": true,
+    "lifecycle_added_positions": 192,
+    "lifecycle_added_ranges_raw_half_open": [
+      "0x556608-0x5566c4",
+      "0x197f891-0x197f895"
+    ],
+    "selection_and_onboarding_bytes_identical_in_triple": true
+  },
+  "from_original_validation": {
+    "sha256": "37d3e1d0bdd225b4853d95d034a89582cfac387219a969317e798b59c70ab966",
+    "selection_lifecycle_onboarding_regions_match_selective": true,
+    "all_relatives_and_return_verified": true,
+    "temporary_output_retained": false
+  },
+  "source_validation": {
+    "rustfmt_patch_client_check": "passed",
+    "cargo_check_offline_patch_client": "passed",
+    "cargo_test_offline": "passed; 0 tests defined",
+    "cargo_build_offline_patch_client": "passed"
+  },
+  "negative_tests": [
+    {
+      "case": "original_lifecycle_requires_selection",
+      "rejected": true,
+      "message": "error: --collection-lifecycle-select requires --collection-auto-select in original mode or --update-collection-auto-select in selective mode"
+    },
+    {
+      "case": "lifecycle_requires_original_or_selective_selection",
+      "rejected": true,
+      "message": "error: --collection-lifecycle-select requires --collection-auto-select in original mode or --update-collection-auto-select in selective mode"
+    },
+    {
+      "case": "selective_original_flags_remain_incompatible",
+      "rejected": true,
+      "message": "error: --update-collection-auto-select cannot be combined with --collection-auto-select"
+    },
+    {
+      "case": "selective_cdn_remains_incompatible",
+      "rejected": true,
+      "message": "error: --update-collection-auto-select accepts only --collection-lifecycle-select and --skip-onboarding as additional patch options; --cdn-url, Guest, login, multi-instance, auto-start and install-ID options are incompatible"
+    },
+    {
+      "case": "triple_already_applied",
+      "rejected": true,
+      "message": "error: collection auto-select fix is already applied; refusing a silent idempotent update"
+    },
+    {
+      "case": "previous_candidate_cannot_be_silently_reused",
+      "rejected": true,
+      "message": "error: collection auto-select fix is already applied; refusing a silent idempotent update"
+    },
+    {
+      "case": "same_input_output",
+      "rejected": true,
+      "message": "error: input and output must be different files"
+    }
+  ],
+  "cli": {
+    "selective_triple": "patch_client --input CURRENT.exe --output PATCHED.exe --update-collection-auto-select --collection-lifecycle-select --skip-onboarding",
+    "from_original_triple": "patch_client --input ORIGINAL.exe --output PATCHED.exe --cdn-url http://HOST:PORT/ --collection-auto-select --collection-lifecycle-select --skip-onboarding",
+    "selection_only_control": "patch_client --input CURRENT.exe --output PATCHED.exe --update-collection-auto-select",
+    "dependency": "--collection-lifecycle-select requires --collection-auto-select in original mode or --update-collection-auto-select in selective mode"
+  },
+  "client_or_services_executed": false
+}

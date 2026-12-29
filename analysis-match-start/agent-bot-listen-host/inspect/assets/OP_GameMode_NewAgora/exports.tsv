@@ -1,0 +1,7 @@
+index	class	super	template	outer	name	serial_size	serial_offset
+0	-6	-1	-4	0	OP_GameMode_NewAgora_C	138	4364
+1	1	0	-12	0	Default__OP_GameMode_NewAgora_C	37	4502
+2	-7	0	-11	1	InheritableComponentHandler	12	4539
+3	-8	0	-38	1	DefaultSceneRoot_GEN_VARIABLE	12	4551
+4	-9	0	-39	6	SCS_Node	168	4563
+5	-10	0	-40	1	SimpleConstructionScript	41	4731

@@ -1,0 +1,102 @@
+row_index	row_name	property_offset	name	type	array_index	size	extras	value_i32	value_float	value_string	value_object	value_hex
+-1	<datatable>	0	RowStruct	ObjectProperty	0	4	,tag_guid_flag=0	-5			-4/PlayerBotTableRow	fbffffff
+0	1	53	HeroID	NameProperty	0	8	,tag_guid_flag=0			1010		1b00000000000000
+0	1	86	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+0	1	127	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+0	1	168	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000001c000000000000001d00000000000000
+1	2	237	HeroID	NameProperty	0	8	,tag_guid_flag=0			1002		0900000000000000
+1	2	270	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+1	2	311	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+1	2	352	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000000a000000000000000b00000000000000
+2	3	421	HeroID	NameProperty	0	8	,tag_guid_flag=0			1042		4e00000000000000
+2	3	454	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+2	3	495	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+2	3	536	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000004f000000000000005000000000000000
+3	4	605	HeroID	NameProperty	0	8	,tag_guid_flag=0			1013		2100000000000000
+3	4	638	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+3	4	679	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+3	4	720	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000022000000000000002300000000000000
+4	5	789	HeroID	NameProperty	0	8	,tag_guid_flag=0			1005		0f00000000000000
+4	5	822	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+4	5	863	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+4	5	904	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000010000000000000001100000000000000
+5	6	973	HeroID	NameProperty	0	8	,tag_guid_flag=0			1014		2400000000000000
+5	6	1006	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+5	6	1047	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+5	6	1088	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000025000000000000002600000000000000
+6	7	1157	HeroID	NameProperty	0	8	,tag_guid_flag=0			1009		1800000000000000
+6	7	1190	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+6	7	1231	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+6	7	1272	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000019000000000000001a00000000000000
+7	8	1341	HeroID	NameProperty	0	8	,tag_guid_flag=0			1007		1500000000000000
+7	8	1374	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+7	8	1415	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+7	8	1456	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000016000000000000001700000000000000
+8	9	1525	HeroID	NameProperty	0	8	,tag_guid_flag=0			1026		3900000000000000
+8	9	1558	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+8	9	1599	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+8	9	1640	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000003a000000000000003b00000000000000
+9	10	1709	HeroID	NameProperty	0	8	,tag_guid_flag=0			1023		3300000000000000
+9	10	1742	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+9	10	1783	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+9	10	1824	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000034000000000000003500000000000000
+10	11	1893	HeroID	NameProperty	0	8	,tag_guid_flag=0			1018		2700000000000000
+10	11	1926	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+10	11	1967	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+10	11	2008	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000028000000000000002900000000000000
+11	12	2077	HeroID	NameProperty	0	8	,tag_guid_flag=0			1001		0600000000000000
+11	12	2110	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+11	12	2151	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+11	12	2192	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000007000000000000000800000000000000
+12	13	2261	HeroID	NameProperty	0	8	,tag_guid_flag=0			1031		4200000000000000
+12	13	2294	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+12	13	2335	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+12	13	2376	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000043000000000000004400000000000000
+13	14	2445	HeroID	NameProperty	0	8	,tag_guid_flag=0			1027		3c00000000000000
+13	14	2478	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+13	14	2519	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+13	14	2560	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000003d000000000000003e00000000000000
+14	15	2629	HeroID	NameProperty	0	8	,tag_guid_flag=0			1004		0c00000000000000
+14	15	2662	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+14	15	2703	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+14	15	2744	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000000d000000000000000e00000000000000
+15	16	2813	HeroID	NameProperty	0	8	,tag_guid_flag=0			1029		3f00000000000000
+15	16	2846	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+15	16	2887	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+15	16	2928	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000040000000000000004100000000000000
+16	17	2997	HeroID	NameProperty	0	8	,tag_guid_flag=0			1032		4500000000000000
+16	17	3030	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+16	17	3071	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+16	17	3112	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000046000000000000004700000000000000
+17	18	3181	HeroID	NameProperty	0	8	,tag_guid_flag=0			1025		3600000000000000
+17	18	3214	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+17	18	3255	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+17	18	3296	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000037000000000000003800000000000000
+18	19	3365	HeroID	NameProperty	0	8	,tag_guid_flag=0			1021		3000000000000000
+18	19	3398	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+18	19	3439	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+18	19	3480	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000031000000000000003200000000000000
+19	20	3549	HeroID	NameProperty	0	8	,tag_guid_flag=0			1006		1200000000000000
+19	20	3582	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+19	20	3623	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+19	20	3664	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000013000000000000001400000000000000
+20	21	3733	HeroID	NameProperty	0	8	,tag_guid_flag=0			1011		1e00000000000000
+20	21	3766	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+20	21	3807	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					6f00000000000000
+20	21	3848	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000001f000000000000002000000000000000
+21	22	3917	HeroID	NameProperty	0	8	,tag_guid_flag=0			1033		4800000000000000
+21	22	3950	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+21	22	3991	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7200000000000000
+21	22	4032	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					0200000049000000000000004a00000000000000
+22	23	4101	HeroID	NameProperty	0	8	,tag_guid_flag=0			1034		4b00000000000000
+22	23	4134	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+22	23	4175	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7300000000000000
+22	23	4216	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000004c000000000000004d00000000000000
+23	24	4285	HeroID	NameProperty	0	8	,tag_guid_flag=0			1019		2a00000000000000
+23	24	4318	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+23	24	4359	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7100000000000000
+23	24	4400	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000002b000000000000002c00000000000000
+24	25	4469	HeroID	NameProperty	0	8	,tag_guid_flag=0			1020		2d00000000000000
+24	25	4502	MainPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+24	25	4543	SubPosition	EnumProperty	0	8	enum=EPositionType,tag_guid_flag=0					7000000000000000
+24	25	4584	RandomSkins	ArrayProperty	0	20	inner=NameProperty,tag_guid_flag=0					020000002e000000000000002f00000000000000

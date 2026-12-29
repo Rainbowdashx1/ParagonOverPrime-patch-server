@@ -1,0 +1,12 @@
+check	result	evidence
+Directed original-base Ghidra decompiles	pass	All summary.tsv entries used are ok; leafs resolved with raw base bytes
+Ghidra mode	pass	OverprimeParallel -noanalysis -readOnly; successful mutating-script runs discard changes
+Pak index and directory hashes	pass	assets/pak-extract.tsv index_sha1_match=true directory_sha1_match=true
+MatchMakingRegionGroup/Slot extraction	pass	4 assets with SHA-256 in assets/pak-extract.tsv
+Get/SetDesired registration	pass	raw-region-evidence.tsv and leaf-region-bytes.tsv map 0x141b95ad0/0x141b97270
+Empty and Local mm_request vectors	pass	Static length<2 guard and std probe
+ACK-only versus desired-setter distinction	pass	Std probe confirms fallback Local can coexist with desired empty/mm blocked
+Candidate minimum nonempty preservation	pass	Std probe empty->Local; Local->Local; NonEmpty->NonEmpty
+Final std probe	7/7 pass	One initial temporary-source lifetime compile error corrected before final run
+Production/UI/services	pass	No production edits, Paragon/UI execution, installs, restarts or deployed-service changes
+Cleanup	pass	server/target/agent-vs-ai-empty-region and temporary RegionBytes.java removed

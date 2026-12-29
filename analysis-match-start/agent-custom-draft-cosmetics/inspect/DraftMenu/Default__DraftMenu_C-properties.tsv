@@ -1,0 +1,20 @@
+offset	name	type	size	value	object_index	extra
+32179	UberGraphFrame	StructProperty	8	c702000000000000		struct=PointerToUberGraphFrame,guid=00000000000000000000000000000000
+32236	NewVar_1	StructProperty	41			struct=TimerHandle,guid=00000000000000000000000000000000
+32326	PlayTickSoundWhenTimerBelow	IntProperty	4	05000000		
+32355	TickSound	ObjectProperty	4	countdown_01_cue (SoundCue)	-296	
+32384	TickSoundClose	ObjectProperty	4	countdown_01_cue (SoundCue)	-296	
+32413	TickSound2	ObjectProperty	4	countdown_01_cue (SoundCue)	-296	
+32442	TickSoundClose2	ObjectProperty	4	countdown_01_cue (SoundCue)	-296	
+32471	TickSound3	ObjectProperty	4	countdown_01_cue (SoundCue)	-296	
+32500	TickSoundClose3	ObjectProperty	4	countdownclose_01_cue (SoundCue)	-297	
+32529	Sound_RoundStatusChanged	ObjectProperty	4	character_select_otherplayersturn_01_cue (SoundCue)	-295	
+32558	RoundStatusTitles	MapProperty	474			key=EnumProperty,value=TextProperty
+33073	RoundStatusDescriptions	MapProperty	474			key=EnumProperty,value=TextProperty
+33588	bIsControlledByWidgetManager	BoolProperty	0			tag_value=1
+33614	OPWM_WidgetName	NameProperty	8	ingame.draft		
+33647	OPWM_bShowMouseCursor	BoolProperty	0			tag_value=1
+33673	bIsFocusable	BoolProperty	0			tag_value=1
+33699	bHasScriptImplementedTick	BoolProperty	0			tag_value=0
+33725	bHasScriptImplementedPaint	BoolProperty	0			tag_value=0
+metadata	property_count	18	remaining_bytes	0

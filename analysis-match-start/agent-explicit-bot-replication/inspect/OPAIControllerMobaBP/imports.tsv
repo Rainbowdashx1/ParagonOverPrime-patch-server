@@ -1,0 +1,136 @@
+index	class_package	class_name	outer	object_name
+0	/Script/AIModule	AIPerceptionComponent	-113	Default__AIPerceptionComponent
+1	/Script/AIModule	AISenseConfig_Hearing	-113	Default__AISenseConfig_Hearing
+2	/Script/AIModule	AISenseConfig_Sight	-113	Default__AISenseConfig_Sight
+3	/Script/Engine	ArrowComponent	-12	Arrow1_GEN_VARIABLE
+4	/Script/AIModule	BehaviorTree	-104	BTAgentMoba_ARAM
+5	/Script/AIModule	BehaviorTree	-105	BTAgentMoba_TutorialJungler
+6	/Script/AIModule	BehaviorTree	-106	BTAgentMoba_TutorialLinner
+7	/Script/AIModule	BehaviorTree	-107	BTAgentMobaJungler
+8	/Script/AIModule	BehaviorTree	-108	BTAgentMobaLinner
+9	/Script/Engine	BillboardComponent	-90	Exposed Sign Component
+10	/Script/AIModule	BlackboardData	-109	BBFighter
+11	/Script/Engine	BlueprintGeneratedClass	-112	OP_CharacterBP_C
+12	/Script/Engine	BlueprintGeneratedClass	-115	Default__BlueprintGeneratedClass
+13	/Script/Engine	CameraComponent	-90	FollowCamera
+14	/Script/Engine	CapsuleComponent	-90	CollisionCylinder
+15	/Script/CoreUObject	Class	-113	AIController
+16	/Script/CoreUObject	Class	-113	AIPerceptionComponent
+17	/Script/CoreUObject	Class	-113	AISenseConfig_Hearing
+18	/Script/CoreUObject	Class	-113	AISenseConfig_Sight
+19	/Script/CoreUObject	Class	-113	BehaviorTree
+20	/Script/CoreUObject	Class	-113	BehaviorTreeComponent
+21	/Script/CoreUObject	Class	-113	BlackboardComponent
+22	/Script/CoreUObject	Class	-113	CrowdFollowingComponent
+23	/Script/CoreUObject	Class	-113	PawnActionsComponent
+24	/Script/CoreUObject	Class	-114	Function
+25	/Script/CoreUObject	Class	-114	Object
+26	/Script/CoreUObject	Class	-115	Actor
+27	/Script/CoreUObject	Class	-115	BlueprintGeneratedClass
+28	/Script/CoreUObject	Class	-115	ComponentDelegateBinding
+29	/Script/CoreUObject	Class	-115	Controller
+30	/Script/CoreUObject	Class	-115	DataTableFunctionLibrary
+31	/Script/CoreUObject	Class	-115	KismetArrayLibrary
+32	/Script/CoreUObject	Class	-115	KismetMathLibrary
+33	/Script/CoreUObject	Class	-115	KismetStringLibrary
+34	/Script/CoreUObject	Class	-115	KismetSystemLibrary
+35	/Script/CoreUObject	Class	-115	Pawn
+36	/Script/CoreUObject	Class	-115	SceneComponent
+37	/Script/CoreUObject	Class	-115	SCS_Node
+38	/Script/CoreUObject	Class	-115	SimpleConstructionScript
+39	/Script/CoreUObject	Class	-117	OPLevelScriptActor
+40	/Script/CoreUObject	Class	-117	OPMobaAIController
+41	/Script/CoreUObject	Class	-117	OPPingSystemComponent
+42	/Script/CoreUObject	Class	-117	OPPlayerAIController
+43	/Script/CoreUObject	Class	-117	OPTutorialManager
+44	/Script/CoreUObject	Class	-117	PlayerBase
+45	/Script/Engine	ComponentDelegateBinding	-115	Default__ComponentDelegateBinding
+46	/Script/AIModule	CrowdFollowingComponent	-95	PathFollowingComponent
+47	/Script/Engine	DataTable	-110	OPHeroBTList
+48	/Script/Engine	DataTableFunctionLibrary	-115	Default__DataTableFunctionLibrary
+49	/Script/CoreUObject	Enum	-117	EGAME_MODE
+50	/Script/CoreUObject	Enum	-117	EOfficialMapType
+51	/Script/CoreUObject	Enum	-117	EPositionType
+52	/Script/CoreUObject	Function	-16	UseBlackboard
+53	/Script/CoreUObject	Function	-17	GetCurrentlyPerceivedActors
+54	/Script/CoreUObject	Function	-22	SetValueAsInt
+55	/Script/CoreUObject	Function	-114	Default__Function
+56	/Script/CoreUObject	Function	-27	SetActorTickEnabled
+57	/Script/CoreUObject	Function	-30	ReceivePossess
+58	/Script/CoreUObject	Function	-30	ReceiveUnPossess
+59	/Script/CoreUObject	Function	-31	GetDataTableColumnAsString
+60	/Script/CoreUObject	Function	-31	GetDataTableRowFromName
+61	/Script/CoreUObject	Function	-32	Array_Get
+62	/Script/CoreUObject	Function	-32	Array_Length
+63	/Script/CoreUObject	Function	-33	Add_IntInt
+64	/Script/CoreUObject	Function	-33	BooleanAND
+65	/Script/CoreUObject	Function	-33	Conv_ByteToInt
+66	/Script/CoreUObject	Function	-33	EqualEqual_ByteByte
+67	/Script/CoreUObject	Function	-33	Less_IntInt
+68	/Script/CoreUObject	Function	-33	Not_PreBool
+69	/Script/CoreUObject	Function	-33	RandomBool
+70	/Script/CoreUObject	Function	-34	Conv_IntToString
+71	/Script/CoreUObject	Function	-34	Conv_NameToString
+72	/Script/CoreUObject	Function	-34	Conv_StringToName
+73	/Script/CoreUObject	Function	-34	EqualEqual_StrStr
+74	/Script/CoreUObject	Function	-35	Delay
+75	/Script/CoreUObject	Function	-35	IsValid
+76	/Script/CoreUObject	Function	-35	MakeLiteralByte
+77	/Script/CoreUObject	Function	-35	MakeLiteralName
+78	/Script/CoreUObject	Function	-40	GetCurrentMapType
+79	/Script/CoreUObject	Function	-43	GetLane
+80	/Script/CoreUObject	Function	-43	SetLane
+81	/Script/CoreUObject	Function	-43	UpdateRecognitionActors
+82	/Script/CoreUObject	Function	-43	UpdateTeamInfos
+83	/Script/CoreUObject	Function	-44	GetGameMode
+84	/Script/CoreUObject	Function	-44	GetOPTutorialManager
+85	/Script/CoreUObject	Function	-45	GetCharacterID
+86	/Script/Overprime	HeroHealthbar	-90	HUD HeadBar Component
+87	/Script/Engine	KismetArrayLibrary	-115	Default__KismetArrayLibrary
+88	/Script/Overprime	LocationSnapshotComponent	-90	Location Snapshot Manager Component
+89	/Game/InGame/Heroes/OP_CharacterBP	OP_CharacterBP_C	-112	Default__OP_CharacterBP_C
+90	/Script/Overprime	OPAbnormalStateComponent	-90	Abnormal State Component
+91	/Script/Overprime	OPCharacterMovementComponent	-90	CharMoveComp
+92	/Script/Overprime	OPDirectionComponent	-90	DirectionComponent
+93	/Script/Overprime	OPMinimapExposableComponent	-90	Minimap Exposable Component
+94	/Script/Overprime	OPMobaAIController	-117	Default__OPMobaAIController
+95	/Script/Overprime	OPOptimizationComponent	-90	Optimization Component
+96	/Script/Overprime	OPPingSystemComponent	-95	PingSystemForPlayerAI
+97	/Script/Overprime	OPRewardComponent	-90	Reward Component
+98	/Script/Overprime	OPSkillComponent	-90	SkillComponent
+99	/Script/Overprime	OPSkillSystemReplicationTerminal	-90	Skill System Replication Terminal
+100	/Script/Overprime	OPSpringArmComponent	-90	OP Spring Arm CameraBoom
+101	/Script/Overprime	OPTimerManager	-90	OP Timer Manager Component
+102	/Script/Overprime	OPUROComponent	-90	OPUROComponent
+103	/Script/CoreUObject	Package	0	/Game/InGame/AI/MobaPlayer/ARAM/BTAgentMoba_ARAM
+104	/Script/CoreUObject	Package	0	/Game/InGame/AI/MobaPlayer/BTAgentMoba_TutorialJungler
+105	/Script/CoreUObject	Package	0	/Game/InGame/AI/MobaPlayer/BTAgentMoba_TutorialLinner
+106	/Script/CoreUObject	Package	0	/Game/InGame/AI/MobaPlayer/BTAgentMobaJungler
+107	/Script/CoreUObject	Package	0	/Game/InGame/AI/MobaPlayer/BTAgentMobaLinner
+108	/Script/CoreUObject	Package	0	/Game/InGame/AI/StreetFighter/BBFighter
+109	/Script/CoreUObject	Package	0	/Game/InGame/AI/StreetFighter/OPHeroBTList
+110	/Script/CoreUObject	Package	0	/Game/InGame/AI/StreetFighter/StructHeroBT
+111	/Script/CoreUObject	Package	0	/Game/InGame/Heroes/OP_CharacterBP
+112	/Script/CoreUObject	Package	0	/Script/AIModule
+113	/Script/CoreUObject	Package	0	/Script/CoreUObject
+114	/Script/CoreUObject	Package	0	/Script/Engine
+115	/Script/CoreUObject	Package	0	/Script/GameplayTags
+116	/Script/CoreUObject	Package	0	/Script/Overprime
+117	/Script/AIModule	PawnActionsComponent	-95	ActionsComp
+118	/Script/Engine	PointLightComponent	-90	CharacterLight
+119	/Script/Overprime	PSCoolTimeManager	-90	CoolTime Manager
+120	/Script/Overprime	PSInventoryManager	-90	Inventory Manager
+121	/Script/Overprime	ReplaySyncManager	-90	Replay Sync Manager
+122	/Script/Engine	SceneComponent	-12	DefaultSceneRoot_GEN_VARIABLE
+123	/Script/Engine	SceneComponent	-115	Default__SceneComponent
+124	/Script/Engine	SceneComponent	-95	TransformComponent0
+125	/Script/CoreUObject	ScriptStruct	-115	LatentActionInfo
+126	/Script/CoreUObject	ScriptStruct	-115	PointerToUberGraphFrame
+127	/Script/CoreUObject	ScriptStruct	-116	GameplayTag
+128	/Script/Engine	SCS_Node	-115	Default__SCS_Node
+129	/Script/Engine	SimpleConstructionScript	-115	Default__SimpleConstructionScript
+130	/Script/Engine	SkeletalMeshComponent	-90	CharacterMesh0
+131	/Script/Overprime	UnitBase	-90	UnitBase
+132	/Script/Overprime	UnitStatComponent	-90	Unit Stat Component
+133	/Script/Overprime	UnitVisionComponent	-90	Unit Vision Component
+134	/Script/Engine	UserDefinedStruct	-111	StructHeroBT

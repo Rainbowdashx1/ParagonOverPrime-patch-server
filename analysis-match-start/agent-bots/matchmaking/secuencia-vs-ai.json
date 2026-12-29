@@ -1,0 +1,107 @@
+{
+  "scope": {
+    "mode": "EMT_VS_AI=3",
+    "transport": "Front JSON messages are logical payloads before session framing/encryption. Hero selection after travel uses Unreal RPC, not front JSON.",
+    "values": "map=LV_Agolith_P, num_players=5 and matchingType=3 come from the prior Ghidra/config analysis. Port 7777 and GAME_SERVER_IP are deployment placeholders.",
+    "acceptance": "The server must receive mm_accept from the same connection in WAIT_ACCEPT before it may send force_join. mm_update is progress reporting and never a substitute for user acceptance.",
+    "match_ready": "MATCH_READY is an external coordinator condition. This artifact does not implement shared matches, human fanout, bots or an accepted==num_players policy.",
+    "integration_precondition": "Intercept mm_request before the current responses-auto-join/mm_request.json template, or remove that template from the probe configuration; otherwise immediate force_join bypasses WAIT_ACCEPT.",
+    "timeout": "Arm the acceptance deadline from the wait_time sent in mm_matched (20 seconds in this candidate). Late accept, decline or cancel cannot restart the same match generation.",
+    "markers": "mm_timeout and mm_server_full are checked by key presence. true is an implementation choice; their original value types are not recovered."
+  },
+  "messages": {
+    "client_mm_request": {
+      "Protocol": "mm_request",
+      "is_rank": false,
+      "num_players": 5,
+      "map": "LV_Agolith_P",
+      "region": "Local",
+      "extend": false,
+      "matchingType": "3",
+      "language_code": "RUNTIME",
+      "sound_language_code": "RUNTIME"
+    },
+    "client_extend_region": {
+      "Protocol": "mm_request_extend_region",
+      "extend": false
+    },
+    "server_optional_extend_region": {
+      "Protocol": "mm_is_extend_region",
+      "mm_is_extend_region": {"extend": false}
+    },
+    "server_optional_queue_progress": {
+      "Protocol": "mm_num_in_queue",
+      "mm_num_in_queue": {"num": 0, "num_spectator": 0}
+    },
+    "server_mm_matched": {
+      "Protocol": "mm_matched",
+      "mm_matched": {
+        "num_players": 5,
+        "wait_time": 20,
+        "num_spectators": 0,
+        "map": "LV_Agolith_P",
+        "is_rank": false,
+        "region": "Local",
+        "matchingType": 3
+      }
+    },
+    "client_mm_accept": {
+      "Protocol": "mm_accept"
+    },
+    "server_optional_mm_update_after_one_accept": {
+      "Protocol": "mm_update",
+      "mm_update": {"accepted": 1, "declined": 0}
+    },
+    "client_mm_decline": {
+      "Protocol": "mm_decline"
+    },
+    "client_mm_remove": {
+      "Protocol": "mm_remove"
+    },
+    "server_mm_timeout": {
+      "Protocol": "mm_timeout",
+      "mm_timeout": true
+    },
+    "server_mm_server_full": {
+      "Protocol": "mm_server_full",
+      "mm_server_full": true
+    },
+    "server_force_join_after_accept_and_match_ready": {
+      "force_join": {
+        "ip": "GAME_SERVER_IP",
+        "port": 7777,
+        "match_type": 3
+      }
+    }
+  },
+  "states": [
+    "IDLE",
+    "SEARCHING",
+    "WAIT_ACCEPT",
+    "ACCEPTED",
+    "TRAVEL_SENT",
+    "CLOSED"
+  ],
+  "happy_path": [
+    {"step": 1, "from": "IDLE", "event": "validated client_mm_request", "direction": "C->S", "to": "SEARCHING", "action": "Create per-connection match generation; send no force_join."},
+    {"step": 2, "from": "SEARCHING", "event": "optional client_extend_region", "direction": "C->S", "to": "SEARCHING", "action": "Update extension preference; no ACK is demonstrated."},
+    {"step": 3, "from": "SEARCHING", "event": "server_mm_matched", "direction": "S->C", "to": "WAIT_ACCEPT", "action": "Store generation and deadline=now+wait_time; native event EMMSE_JustMatched enables the accept/deny UI."},
+    {"step": 4, "from": "WAIT_ACCEPT", "event": "client_mm_accept", "direction": "C->S", "to": "ACCEPTED", "action": "Require current connection, current generation and deadline valid. This is the real user acceptance."},
+    {"step": 5, "from": "ACCEPTED", "event": "optional server_optional_mm_update_after_one_accept", "direction": "S->C", "to": "ACCEPTED", "action": "Update accepted/declined counters; do not infer MATCH_READY from this message."},
+    {"step": 6, "from": "ACCEPTED", "event": "MATCH_READY and accepted_current_connection", "direction": "internal", "to": "ACCEPTED", "action": "External coordinator gate; no shared-match or bot policy is supplied here."},
+    {"step": 7, "from": "ACCEPTED", "event": "server_force_join_after_accept_and_match_ready", "direction": "S->C", "to": "TRAVEL_SENT", "action": "Client clears matchmaking UI and processes ip:port with match_type=3."}
+  ],
+  "alternate_paths": [
+    {"from": "WAIT_ACCEPT", "event": "client_mm_decline", "to": "CLOSED", "action": "Invalidate generation. server_mm_timeout is a candidate cleanup notification, not a recovered original decline ACK."},
+    {"from": "SEARCHING|WAIT_ACCEPT|ACCEPTED", "event": "client_mm_remove", "to": "IDLE", "action": "Invalidate generation; no ACK is demonstrated. Do not send force_join."},
+    {"from": "WAIT_ACCEPT", "event": "deadline expires before client_mm_accept", "to": "CLOSED", "action": "Send server_mm_timeout; native cleanup and EMMSE_WaitingTimeOut follow."},
+    {"from": "WAIT_ACCEPT", "event": "late client_mm_accept", "to": "CLOSED", "action": "Ignore; a new mm_request/mm_matched generation is required."},
+    {"from": "SEARCHING|WAIT_ACCEPT", "event": "server_mm_server_full", "to": "CLOSED", "action": "Optional server failure branch; native event EMMSE_MatchMakerServerFull."}
+  ],
+  "post_travel_unreal_rpc": [
+    {"order": 1, "rpc": "SelectHero", "handle": 157, "direction": "C->game server", "reliability": "NetServer+NetReliable", "params": {"HeroID": "1002", "IsLockIn": false}, "effect": "Preview/preselected hero; PS.SelectedHeroID=1002 and bIsHeroLockIn=false."},
+    {"order": 2, "rpc": "SelectHero", "handle": 157, "direction": "C->game server", "reliability": "NetServer+NetReliable", "params": {"HeroID": "1002", "IsLockIn": true}, "effect": "Lock-in; writes SelectedHeroID, bIsHeroLockIn=true and computes a default skin."},
+    {"order": 3, "rpc": "SelectHeroSkin", "handle": 158, "direction": "C->game server", "reliability": "NetServer+NetReliable", "params": {"HeroSkinID": "1002001"}, "effect": "Optional explicit skin after lock-in; overwrites the default computed by SelectHero."}
+  ],
+  "post_travel_limits": "SelectHero is accepted only with valid hero/PlayerState, non-spectator, not already locked and valid round/draft rules. JoinBattle/spawn requires bIsHeroLockIn and a valid skin. These RPC examples do not implement the game server."
+}

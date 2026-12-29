@@ -1,0 +1,18 @@
+row_name	map_id	level_file	game_mode	installed_level	source
+1	NewAltarOfPower	NewAltarOfPower_2	Normal	no	DT_Map-rows.tsv:3-9; pak-map-files-all.tsv
+2	NewAltarOfPower	NewAltarOfPower_2	Single	no	DT_Map-rows.tsv:60-66; pak-map-files-all.tsv
+3	NewAltarOfPower	NewAltarOfPower_2	VS_AI	no	DT_Map-rows.tsv:117-123 + DT_Map-names.tsv:122; pak-map-files-all.tsv
+4	NewAltarOfPower	NewAltarOfPower_2	Custom	no	DT_Map-rows.tsv:174-180; pak-map-files-all.tsv
+5	Legacy_NewAgora	Legacy_NewAgora	Normal	no	DT_Map-rows.tsv:231-237; pak-map-files-all.tsv
+6	Legacy_NewAgora	Legacy_NewAgora	Single	no	DT_Map-rows.tsv:288-294; pak-map-files-all.tsv
+7	Legacy_NewAgora	Legacy_NewAgora	VS_AI	no	DT_Map-rows.tsv:345-351 + DT_Map-names.tsv:122; pak-map-files-all.tsv
+8	Legacy_NewAgora	Legacy_NewAgora	Custom	no	DT_Map-rows.tsv:402-408; pak-map-files-all.tsv
+9	Training_P	Training_P	Training	yes	DT_Map-rows.tsv:459-465; pak-map-files.tsv:128-131
+11	LV_Agolith_P	LV_Agolith_P	Normal	yes	DT_Map-rows.tsv:573-579; pak-map-files.tsv:73-75
+12	LV_Agolith_P	LV_Agolith_P	Ranked	yes	DT_Map-rows.tsv:630-636; pak-map-files.tsv:73-75
+13	LV_Agolith_P	LV_Agolith_P	Custom	yes	DT_Map-rows.tsv:687-693; pak-map-files.tsv:73-75
+14	Tutorial01	Tutorial01	Tutorial	yes	DT_Map-rows.tsv:744-750; pak-map-files.tsv:132-133
+15	Tutorial02	Tutorial02	Tutorial	yes	DT_Map-rows.tsv:801-807; pak-map-files.tsv:134-135
+16	Monolith	Monolith	Normal	no	DT_Map-rows.tsv:858-864; pak-map-files-all.tsv
+17	Monolith	Monolith	Normal	no	DT_Map-rows.tsv:915-921; pak-map-files-all.tsv
+18	RocketTest_P2	RocketTest_P2	Normal	yes	DT_Map-rows.tsv:972-978; pak-map-files.tsv:125-127

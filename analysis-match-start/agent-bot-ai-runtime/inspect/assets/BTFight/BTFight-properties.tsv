@@ -1,0 +1,4 @@
+offset	name	type	size	value	object_index	extra
+0	RootNode	ObjectProperty	4	BTComposite_Selector	14	
+29	BlackboardAsset	ObjectProperty	4	BBFighter (BlackboardData)	-2	
+metadata	property_count	2	remaining_bytes	4

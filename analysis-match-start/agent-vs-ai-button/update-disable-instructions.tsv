@@ -1,0 +1,59 @@
+index	stored_offset	logical_offset	end_stored	end_logical	opcode	mnemonic	depth	detail
+0	0	0	36	20	0x0f	Let	0	path=[HomeFlowType] owner=33:export32:UpdateDisableStatus
+1	17	9	34	18	0x00	LocalVariable	1	path=[HomeFlowType] owner=33:export32:UpdateDisableStatus
+2	34	18	36	20	0x24	ByteConst	1	byte=1
+3	36	20	61	41	0x5f	LetObj	0	
+4	37	21	54	30	0x00	LocalVariable	1	path=[CallFunc_GetPartyClientData_ReturnValue] owner=33:export32:UpdateDisableStatus
+5	54	30	61	41	0x68	CallMath	1	function=-118:import117:GetPartyClientData
+6	59	39	60	40	0x17	Self	2	
+7	60	40	61	41	0x16	EndFunctionParms	2	
+8	61	41	123	83	0x14	LetBool	0	
+9	62	42	79	51	0x00	LocalVariable	1	path=[CallFunc_HasParty_ReturnValue] owner=33:export32:UpdateDisableStatus
+10	79	51	123	83	0x19	Context	1	skip_stored=10 result=path=[CallFunc_HasParty_ReturnValue] owner=33:export32:UpdateDisableStatus
+11	80	52	97	61	0x00	LocalVariable	2	path=[CallFunc_GetPartyClientData_ReturnValue] owner=33:export32:UpdateDisableStatus
+12	117	73	123	83	0x1c	FinalFunction	2	function=-119:import118:HasParty
+13	122	82	123	83	0x16	EndFunctionParms	3	
+14	123	83	145	97	0x07	JumpIfNot	0	offset_logical=325
+15	128	88	145	97	0x00	LocalVariable	1	path=[CallFunc_HasParty_ReturnValue] owner=33:export32:UpdateDisableStatus
+16	145	97	170	118	0x5f	LetObj	0	
+17	146	98	163	107	0x00	LocalVariable	1	path=[CallFunc_TryGetLobbyMenu_ReturnValue] owner=33:export32:UpdateDisableStatus
+18	163	107	170	118	0x68	CallMath	1	function=-107:import106:TryGetLobbyMenu
+19	168	116	169	117	0x17	Self	2	
+20	169	117	170	118	0x16	EndFunctionParms	2	
+21	170	118	248	168	0x0f	Let	0	path=[CallFunc_GetNextLobbyFlowType_ReturnValue] owner=33:export32:UpdateDisableStatus
+22	187	127	204	136	0x00	LocalVariable	1	path=[CallFunc_GetNextLobbyFlowType_ReturnValue] owner=33:export32:UpdateDisableStatus
+23	204	136	248	168	0x19	Context	1	skip_stored=10 result=path=[CallFunc_GetNextLobbyFlowType_ReturnValue] owner=33:export32:UpdateDisableStatus
+24	205	137	222	146	0x00	LocalVariable	2	path=[CallFunc_TryGetLobbyMenu_ReturnValue] owner=33:export32:UpdateDisableStatus
+25	242	158	248	168	0x1c	FinalFunction	2	function=-106:import105:GetNextLobbyFlowType
+26	247	167	248	168	0x16	EndFunctionParms	3	
+27	248	168	306	206	0x14	LetBool	0	
+28	249	169	266	178	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue] owner=33:export32:UpdateDisableStatus
+29	266	178	306	206	0x68	CallMath	1	function=-86:import85:EqualEqual_ByteByte
+30	271	187	288	196	0x00	LocalVariable	2	path=[CallFunc_GetNextLobbyFlowType_ReturnValue] owner=33:export32:UpdateDisableStatus
+31	288	196	305	205	0x00	LocalVariable	2	path=[HomeFlowType] owner=33:export32:UpdateDisableStatus
+32	305	205	306	206	0x16	EndFunctionParms	2	
+33	306	206	328	220	0x07	JumpIfNot	0	offset_logical=325
+34	311	211	328	220	0x00	LocalVariable	1	path=[CallFunc_EqualEqual_ByteByte_ReturnValue] owner=33:export32:UpdateDisableStatus
+35	328	220	366	254	0x19	Context	0	skip_stored=12 result=path=[] owner=0:null
+36	329	221	346	230	0x01	InstanceVariable	1	path=[Bind_BTN_CancelReady] owner=-34:import33:OPLobbyMainBottomBarWidget
+37	358	242	366	254	0x1c	FinalFunction	1	function=-131:import130:SetButtonState
+38	363	251	365	253	0x24	ByteConst	2	byte=3
+39	365	253	366	254	0x16	EndFunctionParms	2	
+40	366	254	404	288	0x19	Context	0	skip_stored=12 result=path=[] owner=0:null
+41	367	255	384	264	0x01	InstanceVariable	1	path=[Bind_BTN_Start] owner=-34:import33:OPLobbyMainBottomBarWidget
+42	396	276	404	288	0x1c	FinalFunction	1	function=-131:import130:SetButtonState
+43	401	285	403	287	0x24	ByteConst	2	byte=3
+44	403	287	404	288	0x16	EndFunctionParms	2	
+45	404	288	445	325	0x19	Context	0	skip_stored=15 result=path=[] owner=0:null
+46	405	289	422	298	0x01	InstanceVariable	1	path=[Bind_BTN_Start] owner=-34:import33:OPLobbyMainBottomBarWidget
+47	434	310	445	325	0x1b	VirtualFunction	1	function=OnButtonStateDisabled_BPNE
+48	443	323	444	324	0x27	True	2	
+49	444	324	445	325	0x16	EndFunctionParms	2	
+50	445	325	447	327	0x04	Return	0	
+51	446	326	447	327	0x0b	Nothing	1	
+52	447	327	448	328	0x53	EndOfScript	0	
+summary	stored_consumed	448
+summary	logical_consumed	328
+summary	expected_stored	448
+summary	expected_logical	328
+summary	root_count	13

@@ -1,0 +1,22 @@
+topic	address_or_file	fact	consequence
+latest_capture	captures/front/1798360486385-0-127.0.0.1_63050-packets.jsonl:6-20	lobby_response tiene maps=[]; después sólo custom_ls_info/roomlist y heartbeat	No hay mm_request, hero select, bot ni gamestart reales en esa sesión
+mode_name	analysis-quick/game-strings.tsv:12793-12808	EMatchingType enumera None,Normal,Single,VS_AI,Practice,Custom,Tutorial,Ranked,Ally_AI,Newbie_AI	VS_AI ocupa el valor 3; Practice=4 y Tutorial=6
+mode_map_registration	analysis-match-start/agent-bots/decompiled-mode-map/1414ef110.c:118-158	Map_VS_AI registra la cadena en SelectedGameModeInfo+0x208	La rama case 3 de 1414e3860 corresponde a VS_AI
+mode_default	analysis-match-start/agent-bots/decompiled-mode-map/1414e3860.c:16-70	case 3 lee +0x208; fallback general LV_Agolith_P,5	Origen binario de mapa y cantidad por defecto
+runtime_map_config	analysis-match-start/agent-bots/runtime-map-config.tsv	Game.ini:295 tiene Map_VS_AI= vacío; Normal/Ranked sí contienen LV_Agolith_P,5	El fallback VS_AI está activo en la instalación real; map=LV_Agolith_P y num_players=5
+map_split	analysis-match-start/agent-bots/decompiled-map-key/1414e3d50.c:14-46	Separa la configuración por coma y devuelve el primer token	mm_request.map / maps.key = LV_Agolith_P
+num_players_split	analysis-match-start/agent-bots/decompiled-map-key/1414e3fa0.c:15-46	Devuelve el segundo token como entero; default 5	num_players=5 para la configuración por defecto
+map_lookup	analysis-match-start/agent-bots/decompiled-initial/1414e0510.c:18-56	Busca key exacta y match_type en structs de 0x38; devuelve 0 al agotar la lista	maps=[] impide superar la búsqueda
+mm_request_gate	analysis-scan/decompiled-outgoing/1414fb5c0.c:45-46,92-228	Llama al lookup antes de serializar; todo el envío queda dentro de lVar2!=0	Con maps=[] no se envía mm_request aunque se invoque el constructor
+mm_request_fields	analysis-scan/decompiled-outgoing/1414fb5c0.c:95-228	is_rank bool, num_players number, map string, region string, extend bool, matchingType string, language/sound strings	No contiene hero_id, roster, readiness ni bots; no genera pid
+vs_ai_click	analysis-match-start/agent-bots/decompiled-ui-gates/1414ebb60.c:281-311	La rama param_5=3 fuerza is_rank=false y llama mm_request con tipo 3	Batalla VS_AI sigue matchmaking, no join_game_mode_noserver(4/6)
+map_flags	analysis-match-start/agent-bots/decompiled-map-key/1414dbac0.c:31-47	Selecciona mapa sólo si numplayers contiene el tamaño, use!=0, lock==0 y match_type coincide	Candidato mínimo: numplayers[5],use=true,lock=false,match_type=3
+maps_parser	analysis-match-start/decompiled-core/141507050.c:2484-2644	maps es array; key string,use bool,lock bool,numplayers array number,match_type number	Esquema de lobby_response sin flags inventados
+local_modes	analysis-lobby-data/agent-tutorial-noserver/INFORME.md:49-82	join_game_mode_noserver admite 4/6; 4 Training_P y 6 LV_Agolith_P, sin respuesta	No reutilizar ese handler para VS_AI=3
+mm_matched	analysis-match-start/decompiled-core/141507050.c:2750-3077	Push mm_matched objeto; entra en espera dedicada y guarda map/region/matchingType	Candidato de match previo a endpoint; no entrega ip/port
+mm_accept	analysis-scan/decompiled-outgoing/1414fb450.c:13-16	Protocol=mm_accept, envío simple sin pid ni campos propios	El cliente puede notificar aceptación; el frontal actual no implementa esa máquina de estados
+force_join	analysis-match-start/INFORME.md:142-156	force_join.ip string + port number + match_type number llega a ClientTravelInternal(ip:port)	Para la sonda VS_AI conservar match_type=3
+custom_bots	analysis-scan/outgoing-packet-catalog.tsv:8-16	custom_ls_ready y custom_ls_slotchangebot/deletebot son protocolos separados	rooms.rs no implementa el flujo VS_AI y no necesita cambios para esta sonda
+installed_map	analysis-game-transition/pak-map-files.tsv:73-75	LV_Agolith_P.umap/uexp/BuiltData existen en el único pak instalado	Mapa candidato presente en instalación
+asset_mode_mismatch	analysis-match-start/agent-bots/inspect/DT_Map-rows.tsv:117-123,345-351	Las filas ESGMT_VS_AI de DT_Map apuntan a NewAltarOfPower_2 y Legacy_NewAgora	La habilitación de mm_request no prueba que esos niveles/modos estén disponibles
+missing_asset	analysis-game-transition/pak-map-files-all.tsv + ls Paks	Único pak; ningún .umap NewAltarOfPower_2 o Legacy_NewAgora	Límite para afirmar una partida VS_AI original funcional

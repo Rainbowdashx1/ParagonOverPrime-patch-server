@@ -1,0 +1,20 @@
+check	result	evidence
+reproduce_script	pass	bash reproduce.sh exited0; Rust std only; temporary binaries removed by trap
+stored_script_consumption	pass	14848 consumed of14848
+logical_script_consumption	pass	11820 produced of11820
+root_expressions	pass	410 roots; no parser error
+thunk_entrypoints	pass	32 of32 valid instruction offsets
+jump_if_not_targets	pass	31 of31 valid
+jump_and_flow_targets	pass	26 of26 valid
+latent_linkages	pass	8 of8 valid
+switch_targets	pass	16 of16 case targets and8 of8 end targets valid
+round_status_enum	pass	Native table confirms85=JOIN_PROCESS and90=ACTIVATED
+slate_visibility_enum	pass	Native table confirms0=Visible and1=Collapsed
+core_native_handlers	pass	ComputedJump, JumpIfNot, LocalFinalFunction, VirtualFunction and flow handlers decompiled/registered
+property_exports	pass	No error rows in retained *-properties.tsv
+binary_cleanup	pass	No exe,pdb,obj,o under delivery directory
+server_target_usage	not_used	No probes or build outputs under server/target
+production_changes	none	All created research files are under draft-menu-graph
+runtime_visual_execution	not_run	No UI or client execution, per scope
+visibility_refresh_limit	documented	Only Construct Delay linkage15 demonstrated; OnRoundStateChanged_BPNE has no case90
+inherited_enabled_default	not_asserted	DraftMenu contains no SetIsEnabled(True) or phase-based enabling

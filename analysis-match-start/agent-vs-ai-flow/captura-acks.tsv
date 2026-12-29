@@ -1,0 +1,21 @@
+capture_lines	request	pid	response	response_lines	vs_ai_assessment
+1	enter_server	463939328	enter_server_response result=0 + login_load_ok	2-3	Handshake complete; response has no ack field by protocol shape
+4	lobby_inven_info	1494680704	ack=1494680704 s_result=true hero_id=1002 equip_info=[1002001]	5	Inventory and default hero delivered
+6	lobby_request	absent	lobby_response result=0 with VS_AI map entry	7	All native map-gate fields present
+8	ff_request_list	absent	ff_request_list with empty lists	9	No demonstrated VS_AI dependency
+10	custom_ls_info	978893440	ack=978893440 result=1	11	No custom room; VS_AI uses mm_request route
+12	user_region_ping	absent	No TCP response	absent	No pid; separate ping process listens on 27760; no demonstrated VS_AI gate
+13	user_region_setting_request	absent	No response	absent	Notification form without pid
+14	user_region_setting_request	653193792	ack=653193792 s_result=true region=Local	15	Region correlated
+16	user_region_setting_request	absent	No response	absent	Notification form without pid
+17	user_region_setting_request	219632560	ack=219632560 s_result=true region=Local	18	Region correlated
+19	checkpoint_set	788100864	checkpoint_set_ack ack=788100864 error_code=0 group_id=6 step=1	20	Checkpoint correlated
+21	hero_mastery_detail_info	absent	user_hero_mastery_record + hero_mastery_detail_info hero_id=1002	22-23	Default hero data delivered
+25	profile_userrecord	1862166272	No response	absent	Missing ACK observed; no demonstrated VS_AI dependency
+26	profile_recentmatch	2008801536	No response	absent	Missing ACK observed; no demonstrated VS_AI dependency
+28	custom_ls_roomlist	1849604864	ack=1849604864 result=0 gameWaitRoomList=[]	29	Custom room route only
+30	custom_ls_roomlist	22046572	ack=22046572 result=0 gameWaitRoomList=[]	31	Custom room route only
+32	ff_request_list_steam	absent	No response	absent	No demonstrated VS_AI dependency
+34	hero_mastery_detail_info	absent	user_hero_mastery_record + hero_mastery_detail_info hero_id=1002	35-36	Default hero data delivered
+24,27,33,37-38	heartbeat	absent	No response expected	absent	No ACK shape demonstrated
+all	mm_request / mm_accept	absent	Never sent by client	absent	Post-click sequence absent from real capture

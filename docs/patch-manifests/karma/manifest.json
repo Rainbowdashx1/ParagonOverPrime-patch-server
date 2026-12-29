@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "mode": "unlock_karma",
+  "policy": "original_unlocked_level_path_for_real_spell_ids",
+  "deployed": false,
+  "client_executed": false,
+  "visual_validation": false,
+  "base": {
+    "path": "server/target/agent-skin-ownership-current/ParagonClient-Win64-Shipping-skin-ownership.exe",
+    "sha256": "27429f3eb672a090e05af23dc8647d6f65561cc97bae83f07ca67a0621c70d52",
+    "length": 107014536
+  },
+  "collection_ancestor": {
+    "path": "server/target/agent-collection-unlock/ParagonClient-Win64-Shipping-collection-unlocked.exe",
+    "sha256": "8c82db7bbe592ef4010619da9683b377eddd4bf4dd1c42ab2768ff6853d8c154"
+  },
+  "candidate": {
+    "path": "server/target/agent-karma-current/ParagonClient-Win64-Shipping-karma-unlocked.exe",
+    "sha256": "cad11569b9b0c910e9cfab9bb7dfb8352e6ea7d5629ac60960b07e8ba38434d4",
+    "length": 107014536
+  },
+  "source": {
+    "path": "server/src/bin/patch_client.rs",
+    "sha256": "cb946aa947713fb7f06c291adeb6f0f9f8315cff644d2dc7d1412106527bc766",
+    "flag": "--unlock-karma"
+  },
+  "patches": [
+    {
+      "scope": "PC159 level after SpellID validation",
+      "raw": "0x17718c0",
+      "va": "0x1417722c0",
+      "before": "7f12",
+      "after": "9090",
+      "fallthrough": "0x1417722c2",
+      "id_guard_preserved": "0x1417722b4 JZ 0x1417722d4"
+    },
+    {
+      "scope": "draft level after position filter",
+      "raw": "0x18774da",
+      "va": "0x141877eda",
+      "before": "7e08",
+      "after": "eb08",
+      "jump_target": "0x141877ee4",
+      "position_guard_preserved": true
+    },
+    {
+      "scope": "collection level",
+      "raw": "0x1995efc",
+      "va": "0x1419968fc",
+      "before": "7d08",
+      "after": "eb08",
+      "jump_target": "0x141996906"
+    }
+  ],
+  "diff_from_27429": {
+    "changed_positions": 4,
+    "positions": [
+      {"raw": "0x17718c0", "before": "0x7f", "after": "0x90", "cmp_one_based": 24582337},
+      {"raw": "0x17718c1", "before": "0x12", "after": "0x90", "cmp_one_based": 24582338},
+      {"raw": "0x18774da", "before": "0x7e", "after": "0xeb", "cmp_one_based": 25654491},
+      {"raw": "0x1995efc", "before": "0x7d", "after": "0xeb", "cmp_one_based": 26828541}
+    ],
+    "all_other_bytes_preserved": true
+  },
+  "diff_from_8c82": {
+    "changed_positions": 7,
+    "composition": "HasHero 1 + HasSkin 2 + Karma 4; collection six NOPs are already present in 8c82",
+    "positions": [
+      {"raw": "0x14ebda4", "before": "0x74", "after": "0xeb", "cmp_one_based": 21937573},
+      {"raw": "0x14ec2ee", "before": "0x75", "after": "0x90", "cmp_one_based": 21938927},
+      {"raw": "0x14ec2ef", "before": "0x60", "after": "0x90", "cmp_one_based": 21938928},
+      {"raw": "0x17718c0", "before": "0x7f", "after": "0x90", "cmp_one_based": 24582337},
+      {"raw": "0x17718c1", "before": "0x12", "after": "0x90", "cmp_one_based": 24582338},
+      {"raw": "0x18774da", "before": "0x7e", "after": "0xeb", "cmp_one_based": 25654491},
+      {"raw": "0x1995efc", "before": "0x7d", "after": "0xeb", "cmp_one_based": 26828541}
+    ]
+  },
+  "preservation": {
+    "has_hero_eb_0f": true,
+    "has_skin_90_90": true,
+    "collection_population_six_nops": true,
+    "pc159_spell_id_guard": true,
+    "pc159_spectator_guard": true,
+    "is_editor_tool_path": true,
+    "draft_position_filter": true,
+    "lock_calls": true,
+    "account_level_xp_inventory_and_wire_formats": true,
+    "oprev_oplog_and_stubs": true,
+    "new_sections": false,
+    "oplist_present": false
+  },
+  "generation": {
+    "working_directory": "C:/Users/Pablo/overprime-revival/server",
+    "build_command": "cargo build --offline --bin patch_client --target-dir target/agent-karma-current/cargo-target",
+    "command": "target/agent-karma-current/cargo-target/debug/patch_client.exe --input target/agent-skin-ownership-current/ParagonClient-Win64-Shipping-skin-ownership.exe --output target/agent-karma-current/ParagonClient-Win64-Shipping-karma-unlocked.exe --unlock-karma"
+  },
+  "validation": {
+    "rustfmt": "passed",
+    "cargo_fmt_check": "passed",
+    "cargo_check_offline": "passed",
+    "cargo_test_offline": "passed; 0 unit tests",
+    "cargo_build_offline": "passed",
+    "binary_diff_from_27429": "passed; exactly 4 positions",
+    "binary_diff_from_8c82": "passed; exactly 7 positions",
+    "ghidra": {
+      "import": "temporary project, no autoanalysis",
+      "process": "-noanalysis -readOnly",
+      "script": "analysis-lobby-data/agent-karma-unlock/current-integration/ValidateCurrentKarma.java",
+      "summary": "analysis-lobby-data/agent-karma-unlock/current-integration/ghidra-current-summary.tsv",
+      "disassembly": "analysis-lobby-data/agent-karma-unlock/current-integration/ghidra-current-disassembly.tsv",
+      "result": "ok; PC159 ID/spectator and draft position guards preserved, all three unlocked paths correct, hero/skin/population patches preserved"
+    },
+    "negative_cli": [
+      "8c82 rejected by base hash without output",
+      "already-applied Karma bytes rejected without output",
+      "input==output rejected without changing candidate",
+      "--unlock-skin-ownership rejected without output",
+      "--update-collection-population-probe rejected without output",
+      "--guest rejected without output"
+    ]
+  },
+  "limits": [
+    "Only community-level gates are bypassed; real SpellID, spectator, editor, position and other native guards remain.",
+    "No account level, XP, inventory, SpellID, wire format or Rust PC159 handler is added.",
+    "Visual icons, selection, draft, PS79 and in-game effects remain unvalidated.",
+    "Artifact is complete for later composition or coordinated deployment; it was not deployed here."
+  ]
+}

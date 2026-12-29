@@ -1,0 +1,9 @@
+offset	name	type	size	value	object_index	extra
+160	Moba_AIController	ObjectProperty	4	OPAIControllerMobaBP_C (BlueprintGeneratedClass)	-7	
+189	Fighter_AIController	ObjectProperty	4	OPAIControllerFighterBP_C (BlueprintGeneratedClass)	-9	
+218	StayHome_AIController	ObjectProperty	4	StayHomeAIControllerBP_C (BlueprintGeneratedClass)	-8	
+247	GameStateClass	ObjectProperty	4	GameStateBase (Class)	-14	
+276	PlayerControllerClass	ObjectProperty	4	PlayerController (Class)	-15	
+305	HUDClass	ObjectProperty	4	MyHUD_BP_C (BlueprintGeneratedClass)	-10	
+334	DefaultPawnClass	ObjectProperty	4	null	0	
+metadata	property_count	7	remaining_bytes	0

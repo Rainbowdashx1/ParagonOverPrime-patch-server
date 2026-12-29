@@ -1,0 +1,9 @@
+check	result	evidence
+deployed_front_tcp_aes	pass	welcome, enter_server, lobby and VS_AI exchange used real session framing
+lobby_vs_ai_fields	pass	LV_Agolith_P match_type=3 numplayers=[5] use=true lock=false; tutorial_state=4
+mm_request_and_extend	pass	one mm_matched wait_time=20 matchingType=3; extend silent
+accept_required	pass	no directive or force_join before mm_accept
+post_accept	pass	force_join 127.0.0.1:7777 match_type=3; no mm_update
+isolated_directive	pass	GUID E8DFB0A34B4447428B6D8FF59B4F9147 match_type=3 map=LV_Agolith_P
+duplicate_accept	pass	silent after pending state was consumed
+server_packet_log	pass	same logical messages in both views; pipelined extend/matched order differs by design

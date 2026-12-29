@@ -1,0 +1,6 @@
+offset	name	type	size	value	object_index	extra
+3958	UberGraphFrame	StructProperty	8	0101000000000000		struct=PointerToUberGraphFrame,guid=00000000000000000000000000000000
+4015	MapSlotWidgetClass	ObjectProperty	4	SelectMode_map_C (WidgetBlueprintGeneratedClass)	-124	
+4044	bHasScriptImplementedTick	BoolProperty	0			tag_value=0
+4070	bHasScriptImplementedPaint	BoolProperty	0			tag_value=0
+metadata	property_count	4	remaining_bytes	0

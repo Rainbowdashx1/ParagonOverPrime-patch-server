@@ -1,0 +1,10 @@
+[
+  {
+    "Protocol": "user_hero_mastery_record",
+    "hero_id": {hero_id}
+  },
+  {
+    "Protocol": "hero_mastery_detail_info",
+    "hero_id": {hero_id}
+  }
+]

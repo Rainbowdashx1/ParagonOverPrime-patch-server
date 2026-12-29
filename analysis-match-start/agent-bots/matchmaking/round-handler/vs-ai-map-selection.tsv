@@ -1,0 +1,12 @@
+field	value	evidence
+row_index	6	DT_Map-rows.tsv:345-400
+row_name	7	DT_Map-rows.tsv:345
+MapID	Legacy_NewAgora	DT_Map-rows.tsv:345
+LevelFile	World'/Game/Maps/NewAgora/Legacy_NewAgora.Legacy_NewAgora'	DT_Map-rows.tsv:349
+GameModeToUse_FName_index	120 = ESelectedGameModeType::ESGMT_VS_AI	DT_Map-rows.tsv:351; DT_Map-names.tsv:122
+GameModeToUse_native_value	3	sync-game-mode-enum-full.tsv:8-9
+HeroSelectionType_FName_index	72 = EHeroSelectionType::EHST_None	DT_Map-rows.tsv:379; DT_Map-names.tsv:74
+HeroSelectionType_native_value	0	rpc-and-enum-memory.tsv:90-91
+MaxTeamLimit	5	DT_Map-rows.tsv:354
+MatchingType_for_frontend	3	analysis-match-start/agent-bots/matchmaking/INFORME.md:105-120
+selection	Uses real runtime PC/PS actors; no player NetGUID is fixed by this asset	analysis-actor-bootstrap/shared-world/agent-player-array/RESULTADO.md

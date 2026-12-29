@@ -1,0 +1,4 @@
+function_entry	function_end	requested_addresses	status	file
+1414e3d50	1414e3e43	1414e3d50	ok	1414e3d50.c
+1414e3fa0	1414e407b	1414e3fa0	ok	1414e3fa0.c
+1414dbac0	1414dbb92	1414dbac0	ok	1414dbac0.c

@@ -1,0 +1,18 @@
+topic	address_or_asset	fact	status
+runtime capture	captures/front/1798397762461-0-127.0.0.1_49255-packets.jsonl	Lobby supplies VS_AI map, Local region and hero; no party_info or mm_request appears	confirmed
+actual UMG	Overprime/Content/UI/Lobby/Slot/EntryMenuBottomBar	Bind_BTN_Start export284; Show_LobbyPlayButton_BP export24; UpdateDisableStatus export32	extracted and bytecode consumed exactly
+VS_AI UMG	Overprime/Content/UI/Lobby/Flow/Play/Play_SubFlow_Fake_AI_2	Ubergraph only calls UpdatePartyMemberInfo; no bots/count/enable guard	confirmed
+missing input	party_info	Current capture has no authoritative PartyInfo initialization/update; prior in-memory value was not read	confirmed absence; prior value undetermined
+candidate	candidato-party-info.json	oneway party_info=[] party_guid=-1 party_region=Local	exact protocol candidate; no IDs or bots
+party parser	0x14150d5d0	Consumes root party_info array, party_guid and party_region; emits event 0 and possibly 5	decompiled ok
+party sentinel	0x141ba48d0	HasParty is PartyInfo+0x28 != -1	verified in original bytes
+party event	0x141b83690 -> 0x141a25e20	OnPartyClientDataEventFired accepts 0,1,2,5; no-party branch calls boolean event 0x141b14180 with 0, resets ButtonState=0, writes button+0x301=1 and calls Show_LobbyPlayButton	decompiled ok
+native visibility-enabled guard	0x141a06350	CanShowPlayButton handles root Play, penalty, party master/member readiness, searching and ranked duo	decompiled ok
+waiting guard	0x1414d42e0	Real is_waiting members block master play	decompiled ok
+UMG disable guard	EntryMenuBottomBar export32	HasParty && next Home sets ButtonState 3	standalone bytecode 448/448 stored, 328/328 logical
+matchmaking guard	0x14125f900	CanRequestMatchmaking is pointer[this+0xb0] nonnull and target byte+0x38 zero	verified in original bytes; property name not recovered
+map admission	0x1414e0510/0x1414dbac0	Map key/type/use/lock/numplayers remains a request-stage guard	confirmed from prior directed decompilation and active lobby
+offline verification	probe-results.tsv	13/13 pass including negative readiness/waiting/Home/map controls	pass; native/UMG model, not graphical UI execution
+Ghidra	OverprimeParallel -noanalysis -readOnly	All directed summaries used report ok; leaf functions without pdata verified by PE bytes	pass
+production	No server template, executable or client file edited	Only analysis-match-start/agent-vs-ai-button artifacts plus removed temporary probes	confirmed
+remaining	Graphical click and subsequent match	No UI was run; mm_request/travel/bots are not claimed as executed	orchestrator live validation required

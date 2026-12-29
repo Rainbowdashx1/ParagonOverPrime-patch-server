@@ -1,0 +1,155 @@
+{
+  "notes": {
+    "scope": "Transición de arranque después de que A y B ya comparten la sala creada por la secuencia de analysis-room-flow.",
+    "wire": "Cada message es el JSON lógico antes del framing y cifrado de sesión.",
+    "common_sequence": "Ejecutar common_steps y después los steps de una sola variante.",
+    "request": "El constructor recuperado es custom_ls_gamestart, todo en minúsculas. No añade campos propios; pid lo inserta la capa común.",
+    "ack": "El ACK completa el callback 0x14143bd90, pero no inicia el viaje. result:0 es la forma de éxito adoptada; gameWaitRoom se omite para conservar el estado ya recibido.",
+    "push_marker": "custom_ls_gameStart_Not sólo se comprueba por presencia/no nulidad. Su tipo original es indeterminado; true es una elección de implementación.",
+    "protocol_dispatch": "Protocol se conserva en gameStart_Not como etiqueta lógica. El manejador de force_join despacha por presencia de la clave y no consulta Protocol; por eso los push force_join posteriores no inventan un nombre de protocolo.",
+    "fanout": "El binario cliente no revela el fanout original. Para esta implementación se envía el arranque tanto a A como a B, porque el ACK del host no activa a B.",
+    "values": "GAME_SERVER_IP, 7777 y match_type:0 son ejemplos. ip:string y port:number sí están recuperados; los valores válidos originales de match_type no se determinaron.",
+    "optional_fields": "force_join.IsEscape:boolean, force_join.connection_check_ok:boolean y la clave raíz is_mapped_othermatch:boolean son opcionales y se omiten en el mínimo.",
+    "combined": "combined_force_join entrega el endpoint en el mismo gameStart_Not. El manejador general de lobby procesa force_join antes de que el manejador de sala evalúe UseDediServer.",
+    "deferred": "deferred_force_join representa gameStart_Not sin endpoint: ambos clientes entran en espera y un push posterior con force_join proporciona ip/puerto.",
+    "non_dedicated": "non_dedicated_map_load requiere que gameWaitRoom.MapName ya esté poblado. Demuestra carga/viaje con esa cadena, no un endpoint común ni autenticación de partida.",
+    "remaining": "Quedan fuera el handshake Unreal posterior a ClientTravelInternal, posibles tokens/opciones de URL, mapas válidos y la puesta en marcha de un listen server."
+  },
+  "preconditions": {
+    "room": "A es host y B ya está en la misma sala; create/list/info/join y Join_Not ya se completaron.",
+    "non_dedicated_prerequisite": "Sólo para esa variante, el gameWaitRoom previo contiene MapName:string no vacío.",
+    "dedicated_prerequisite": "Para las variantes force_join, GAME_SERVER_IP:7777 identifica un endpoint alcanzable; el contenido concreto es un ejemplo."
+  },
+  "common_steps": [
+    {
+      "step": 1,
+      "direction": "A->server",
+      "description": "El host solicita iniciar la sala",
+      "message": {
+        "Protocol": "custom_ls_gamestart",
+        "pid": 100000005
+      }
+    },
+    {
+      "step": 2,
+      "direction": "server->A",
+      "description": "ACK del callback de gamestart; el arranque real llega por notificación",
+      "message": {
+        "Protocol": "custom_ls_gamestart",
+        "ack": 100000005,
+        "result": 0
+      }
+    }
+  ],
+  "variants": {
+    "combined_force_join": {
+      "description": "Mínimo para entregar arranque y endpoint a los dos clientes en una notificación por cliente.",
+      "steps": [
+        {
+          "step": 3,
+          "direction": "server->A",
+          "description": "A entra en la ruta dedicada y el receptor de lobby compone GAME_SERVER_IP:7777",
+          "message": {
+            "Protocol": "custom_ls_gameStart_Not",
+            "custom_ls_gameStart_Not": true,
+            "UseDediServer": true,
+            "force_join": {
+              "ip": "GAME_SERVER_IP",
+              "port": 7777,
+              "match_type": 0
+            }
+          }
+        },
+        {
+          "step": 4,
+          "direction": "server->B",
+          "description": "B recibe el mismo desencadenante y endpoint",
+          "message": {
+            "Protocol": "custom_ls_gameStart_Not",
+            "custom_ls_gameStart_Not": true,
+            "UseDediServer": true,
+            "force_join": {
+              "ip": "GAME_SERVER_IP",
+              "port": 7777,
+              "match_type": 0
+            }
+          }
+        }
+      ]
+    },
+    "deferred_force_join": {
+      "description": "Forma posterior sustentada cuando gameStart_Not no contiene endpoint.",
+      "steps": [
+        {
+          "step": 3,
+          "direction": "server->A",
+          "description": "A entra en espera de conexión dedicada",
+          "message": {
+            "Protocol": "custom_ls_gameStart_Not",
+            "custom_ls_gameStart_Not": true,
+            "UseDediServer": true
+          }
+        },
+        {
+          "step": 4,
+          "direction": "server->B",
+          "description": "B entra en la misma espera",
+          "message": {
+            "Protocol": "custom_ls_gameStart_Not",
+            "custom_ls_gameStart_Not": true,
+            "UseDediServer": true
+          }
+        },
+        {
+          "step": 5,
+          "direction": "server->A",
+          "description": "Push sin ack; la presencia de force_join basta para llegar al manejador que compone ip:puerto",
+          "message": {
+            "force_join": {
+              "ip": "GAME_SERVER_IP",
+              "port": 7777,
+              "match_type": 0
+            }
+          }
+        },
+        {
+          "step": 6,
+          "direction": "server->B",
+          "description": "Entrega equivalente del endpoint a B",
+          "message": {
+            "force_join": {
+              "ip": "GAME_SERVER_IP",
+              "port": 7777,
+              "match_type": 0
+            }
+          }
+        }
+      ]
+    },
+    "non_dedicated_map_load": {
+      "description": "Variante de carga con la cadena MapName ya almacenada en manager+0xc8.",
+      "steps": [
+        {
+          "step": 3,
+          "direction": "server->A",
+          "description": "A usa gameWaitRoom.MapName como cadena de ClientTravelInternal",
+          "message": {
+            "Protocol": "custom_ls_gameStart_Not",
+            "custom_ls_gameStart_Not": true,
+            "UseDediServer": false
+          }
+        },
+        {
+          "step": 4,
+          "direction": "server->B",
+          "description": "B ejecuta la misma ruta con su propia copia de MapName",
+          "message": {
+            "Protocol": "custom_ls_gameStart_Not",
+            "custom_ls_gameStart_Not": true,
+            "UseDediServer": false
+          }
+        }
+      ]
+    }
+  }
+}

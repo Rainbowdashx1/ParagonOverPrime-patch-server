@@ -1,0 +1,6 @@
+index	class_package	class_name	outer_index	object_name
+0	/Script/CoreUObject	Class	-3	DataTable
+1	/Script/Engine	DataTable	-3	Default__DataTable
+2	/Script/CoreUObject	Package	0	/Script/Engine
+3	/Script/CoreUObject	Package	0	/Script/Overprime
+4	/Script/CoreUObject	ScriptStruct	-4	PlayerBotTableRow

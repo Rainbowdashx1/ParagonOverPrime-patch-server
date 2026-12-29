@@ -1,0 +1,4 @@
+string_address	string	from_address	reference_type	function_address	function_name
+1456ddbf0	steam_api64.dll	145d18070	DATA		
+145925a40	XAudio2_9Redist.dll	145d18250	DATA		
+145d1fcb8	ParagonClient-Win64-Shipping.exe	145d1f10c	DATA		

@@ -1,0 +1,15 @@
+field	value	evidence
+source	C:/Users/Pablo/AppData/Local/Overprime/Saved/Config/WindowsClient/Game.ini	Existing local config, read only
+section	[SelectedGameModeInfo]	Game.ini:290
+Type	1	Game.ini:291; initial saved mode, not VS_AI request evidence
+Map_Normal	LV_Agolith_P,5	Game.ini:292
+Map_Ranked	LV_Agolith_P,5	Game.ini:293
+Map_VS_AI		Game.ini:295; explicitly empty
+Map_Training		Game.ini:296
+Map_Custom		Game.ini:297
+Map_Tutorial		Game.ini:298
+Map_NormalAI		Game.ini:299
+Map_FakeAI_2		Game.ini:300
+Map_BattleRoyal_2		Game.ini:301
+native_consequence	Map_VS_AI empty activates compiled fallback LV_Agolith_P,5	1414ef110.c:128-138 loads +0x208; 1414e3860.c:23-25,52-70 selects case3 then fallback; 1414e3d50/1414e3fa0 split map and 5
+scope	No config file was modified	Only selected non-secret values copied to this evidence file

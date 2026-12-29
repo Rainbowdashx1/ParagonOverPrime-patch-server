@@ -1,0 +1,9 @@
+offset	name	type	size	value	object_index	extra
+874	UberGraphFrame	StructProperty	8	3800000000000000		struct=PointerToUberGraphFrame,guid=00000000000000000000000000000000
+931	GameSessionClass	ObjectProperty	4	OP_GameSession (Class)	-27	
+960	GameStateClass	ObjectProperty	4	OP_GameStateBP_C (BlueprintGeneratedClass)	-11	
+989	PlayerControllerClass	ObjectProperty	4	OP_PlayerControllerBP_C (BlueprintGeneratedClass)	-13	
+1018	PlayerStateClass	ObjectProperty	4	OP_PlayerStateBP_C (BlueprintGeneratedClass)	-12	
+1047	SpectatorClass	ObjectProperty	4	OP_ReplayPawn (Class)	-28	
+1076	ReplaySpectatorPlayerControllerClass	ObjectProperty	4	OPReplayPlayerControllerBP_C (BlueprintGeneratedClass)	-14	
+metadata	property_count	7	remaining_bytes	0

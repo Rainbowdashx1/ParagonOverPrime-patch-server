@@ -1,0 +1,12 @@
+item	rule	result	evidence
+HeroID admission	Nonzero, not banned, not duplicate under matching-type/team rules	No HeroList ownership/catalog existence check in RPC157 admission	141771fe0; 141769530; 1417aa070
+Unknown HeroID	Can pass nonzero/ban/duplicate gates	Default-skin lookup returns FName zero when no map entry; lock/spawn can consequently fail	14152fe20:15-55; 14176a600:321-335
+HeroSkinID admission	Nonzero FName, valid non-spectator PS	No DT_HeroSkin ownership, HeroID association or table-existence check in RPC158	141771f30; 1417aa2b0
+Default data source	14152fe20 obtains hero data manager and calls 1415329b0 on its second map, base +0xc8, keyed by HeroID	Returns shared value associated with HeroID; no arithmetic HeroID*1000+1 in native lookup	14152fe20:15-24; 1415329b0:14-60
+Default selection	If returned value exists and array count at value+8 >0, copy first FName entry	First table-mapped skin is default	14152fe20:23-38
+Default missing	Missing manager/map/value or empty array	Return FName zero	14152fe20:40-55
+Lock=true default	1417aa360 calls 14152fe20 and writes PS+0x5d4	Lock overwrites current skin with mapped default	1417aa360:30-35
+Preview=false	1417aa360 preserves PS+0x5d4	Preview does not calculate a new default	1417aa360:25-29
+Spawn skin getter	14178f2c0 returns PS+0x5d4 when nonzero, otherwise calls default lookup for PS+0x5cc	Explicit skin takes precedence; absent skin falls back to default	14178f2c0:8-13
+Specific demonstrated IDs	Native tutorial chain uses HeroID=1002 then explicit SkinID=1002006	Order PS92 lock then PS91 explicit; this is a demonstrated chain, not a universal default-skin assertion	default-hero-setter-chain.tsv:3-13
+Local base-skin catalog	Assets independently associate base SkinID 1002001 with HeroID 1002	Asset fact must not be substituted for 1415329b0 runtime first-entry semantics without a table dump	analysis-lobby-data/agent-hero-catalog/hero-catalog.tsv:3
