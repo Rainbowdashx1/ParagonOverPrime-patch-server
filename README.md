@@ -1,94 +1,67 @@
 # Paragon Overprime: parche y servidor local
 
-Reconstrucción del protocolo de Overprime mediante Ghidra, assets de la instalación y Rust `std`. Incluye el parcheador del cliente, un servidor CDN/login/lobby/UDP y la evidencia técnica de investigación.
+Parche y servidor local para volver a jugar partidas personalizadas de Overprime con bots.
 
-## Alcance actual
+## Qué puedes jugar
 
-**La partida personalizada standalone con bots nativos ya carga y es jugable.** Está confirmado visualmente en el juego real:
+**La partida personalizada con bots ya carga y es jugable.**
 
-- Login, lobby y tutorial opcional.
-- Héroes visibles y poseídos; Aspectos y Karma en colección.
-- Creación de sala Custom en Agolith y bots en ambos equipos.
-- Selección de carril y héroe; bots con héroes asignados.
-- Carga y gameplay con la IA y el combate nativos del juego.
-- Selección de Aspectos en el draft, incluida Aurora **El corazón helado** con cambio de modelo.
+- Acceso al lobby y tutorial opcional.
+- Héroes, Aspectos y Karma disponibles.
+- Creación de salas en Agolith con bots en ambos equipos.
+- Selección de carril, héroe y Aspectos.
+- Partidas con la IA y el combate del propio juego.
 
-En esta ruta, Rust coordina CDN, login, lobby, catálogo y salas. El cliente aloja el mundo standalone y ejecuta GameMode, BehaviorTree, navegación y combate originales.
+### Limitaciones actuales
 
-### Trabajo pendiente
+- No puedes fijar un Aspecto como predeterminado desde el lobby; la selección durante el draft sí funciona.
+- **Batalla contra la IA** todavía tiene el botón Jugar desactivado.
+- Los bots ofrecen los seis héroes disponibles en el modo Custom original.
+- Las partidas con varios jugadores por LAN o Internet todavía no están disponibles.
+- El matchmaking y el servidor dedicado completo siguen en desarrollo.
 
-- Equipment/predeterminado de Aspectos en el lobby: la preview funciona, pero no llega `lobby_inven_change_equip`.
-- Batalla contra la IA: el botón Jugar continúa desactivado.
-- El selector original de bots usa seis héroes y elimina los ya elegidos; no hay una lista original de 41 bloqueada.
-- Partidas privadas con varios humanos, listen LAN/Internet y matchmaking dedicado.
-- La ruta UDP dedicada conserva límites de física, habilidades, daño, tienda y autoridad de IA.
+## Descarga
 
-Estado detallado: [docs/STATUS.md](docs/STATUS.md) y [matriz de validación](docs/VALIDATION_MATRIX.md).
-
-## Archivos de una release
-
-- `ParagonOverPrime-server-VERSION-windows-x86_64.zip`: servidor, plantillas, CDN, lanzadores, parcheador y documentación.
-- `overprime-local-server-VERSION-windows-x86_64.exe`: servidor independiente.
-- `patch_client-VERSION-windows-x86_64.exe`: parcheador independiente.
-- `SHA256SUMS.txt`: hashes de los assets.
-
-La release **no incluye Overprime ni un cliente ya parcheado**. Necesitas tu propia instalación de la revisión analizada.
-
-## Cómo usar el servidor local
-
-Descomprime el ZIP. En `cmd`, desde la carpeta resultante:
-
-```bat
-cd server
-set OVERPRIME_CUSTOM_STANDALONE=1
-start-local.cmd
-```
-
-Se abren cinco procesos:
-
-| Servicio | Puerto | Función |
-|---|---:|---|
-| CDN HTTP | 18080 | Configuración y endpoint de login |
-| Login TCP | 19000 | Acceso y anuncio del frontal |
-| Frontal TCP | 19001 | Lobby, perfiles, catálogo y Custom |
-| Unreal UDP | 7777 | Ruta dedicada en desarrollo |
-| Ping UDP | 27760 | Eco de región |
-
-`OVERPRIME_CUSTOM_STANDALONE=1` es necesario para la ruta Custom validada. Para detener los procesos del servidor:
-
-```bat
-stop-server.cmd
-```
-
-Después inicia el cliente parcheado y entra en **Jugar → Partida personalizada**. Crea Agolith, añade bots y pulsa Iniciar una vez.
-
-Más opciones: [guía del servidor](docs/SERVER.md).
-
-## Cómo usar el parche
-
-### Requisito exacto
-
-La cadena publicada reproduce el cliente local estudiado y exige este ejecutable original:
+Ve a [Releases](https://github.com/Rainbowdashx1/ParagonOverPrime-patch-server/releases) y descarga:
 
 ```text
-ParagonClient-Win64-Shipping.exe
+ParagonOverPrime-server-VERSION-windows-x86_64.zip
+```
+
+Necesitas Windows x86-64 y tu propia instalación de Overprime. El paquete incluye el servidor y el parcheador; no incluye el juego.
+
+## 1. Prepara el juego
+
+Cierra Overprime. Busca este archivo dentro de la instalación:
+
+```text
+Overprime/Binaries/Win64/ParagonClient-Win64-Shipping.exe
+```
+
+Haz una copia de seguridad en la misma carpeta con este nombre:
+
+```text
+ParagonClient-Win64-Shipping.exe.original
+```
+
+Esta versión del parche sólo funciona con el ejecutable original que tenga:
+
+```text
 SHA-256 6b1abb00239a9f83625edf8942feaf6940dc80ee7b2aaa9f1f0933242325bde4
 Tamaño 107000712 bytes
 ```
 
-Está dentro de `Overprime/Binaries/Win64/` en la instalación del juego. Cierra el juego y conserva una copia como `ParagonClient-Win64-Shipping.exe.original`.
-
-Comprueba el hash con:
+Puedes comprobarlo en `cmd` con:
 
 ```bat
 certutil -hashfile "RUTA\ParagonClient-Win64-Shipping.exe.original" SHA256
 ```
 
-Otra revisión no es compatible con estos offsets. Cada modo selectivo comprueba el hash de su entrada y rechaza una base distinta.
+Si el hash es diferente, no apliques este parche.
 
-### Aplicar la cadena completa
+## 2. Aplica el parche
 
-Desde `cmd`, en la raíz del paquete de release:
+Descomprime el paquete descargado. Abre `cmd` en esa carpeta y ejecuta:
 
 ```bat
 set "PATCH=tools\patch_client.exe"
@@ -96,9 +69,10 @@ set "ORIGINAL=RUTA\ParagonClient-Win64-Shipping.exe.original"
 if not exist patch-work mkdir patch-work
 ```
 
-Si compilaste desde fuente, usa `set "PATCH=server\target\release\patch_client.exe"`.
+Sustituye `RUTA` por la ubicación real del juego. Después ejecuta en orden los comandos siguientes:
 
-Ejecuta estos comandos en orden:
+<details>
+<summary>Mostrar los 14 comandos del parche</summary>
 
 ```bat
 "%PATCH%" --input "%ORIGINAL%" --output patch-work\01-local.exe --cdn-url http://127.0.0.1:18080/ --guest --direct-login --local-token --multi-instance --install-id --install-id-hex E8DFB0A34B4447428B6D8FF59B4F9147 --collection-auto-select --legacy-collection-auto-select
@@ -118,74 +92,66 @@ Ejecuta estos comandos en orden:
 "%PATCH%" --input patch-work\13-draft-skins.exe --output patch-work\14-current.exe --unlock-lobby-skin-equip
 ```
 
-El resultado debe tener:
+</details>
 
-```text
-SHA-256 131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e
+Al terminar, comprueba el archivo generado:
+
+```bat
+certutil -hashfile patch-work\14-current.exe SHA256
 ```
 
-Esta secuencia se verificó desde el original: los 14 hashes coinciden y el resultado final es byte por byte idéntico al cliente activo estudiado.
+Debe mostrar:
 
-Con el juego cerrado, instala la copia final:
+```text
+131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e
+```
+
+Con el juego cerrado, instala el resultado:
 
 ```bat
 copy /b /y patch-work\14-current.exe "RUTA\ParagonClient-Win64-Shipping.exe"
 ```
 
-Para restaurar el original completo:
+Utiliza los comandos tal como están: esta versión está preparada para conectarse al servidor local `127.0.0.1`.
+
+## 3. Inicia el servidor
+
+En `cmd`, dentro de la carpeta descomprimida:
+
+```bat
+cd server
+set OVERPRIME_CUSTOM_STANDALONE=1
+start-local.cmd
+```
+
+Se abrirán las ventanas del servidor. Déjalas ejecutándose mientras juegas.
+
+Inicia Overprime y entra en:
+
+1. **Jugar**.
+2. **Partida personalizada**.
+3. Crea una sala en Agolith.
+4. Añade los bots.
+5. Pulsa **Iniciar partida** una vez.
+
+Para cerrar el servidor:
+
+```bat
+stop-server.cmd
+```
+
+## Restaurar el juego original
+
+Con Overprime cerrado, ejecuta desde la carpeta descomprimida:
 
 ```bat
 server\restore-original.cmd "RUTA\ParagonClient-Win64-Shipping.exe"
 ```
 
-La receta fija el GUID y CDN de la sesión local para reproducir exactamente los bytes estudiados. Cambiar GUID, CDN o IP altera la primera base y las etapas selectivas siguientes la rechazan. La generalización para identidades independientes y otras revisiones sigue pendiente.
+Esto restaura la copia `.original` que creaste antes de aplicar el parche.
 
-Hashes intermedios, explicación de cada etapa y respaldos: [docs/PATCHING.md](docs/PATCHING.md).
+## Más ayuda
 
-## Uso en red
-
-El lanzador de red se invoca con:
-
-```bat
-cd server
-set OVERPRIME_CUSTOM_STANDALONE=1
-start-network.cmd IP_DEL_SERVIDOR
-```
-
-Esto configura bind/advertise para red. Las partidas con varios humanos y la conexión LAN/Internet todavía no tienen validación extremo a extremo. No cambies la URL de la receta anterior sin generalizar antes los hashes base del parche.
-
-## Compilar desde fuente
-
-Requisito: Rust con soporte para edition 2024. El crate no tiene dependencias externas.
-
-```bat
-cargo test --offline --locked --manifest-path server/Cargo.toml
-cargo build --release --offline --locked --manifest-path server/Cargo.toml --bin overprime-local-server --bin patch_client
-```
-
-Resultados:
-
-```text
-server/target/release/overprime-local-server.exe
-server/target/release/patch_client.exe
-```
-
-## Releases automáticas
-
-Al publicar una release en GitHub, `.github/workflows/build-release.yml` compila ambos ejecutables, crea los paquetes Windows x86-64, calcula SHA-256 y adjunta los archivos a esa release. **Run workflow** permite generar artifacts manualmente sin publicar una release.
-
-Detalles: [docs/RELEASES.md](docs/RELEASES.md).
-
-## Investigación y evidencia
-
-- [Parche y cadena de hashes](docs/PATCHING.md)
-- [Servidor y opciones](docs/SERVER.md)
-- [Arquitectura](docs/ARCHITECTURE.md)
-- [Método y direcciones Ghidra](docs/RESEARCH.md)
-- [Historial de feedback](docs/FEEDBACK_LOG.md)
-- `analysis-*`: informes por subsistema.
-- `analysis-deployments/`: despliegues, hashes, respaldos y pruebas.
-- `docs/patch-manifests/`: diferencias y validaciones binarias.
-- `ghidra/scripts`: scripts de extracción y análisis.
-
-No se publican clientes originales/parcheados, proyectos Ghidra, dumps, capturas, imágenes, cuentas ni estado persistente.
+- [Guía detallada del parche](docs/PATCHING.md)
+- [Opciones del servidor](docs/SERVER.md)
+- [Estado actual de las funciones](docs/STATUS.md)
