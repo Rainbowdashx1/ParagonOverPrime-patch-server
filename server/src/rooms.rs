@@ -128,6 +128,8 @@ fn validate_hero_loadout(loadout: HeroLoadout) -> Result<(), String> {
 
 struct PendingMatch {
     deadline: SystemTime,
+    match_type: MatchType,
+    native_room: Option<GameWaitRoom>,
 }
 
 #[derive(Clone)]
@@ -600,6 +602,76 @@ impl State {
         self.persist_match_directives(vec![(machine_id, match_type)])
     }
 
+    fn native_vs_ai_room(&mut self, connection_id: &str) -> Result<GameWaitRoom, String> {
+        let identity = self
+            .identities
+            .get(connection_id)
+            .cloned()
+            .ok_or_else(|| "native VS_AI game start arrived before enter_server".to_string())?;
+        let number = self.next_room_number;
+        self.next_room_number = self
+            .next_room_number
+            .checked_add(1)
+            .ok_or_else(|| "room number space exhausted".to_string())?;
+        let host = RoomPlayer::new(connection_id, &identity, true, 0);
+        let mut team1 = vec![host];
+        team1.extend(
+            [(1010, 3), (1005, 2), (1009, 4), (1006, 5)]
+                .into_iter()
+                .enumerate()
+                .map(|(slot, (hero_id, position))| {
+                    RoomPlayer::new_bot(0, (slot + 1) as i8, hero_id, position)
+                }),
+        );
+        let team2 = [(1010, 1), (1009, 2), (1007, 3), (1013, 4), (1006, 5)]
+            .into_iter()
+            .enumerate()
+            .map(|(slot, (hero_id, position))| {
+                RoomPlayer::new_bot(1, slot as i8, hero_id, position)
+            })
+            .collect();
+        let room = GameWaitRoom {
+            number,
+            id: format!("vs-ai-{number}"),
+            name: "Batalla contra la IA".to_string(),
+            password: String::new(),
+            creation_date: SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap_or_default()
+                .as_secs()
+                .to_string(),
+            max_player: 10,
+            game_pick_type: 6,
+            spectators_allow: true,
+            spectators_max_num: 4,
+            map_name: CUSTOM_STANDALONE_MAP.to_string(),
+            server_version: "1.1.0".to_string(),
+            time_limit_type: 0,
+            game_room_state: 0,
+            region: "Local".to_string(),
+            team1,
+            team2,
+            spectators: Vec::new(),
+            standalone_start_notified: true,
+        };
+        if !room.standalone_config_valid() {
+            return Err("native VS_AI room configuration is invalid".to_string());
+        }
+        Ok(room)
+    }
+
+    fn native_vs_ai_game_start(room: &GameWaitRoom) -> RoomOutcome {
+        let response = object([
+            ("Protocol", string("custom_ls_gameStart_Not")),
+            ("custom_ls_gameStart_Not", JsonValue::Bool(true)),
+            ("UseDediServer", JsonValue::Bool(false)),
+            ("gameWaitRoom", room.to_json()),
+        ])
+        .to_string();
+        let clear_matchmaking = object([("mm_server_full", JsonValue::Bool(true))]).to_string();
+        RoomOutcome::new(vec![response, clear_matchmaking])
+    }
+
     fn handle_matchmaking(
         &mut self,
         protocol: &str,
@@ -611,12 +683,17 @@ impl State {
         match protocol {
             "mm_request" => {
                 let region = request.get("region").and_then(JsonValue::as_str);
+                let match_type = match request.get("matchingType").and_then(JsonValue::as_str) {
+                    Some("3") => Some(MatchType::VsAi),
+                    Some("9") => Some(MatchType::FakeAi2),
+                    _ => None,
+                };
                 let valid = request.get("is_rank").and_then(JsonValue::as_bool) == Some(false)
                     && request.get("num_players").and_then(JsonValue::as_i64) == Some(5)
                     && request.get("map").and_then(JsonValue::as_str) == Some("LV_Agolith_P")
                     && region == Some("Local")
                     && request.get("extend").and_then(JsonValue::as_bool).is_some()
-                    && request.get("matchingType").and_then(JsonValue::as_str) == Some("3")
+                    && match_type.is_some()
                     && request
                         .get("language_code")
                         .and_then(JsonValue::as_str)
@@ -633,18 +710,32 @@ impl State {
                         return Ok(RoomOutcome::new(Vec::new()));
                     }
                 }
+                let match_type = match_type.unwrap();
                 let region = region.unwrap();
+                let native_room = if self.custom_standalone {
+                    Some(self.native_vs_ai_room(connection_id)?)
+                } else {
+                    None
+                };
                 let matched_response = format!(
-                    "{{\"Protocol\":\"mm_matched\",\"mm_matched\":{{\"num_players\":5,\"wait_time\":20,\"num_spectators\":0,\"map\":\"LV_Agolith_P\",\"is_rank\":false,\"region\":{},\"matchingType\":3}}}}",
-                    json::quote(region)
+                    "{{\"Protocol\":\"mm_matched\",\"mm_matched\":{{\"num_players\":5,\"wait_time\":20,\"num_spectators\":0,\"map\":\"LV_Agolith_P\",\"is_rank\":false,\"region\":{},\"matchingType\":{}}}}}",
+                    json::quote(region),
+                    match_type.code()
                 );
+                let mut responses = Vec::new();
+                if let Some(room) = &native_room {
+                    responses.push(object([("gameWaitRoom", room.to_json())]).to_string());
+                }
+                responses.push(matched_response);
                 self.matchmaking.insert(
                     connection_id.to_string(),
                     PendingMatch {
                         deadline: now + std::time::Duration::from_secs(20),
+                        match_type,
+                        native_room,
                     },
                 );
-                Ok(RoomOutcome::new(vec![matched_response]))
+                Ok(RoomOutcome::new(responses))
             }
             "mm_accept" => {
                 let Some(pending) = self.matchmaking.remove(connection_id) else {
@@ -653,11 +744,19 @@ impl State {
                 if now >= pending.deadline {
                     return Ok(RoomOutcome::new(Vec::new()));
                 }
-                self.persist_connection_match_directive(connection_id, MatchType::VsAi)?;
+                if self.custom_standalone {
+                    let room = pending
+                        .native_room
+                        .as_ref()
+                        .ok_or_else(|| "native VS_AI match has no prepared room".to_string())?;
+                    return Ok(Self::native_vs_ai_game_start(room));
+                }
+                self.persist_connection_match_directive(connection_id, pending.match_type)?;
                 let response = format!(
-                    "{{\"Protocol\":\"custom_ls_gameStart_Not\",\"custom_ls_gameStart_Not\":true,\"UseDediServer\":true,\"force_join\":{{\"ip\":{},\"port\":{},\"match_type\":3}}}}",
+                    "{{\"Protocol\":\"custom_ls_gameStart_Not\",\"custom_ls_gameStart_Not\":true,\"UseDediServer\":true,\"force_join\":{{\"ip\":{},\"port\":{},\"match_type\":{}}}}}",
                     json::quote(&game_endpoint.ip().to_string()),
-                    game_endpoint.port()
+                    game_endpoint.port(),
+                    pending.match_type.code()
                 );
                 Ok(RoomOutcome::new(vec![response]))
             }
@@ -741,7 +840,13 @@ impl State {
 
     fn info(&self, connection_id: &str, pid: i64) -> RoomOutcome {
         let Some(room) = self.current_room(connection_id) else {
-            return error_outcome("custom_ls_info", pid);
+            let response = object([
+                ("Protocol", string("custom_ls_info")),
+                ("ack", number(pid)),
+                ("result", number(0)),
+            ])
+            .to_string();
+            return RoomOutcome::new(vec![response]);
         };
         RoomOutcome::new(vec![room_response("custom_ls_info", pid, room)])
     }

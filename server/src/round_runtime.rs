@@ -1,7 +1,6 @@
 use crate::bot_replication::{BotLane, BotPlayerStateSnapshot, BotTeam};
 use crate::draft_state::DraftRosterEntry;
 use crate::game::{GameConnection, PlayerIdAllocator};
-use crate::match_directives::MatchType;
 use crate::round_match::{RoundMatch, RoundMatchOutput};
 use crate::round_teams::RoundTeams;
 use crate::unreal::NetworkName;
@@ -10,7 +9,7 @@ use std::net::SocketAddr;
 
 pub fn is_vs_ai_session(game: &GameConnection) -> bool {
     game.match_directive()
-        .is_some_and(|directive| directive.match_type() == MatchType::VsAi)
+        .is_some_and(|directive| directive.match_type().is_vs_ai())
 }
 
 pub fn configured_vs_ai_team_map(

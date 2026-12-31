@@ -291,17 +291,297 @@ El usuario precisó que Karma, posesión de héroes, emotes y skins deben estar 
 - VS IA queda como trabajo separado; esta V Custom no prueba matchmaking dedicado ni privadas multijugador.
 
 
-## 30. Aspectos seleccionables en draft; Equipment de lobby aún sin request
+## 30. Crash de la sonda VS IA `71c9…`, rollback y servicios monitorizados
 
-- Con cliente `131b0bd1…`, el usuario confirmó que la fase «Selección de aspecto y karma» ya muestra tarjetas base/no base y permite elegir Aurora **El corazón helado** (`1016003`), con cambio visible de modelo: **V positiva** para la ruta draft.
-- En Héroes → Aspectos, la preview y el texto «Objeto en posesión» funcionan, pero Equipment no deja el Aspecto como predeterminado; doble click tampoco produce ese resultado: **V negativa** para la ruta lobby, separada de draft.
-- La captura `1798500468260-6-127.0.0.1_58911-packets.jsonl` no contiene `lobby_inven_change_equip`. El fallback HeroID de `131b` está instalado; la investigación posterior acotó binding/input anterior al handler sin instalar otra corrección.
-- Fuente: `analysis-lobby-data/agent-lobby-skin-equip/post-deploy-gap/INFORME.md`. Esta V de cosméticos no se presenta como repetición exhaustiva de toda la matriz de gameplay con `131b`.
+- El usuario ejecutó manualmente el cliente `71c9d333…` y reportó que carga antes de entrar al lobby y luego se cierra de golpe: **V negativa de la sonda**, antes de poder abrir VS IA.
+- Captura `captures/front/1798529170111-0-127.0.0.1_55893-packets.jsonl`, SHA `56c9652eda6cad3d0731fafa2bbfe7ccd12eeb425c54509e2581205869365b3c`: enter_server, inventario y user_equip_not; no llega lobby_request, party ni mm_request. No se creó `probe.bin` ni un minidump nuevo.
+- La investigación estática confirmó un defecto ASLR compartido por los trece hooks: el emisor calcula destinos de sampler con la base preferida `0x140000000`. El fallo ocurriría antes del writer, compatible con la ausencia de log. Sin RIP/base/dump nuevo, la atribución exacta del cierre queda como hipótesis fuerte y el defecto como hecho independiente.
+- Se restauró Steam/client-patched a `131b0bd1…` y se verificaron ambos hashes. `71c9…` queda retirado; cualquier sucesor necesita tabla de desplazamientos i32, MOVSXD y validación SEC_IMAGE reubicada 13/13. Informe: `analysis-match-start/agent-vs-ai-button/runtime-probe/crash-analysis/INFORME.md`.
+- A petición del usuario, los servicios se reiniciaron como tareas Bash monitorizadas: CDN `bash-rr2h6ie3`, login `bash-nih4y23h`, frontal `bash-416e3z4d`, UDP `bash-bc1f1h1a` y ping `bash-s9olotjl`. Todas confirmaron listening. Esta telemetría quedó incorporada a `README.md`, `AGENTS.md` y la guía del repositorio público para futuras sesiones.
+- No hay una nueva prueba lista hasta completar la corrección estática de la sonda; el usuario no debe reinstalar `71c9…`.
 
-## 31. Selector de bots: seis candidatos nativos, no una lista 41 bloqueada
 
-- El usuario informó que los bots disponibles parecen siempre los mismos. La investigación dirigida del dropdown demostró que availability se inicializa con seis héroes: Twinblast 1002, Kallari 1005, Grux 1006, Sparrow 1009, Sevarog 1010 y Bélica 1019.
-- `SetBot (0x1419ad6b0)` copia esa disponibilidad del equipo, añade el héroe actual y elimina los ya usados. No hay evidencia de un menú original que enumere los 41 y quede reducido por un filtro a seis.
-- Las capturas revisadas contienen altas iniciales y ACK de bots, pero no un intento explícito de elegir otra opción del dropdown. Cambiar entre las opciones nativas disponibles queda como prueba discriminante pendiente.
-- Ampliar a otros héroes sería una extensión nueva y requiere comprobar BehaviorTree/IA; no se incorporó una lista inventada de 41.
-- Fuente: `analysis-match-start/agent-custom-bot-hero-dropdown/INFORME.md`.
+## 31. Sonda VS IA v2 `0a70…` desplegada; medición manual pendiente
+
+- Se corrigió el defecto ASLR de `71c9…`: tabla i32 relativa a la dirección real, MOVSXD y ADD antes del CALL. La base preferida sólo queda como VA canónica del log.
+- Cargo fmt/test/build, determinismo, diff1325, replay/ABI, cuevas, `.oplog`/AddBot, idempotencia/rechazos y regresiones pasaron. Dos vistas SEC_IMAGE reubicadas verificaron 35/35 blobs y 13/13 destinos; Ghidra final no tuvo fallos de decodificación en código.
+- Se añadieron lecturas directas `this+0x310/+0x349` en eventos21/22 con máscaras19/20, sin nuevas llamadas nativas.
+- El orquestador instaló `0a70e09a…` en Steam/client-patched con respaldo `131b0bd1…`, hashes verificados y `probe.bin` ausente. Los cinco servicios conservan tareas Bash monitorizadas; no se ejecutó el juego durante el despliegue.
+- **No hay V nueva todavía.** Se solicita una única sesión: lobby → Jugar → Batalla contra la IA → como máximo un click → cerrar. Un eventual cierre debe reportarse por separado y no reintentarse. Informe: `analysis-deployments/lote-vs-ai-runtime-probe-v2/INFORME.md`.
+
+
+## 32. v2 retirada por dos terminaciones; v3 con slots ABI corregidos
+
+- La build v2 `0a70…` tuvo dos sesiones C que terminaron tras inventario/equipamiento, sin lobby_request ni probe.bin. WER registró `0xc0000005` en `0x7ff6338c2625`, bad_module_info/unknown, en ambos procesos. No hay base/RIP contextual ni dump accesible. Se restauró `131b…` y v2 quedó retirada.
+- La auditoría ASLR exhaustiva no encontró otra transferencia dependiente de base y no generó v3 por esa hipótesis. Una revisión independiente posterior sí demostró un defecto ABI: samplers leían R9/R10 como RCX/RAX y podían desreferenciarlos antes del writer.
+- v3 `87bf7d4d…` corrige RCX+30,RDX+28,RAX+38,R8+18,R9 opaco+10,RDI+20 y conserva ASLR/campos adicionales. Cargo, diff, determinismo, centinelas, ambas paridades, Ghidra y SEC_IMAGE exhaustivo pasaron. Revisión independiente: PASS; v2→v3 cambia exactamente17 bytes de slots.
+- Se instaló v3 en Steam/client-patched con respaldo `131b…`, hashes verificados, log limpio, decodificador preparado y servicios monitorizados. **No hay V nueva.** Se solicita una única sesión VS IA; cualquier cierre se reporta y no se reintenta. Informe: `analysis-deployments/lote-vs-ai-runtime-probe-v3/INFORME.md`.
+
+
+## 33. Sesión v3 válida: VS IA sigue bloqueado, PartyUpdated rechazado
+
+- El usuario confirmó **V**: con `87bf…` entra al lobby y a Jugar→Batalla contra la IA sin el cierre anterior, pero el botón sigue bloqueado y el click no funciona.
+- Captura `1798537614596-2-…`: lobby/party/perfil presentes, sin mm_request/matched/accept. Log `runtime-results-v3/probe-v3.bin` SHA `9ed40bee…`: 61 registros OPRP0004, sin gaps/duplicados y sin eventos añadidos por el click.
+- PartyUpdated ocurre después de NativeConstruct; penalty/cola están correctos. ButtonState0, Enabled0, +0x301=1 y +0x7df=0 persisten tras Show(true,true). No hay eventos OnReset/SetDisabled ni click precheck/body.
+- `ETopSubMenu::Play_Fake_AI_2=19` es la pantalla correcta; no debe confundirse con ELobbyFlowType16.
+- El candidato NativeConstruct→PartyUpdated queda formalmente rechazado. Enabled0 no prueba por sí solo el gate: falta localizar activación original, delegate/visibilidad/hitability antes del handler. Informe completo: `analysis-match-start/agent-vs-ai-button/runtime-results-v3/INFORME.md`.
+
+
+## 34. Sonda de input `5464…` desplegada
+
+- Tras la sesión v3, se añadió diagnóstico pasivo de delegate/captura, thunk, handler, post-guards, ruta y dispatcher UMG, además de Master+264/Match+178. No se fuerza Enabled ni se altera PartyUpdated.
+- Autor y revisor independiente verificaron ABI/ASLR, replay, diff1759, cuevas, Ghidra y dos SEC_IMAGE con18 cadenas. Cargo y regresiones pasaron. Visibilidad posterior/IsEnabled quedan no muestreados por falta de offsets seguros.
+- Se instaló `5464efe2…` en Steam/client-patched con respaldo v3 `87bf…`, log v3 archivado y decoder ampliado. Servicios continúan monitorizados.
+- **No hay V de esta variante todavía.** Se solicita una sesión VS IA con como máximo un click y cierre normal. Informe: `analysis-deployments/lote-vs-ai-input-probe/INFORME.md`.
+
+
+## 35. Selection v2 `666a…` desplegada
+
+- La revisión independiente bloqueó selection `5d58…` antes de instalar por índice incorrecto en eventos40–44 y admisión desde RDI heredado. No llegó al usuario. El sucesor `666a…` corrige ID completo/guarda de tabla y uso del RAX devuelto.
+- También se demostró que input escribía campos `>=0x80` con `disp8` con signo fuera del campo. El supuesto tipo0 y los booleanos altos no son fiables; la cadena delegate/handler/guards sí lo es. Input fue retirado y v3 restaurado antes de instalar selection v2.
+- Selection v2 pasó 256 valores de evento, cruce3f/40, procedencia RAX, sufijos disp32, ABI/ASLR, diff, Ghidra, SEC_IMAGE y revisión independiente PASS.
+- Se instaló `666a46c0…` con respaldo v3 `87bf…`, log input archivado y decoder actualizado. Servicios monitorizados sin reinicio.
+- **No hay V nueva.** Se solicita una sesión Fake_AI_2 con como máximo un click para medir actualización, callback, setter, escrituras y admisión. Informe: `analysis-deployments/lote-vs-ai-selection-probe-v2/INFORME.md`.
+
+
+## 36. Negociación Fake_AI_2=9 desplegada y validada por protocolo
+
+- Se añadió Agolith tipo9 conservando3/5. PendingMatch conserva el modo; matched usa el número correcto y accept lo propaga a directiva/force_join. Se añadió directiva FakeAi2=9 y RoundHandler/RoundMatch propagan SyncGameModeType9.
+- Una revisión independiente detectó una posible mezcla al unirse otro modo a una ronda existente. Se movió el guard antes de bots/equipos/roster/snapshot; las mezclas3/9 se reinician sin encolar bytes, uniones coherentes conservan su snapshot y segunda revisión dio PASS.
+- Postdeploy TCP real: lobby3/5/9, inventario/perfil/party, matched3/9, aceptación inversa con force_join correcto, duplicados/inválidos rechazados y ausencia de mm_request automático. Directivas de prueba verificadas y estado restaurado a ausencia previa.
+- Instalados debug `123ce427…`, release `db69f20a…`, lobby `c4f12343…`. Respaldos `before-fake-ai2`. Servicios continúan monitorizados con nuevas tareas `bash-mho91w8h`, `bash-3duke4lx`, `bash-j2qv4ryr`, `bash-lfj9bzdn`, `bash-rpdz115y`.
+- **No hay V ni partida completa.** Siguiente prueba manual: botón → mm_request/matched → aceptación → viaje; roster/draft/IA/combate por separado. Informe: `analysis-deployments/lote-fake-ai2-frontend/INFORME.md`.
+
+
+## 37. Guard de versión corregido con `newest_client_version`
+
+- El usuario recibió `Your game version is not lastest. please update` al pulsar Jugar. La captura no contenía mm_request: el fallo era anterior al envío.
+- Se demostró que `MasterServerClientData+0x88` conservaba `1.0` mientras el cliente usa `1.1.0`. El parser nativo reconoce `newest_client_version` y escribe el campo que falla la comparación.
+- Se añadió esa clave a lobby sin cambiar binarios ni descargar nada. Respaldo `lobby_request-before-newest-client-version.json` (`c4f12343…`); activo `77224115…`.
+- Postdeploy TCP confirmó la clave, Agolith3/5/9, matched9, force_join9 y restauración de estado. Detalle: `analysis-match-start/agent-fake-ai2-frontend/INFORME.md` y `analysis-deployments/lote-fake-ai2-frontend/INFORME.md`.
+- Falta confirmación manual de que desaparece el aviso y se produce mm_request/matched/aceptación. La partida completa sigue pendiente.
+
+
+## 38. Request/matched reales; timeout sin aceptación y sonda específica
+
+- Tras corregir `newest_client_version`, el usuario emitió `mm_request matchingType:"9"` y recibió `mm_matched matchingType:9`. El aviso de versión quedó superado.
+- En la sesión real `1798591175922-5-…`, dos ciclos terminaron en `mm_timeout`; no hubo `mm_accept`. La interfaz mostró espera de conexión y devolvió el botón. No es una prueba de que falte team ni un campo JSON.
+- La investigación cerró que `mm_matched` inicia espera DS y emite JustMatched. El plazo de aceptación y la espera DS son mecanismos distintos. Falta determinar si el delegado/instancia no existe, OnMatched no llega, apertura falla o Accept no se ejecuta.
+- Se desplegó sonda v2 `34b96f40…` con eventos JustMatched, OnMatched_BP, apertura, espera DS y Accept. Dispatch validado para los256 IDs; InWaitingTime e InMapKeyID corregidos. Autor/revisor independiente, Cargo, Ghidra, ASLR y regresiones pasaron. Botones/visibilidad quedan no medidos.
+- Se archivó el log selection, se creó respaldo `666a…` y decoder actualizado. Servicios continúan monitorizados. Falta la sesión manual de esta variante; no hay reparación funcional aún. Informe: `analysis-deployments/lote-mm-accept-probe-v2/INFORME.md`.
+
+
+## 39. Sonda widget v2 para el popup de aceptación
+
+- La sesión anterior con sonda mm-accept v2 registró JustMatched, pero no OnMatched_BP, PlayOpenAnimation ni Accept; el usuario sólo vio Conexión en espera y terminó en mm_timeout.
+- Los análisis paralelos descartaron configuración `type.normal/rank` y otros campos de lobby. La fila `ELPFT_MatchMakingAccept=2` y clase MatchMaking_C son válidas; no hay llamador original a OpenPopup(2) identificado en assets examinados.
+- Se añadió medición de OpenPopup, caché/instancia, constructor, escritura, delegate data/count y OnMatchClientDataEvent. La primera variante fue rechazada por dos guardas; v2 `b86ca3ec…` valida RCX y data antes de leer, distingue puntero nulo de count cero real y pasó revisión independiente.
+- Se instaló con respaldo `34b96…`, log archivado y decoder actualizado. Servicios continúan monitorizados. **No hay V nueva ni reparación funcional.** La próxima sesión debe separar OpenPopup ausente, falla de clase/factory, instancia reutilizada, falta de suscriptor o actualización sin OnMatched. Informe: `analysis-deployments/lote-mm-widget-probe-v2/INFORME.md`.
+
+
+## 40. Activación funcional de OpenPopup(2) desplegada
+
+- La investigación descartó R14 como MainLobbyComponent: es UOP_MatchClientData. La activación se movió al receptor válido `MainLobbyComponent::OnMatchClientDataEvent` en `0x1419e6a60`, cuyo `this` sí es compatible con OpenPopup.
+- Ahora, sólo para EMMSE_JustMatched(1), se llama `OpenPopup(2)` en `0x1419e9df0` antes de OnMatchClientDataEvent_BP. Otros eventos conservan el flujo original. No se acepta por el usuario ni se añade force_join o cambios de protocolo.
+- La identidad del this/vtable, stub/ABI, ASLR, diff3170, cuevas, SEC_IMAGE y siete regresiones pasaron. Revisión independiente: PASS. No hay deduplicación: cada JustMatched invoca OpenPopup y reutiliza caché si existe.
+- Se instaló `e84f08d6…` con respaldo `34b96…`, log archivado y decoder actualizado. Servicios continúan monitorizados.
+- **Falta V de apertura, aceptación y partida completa.** Prueba manual: botón una vez, aceptar una vez si aparece; reportar popup/espera/retorno/crash. Informe: `analysis-deployments/lote-main-lobby-openpopup/INFORME.md`.
+
+
+
+## 41. Aceptación Fake_AI_2 confirmada; viaje detenido por NACK del snapshot
+
+- Con cliente `e84f08d6…`, el usuario confirmó **V positiva de apertura**: aparece Map Name, Accepted5/6, Aceptar/Rechazar. Al aceptar intenta cargar y vuelve al lobby; los avisos de espera/partida personalizada pertenecen al viaje fallido.
+- Captura frontal `1798623992909-8-127.0.0.1_63702-packets.jsonl`: request9, matched9, `mm_accept` manual y `force_join` tipo9. El popup y la activación funcionan; no hay aceptación automática.
+- Tres sesiones UDP completan checker, Login, Welcome, Netspeed y Join. El snapshot Actor732 queda sin ACK, el pequeño update posterior RoundHandler sí recibe ACK y el cliente inicia Control close reason0. No hay timeout del servidor ni evidencia C de mapa/draft/spawn.
+- Los nueve bunches están completos y las secuencias Actor coinciden con la cookie. La investigación estática acota el fallo a PC/canal1 o PlayerState/canal4; no identifica todavía un campo culpable ni justifica cambiar mapa, modo, exports o roster.
+- Se prepara una medición pasiva del canal/flags y exports del receptor. No hay una corrección de partida desplegada ni una nueva prueba lista en esta entrada. Evidencia: `analysis-actor-bootstrap/agent-snapshot-nack/INFORME.md` y `agent-snapshot-content/INFORME.md`.
+
+
+
+## 42. Sonda pasiva del NACK desplegada; medición manual pendiente
+
+- Se instaló `b8d1dd31…` en Steam/client-patched, con respaldo `e84f08d6…`, log anterior archivado y servicios monitorizados. La sonda registra canal/flags/exports en0x50/0x51 y conserva OpenPopup, replay y RFLAGS.
+- `00e0c4f8…` fue rechazado antes de instalar por disp8 `0x8c` con signo; se corrigió a disp32. La revisión independiente detectó además que el contrato anunciaba contexto RDI no emitido; se declaró correctamente que no se usa. La versión final obtuvo PASS independiente.
+- Cargo fmt/test/build, Ghidra, determinismo, SEC_IMAGE, diff206 y regresión OpenPopup pasaron. **No hay V/runtime nuevo ni corrección de partida.** Se solicita una única sesión Jugar→Aceptar para obtener probe.bin. Informe: `analysis-deployments/lote-snapshot-nack-probe/INFORME.md`.
+
+
+
+## 43. Primera sonda NACK: popup sigue igual y no aparecen eventos0x50/0x51
+
+- Con `b8d1dd31…`, el usuario confirmó otra vez aceptación→intento de carga→Conexión en espera. Nuevas capturas UDP peer56868/player259 y50789/player260 repiten snapshot732 sin ACK y cierre del cliente. No hay V de partida.
+- `probe-b8d1.bin` tiene75008 bytes/293 registros íntegros y eventos anteriores hasta0x4f; el writer funciona. No contiene ningún0x50/0x51. SHA `3dce93f7…`.
+- La salida puede ser anterior al wrapper/exports o existir un límite específico de dispatch; no se afirma ChType ni actor culpable. Se preparan hooks wrapper0x14358b80d y lookup ChType0x14375434d, conservando RFLAGS/replay.
+- Juego cerrado, log archivado y decoder temporal eliminado. No repetir b8d1 para el mismo objetivo. Informe: `analysis-actor-bootstrap/agent-snapshot-nack-probe/runtime-results/INFORME.md`.
+
+
+
+## 44. Sonda channel-open desplegada para localizar la salida previa
+
+- Se instaló `7e9c8b8a…` en Steam/client-patched, respaldo b8d1, log ausente y servicios activos. Añade0x52 wrapper/ChannelIndex/flags y0x53 lookup ChType signed, conservando OpenPopup y0x50/0x51.
+- `565efc54…` fue rechazado antes de instalar por guardar EDX en vez de EAX y una máscara incorrecta. Se corrigieron exactamente dos bytes; revisión independiente final PASS, Cargo/Ghidra/SEC_IMAGE/determinismo/regresiones PASS.
+- Siguiente prueba: una sesión Jugar→Aceptar y cierre normal; reportar retorno/cierre/carga. Se decodificarán0x52/0x53 junto con UDP. No hay corrección de partida declarada. Informe: `analysis-deployments/lote-channel-open-probe/INFORME.md`.
+
+
+
+## 45. Channel-open alcanza cuatro wrappers; lecturas de valores inválidas
+
+- Con7e9c, el usuario confirmó el mismo retorno tras aceptar. UDP peer59804/player261 repite snapshot732/cierre. No hay partida.
+- Se registraron cuatro0x52, uno por apertura, y cero0x50/0x51/0x53. La máscara0xfffffffe y los valores basura revelaron defectos de la sonda: OR en vez de AND y RAX/RDX sustituidos por dispatcher. Esos datos no son flags/canales reales.
+- La corrección de igual tamaño restaura RDX desde R10+0x28 y RAX desde R10+0x38; revisión estática independiente la validó.0x53 no es universal; otros lookups existen.0x51 puede omitirse por flags o salida dentro de exports.
+- Log `probe-7e9c.bin` SHA c23efe49… archivado; juego cerrado y temporales eliminados. No repetir esta variante. Informe: `analysis-actor-bootstrap/agent-channel-open-probe/runtime-results/INFORME.md`.
+
+
+
+## 46. Sonda channel-open corregida e instalada
+
+- Se instaló `9eab4b31…`, respaldo7e9c y diff10. Restaura RDX/RAX originales desde R10+0x28/+0x38 antes de leer bunch/lookup; elimina OR0xfffffffe y conserva stores EAX/máscaras correctas.
+- Simulación de dispatcher, Cargo, Ghidra, SEC_IMAGE, determinismo y revisión delta independiente: PASS. probe.bin parte ausente y servicios continúan monitorizados.
+- Siguiente prueba: una sesión Jugar→Aceptar y cierre normal. Se decodificarán0x52/0x53 junto con0x50/0x51 y UDP. No se declara partida corregida. Detalle: `analysis-deployments/lote-channel-open-probe/INFORME.md`.
+
+
+
+## 47. Corrección de interpretación: los0x52 son Control, no aperturas Actor
+
+- La sesión9eab repitió retorno al lobby tras aceptar. `probe-9eab.bin` contiene cuatro0x52 con canal0/flags0x08; la correlación temporal y revisión independiente demuestran que son mensajes Control del handshake, no las cuatro aperturas Actor.
+- El snapshot conserva canales1–4/Actor:0. No se demuestra conversión a Control ni una cabecera inválida. Ningún bunch Actor alcanza0x14358b80d; cero0x50/0x51/0x53.
+- Los campos restaurados y el writer sí son válidos. Se descarta la interpretación preliminar de cuatro aperturas y se investiga la salida anterior del parser. No repetir esta variante.
+- Log final SHA `9c90732d…` archivado; juego cerrado y temporales eliminados. Detalle: `analysis-actor-bootstrap/agent-channel-open-probe/runtime-results/INFORME.md`.
+
+
+
+## 48. Sonda reliable-gate desplegada
+
+- Se instaló `6886f5b5…` con respaldo9eab. Mide0x54 deduplicación/ChannelIndex/ChSequence/InReliable/R15/archive_error y0x55 lista de canales cerrados, conservando OpenPopup y0x50..0x53.
+- `.oplog` se amplió512; certificado, checksum, PE, campos signed, guards, replay, RFLAGS, tabla y ASLR pasaron autor y revisión independiente. Cargo/Ghidra/determinismo/regresiones PASS.
+- Siguiente prueba: una sesión Jugar→Aceptar y cierre normal. Se usará `analysis-actor-bootstrap/agent-reliable-gate-probe/decode.rs` para separar Control/Actor y evaluar dedup/canal cerrado. No hay corrección de partida declarada. Informe: `analysis-deployments/lote-reliable-gate-probe/INFORME.md`.
+
+
+
+## 49. Reliable-gate: ningún Actor llega a dedup; investigación paralela
+
+- El usuario reportó que continúa igual y exigió acelerar. Con6886 sólo hay cuatro0x54 Control0 (807/808 checker,828/829 normal); cero Actor0x54,0x55 y0x50..0x53.
+- Peer63360/player263 repite snapshot732 y cierre18 ms tras Join. ACK posterior deja snapshot15167 como hueco y confirma RoundHandler15168. No hay una discrepancia binaria nueva en el snapshot.
+- Deduplicación y canales cerrados quedan fuera de la ruta alcanzada. Se investigan en paralelo parser temprano/exports, entrada0x143752e00+final0x1437548c9, timing Welcome→Join, fanout Rust, Actor positivo histórico y alternativa Fake_AI_2 local nativa.
+- Log `probe-6886.bin` SHA `82516a21…` archivado. No repetir6886 para esas guardas. No hay corrección ni partida nueva. Informe: `analysis-actor-bootstrap/agent-reliable-gate-probe/runtime-results/INFORME.md`.
+
+
+
+## 50. Medición combinada packet-outcome desplegada
+
+- Se instaló `789b859a…` con respaldo6886. Añade0x56 entrada,0x57 secuencia,0x58 ACK/NACK con R12B,0x59/0x5a archive y0x5b PackageMap; OpenPopup y0x50..0x55 preservados.
+-6ec fue rechazado por guardar DL;60ac también quedó fuera por codificación inválida. La entrega final45 88 a3 fue verificada por revisor independiente: MOV R12B→R11 correcto, checksum/diff y simulación reales.
+- Cargo, Ghidra, SEC_IMAGE, determinismo, regresiones y extensión PE/certificado: PASS. Servicios continúan monitorizados.
+- Siguiente prueba: una sesión Jugar→Aceptar y cierre normal; se decodificará `decode_packet_outcome.rs` junto con UDP. No hay partida corregida declarada. Informe: `analysis-deployments/lote-packet-outcome-probe/INFORME.md`.
+
+
+
+## 51. Packet-outcome demuestra salida fatal antes de PackageMap/dedup
+
+- El usuario confirmó otra vez popup→Aceptar→carga→retorno. UDP snapshot732 es packetSequence14323, canales1–4/Actor:0/secuencia1008.
+- La sonda789b registró entrada14323, archive0, header14323 y una entrada posterior, pero no0x58/0x5b para ese paquete. Es una salida fatal sin ACK, no un NACK explícito del objetivo.
+- Challenge/Welcome demuestran Control válido; la candidata principal es PlayerController no asignado+presencia en ClientConnections en0x143753f97..fc3. Falta medirla antes de cambiar producción.
+- Se implementa0x5c en0x143753f4d para Channels0/canal, PlayerController y self_present. Log `probe-789b.bin` SHA1d4253c0… archivado; no repetir el desenlace.
+
+
+
+## 52. Sonda connection-state corregida e instalada
+
+- Se instaló `64ae49ef…` con respaldo789b. Mide current Channels[R10], Channels0, PlayerController y self_present, evaluando ClientConnections sólo en la ruta nativa. Distingue evaluación de `not_evaluated`.
+-04ca fue rechazado por semántica;cf99 por usar R10D como índice. La entrega final usa48 63 d2 y pasó revisión binaria y semántica, casos cruzados, Cargo, Ghidra, SEC_IMAGE y regresiones.
+- Servicios continúan monitorizados. Siguiente prueba: una sesión Jugar→Aceptar y cierre normal. Se decodificará0x5c para decidir ControlClose frente a PlayerController no asignado. No hay partida corregida declarada. Informe: `analysis-deployments/lote-connection-state-probe/INFORME.md`.
+
+
+
+## 53. Connection-state: ningún Actor llega a PlayerController; corte antes del constructor
+
+- El usuario confirmó que el fallo continúa. Con64ae sólo se registraron0x5c Control0; ninguno Actor ni0x5b para snapshot1167. Entrada/header sí,0x5a no: el corte es antes del constructor del payload.
+- `Actor:0` como FString y payloadBitLength1453 son válidos; no se cambia por mapped sin evidencia. PlayerController/ClientConnections no se alcanzan.
+- Se implementan0x5d canal/tipo y0x5e archive/cursor/longitud. Raws verificados0x3753462 y0x37534b7; esperado cursor217/longitud1453. El campo nativo[RSP+0x30] se leerá como[R10+0x90] porque RSP nativo=R10+0x60; R10+0x48 es sólo RSP al entrar al emisor.
+- Log `probe-64ae.bin` SHA f7bd622c… archivado. No repetir estados posteriores. Informe: `analysis-actor-bootstrap/agent-connection-state-probe/runtime-results/INFORME.md`.
+
+
+
+## 54. Payload-reader desplegado con correlación por secuencia
+
+- Se instaló `f3b5724c…` con respaldo64ae. Mide0x5d canal/tipo/FName/archive y0x5e cursor/longitud. `[R10+0x90]` entrega el campo nativo correcto; replay/RFLAGS/OpenPopup preservados.
+- Revisión binaria PASS. El decoder final `fc7044b9…` correlaciona conexión+archive+packetSequence y la secuencia vigente; dos0x57 consecutivos seleccionan1168, no1167. Revisión semántica independiente: PASS.
+- Cargo, Ghidra, SEC_IMAGE, determinismo, CLI y regresiones pasaron. Servicios continúan activos.
+- Siguiente prueba: una sesión Jugar→Aceptar y cierre normal; se decodificarán0x5d/0x5e y el snapshot real. No hay partida corregida declarada. Informe: `analysis-deployments/lote-payload-reader-probe/INFORME.md`.
+
+
+
+## 55. Causa demostrada: canal previo con ChType incompatible
+
+- La sonda f3b identificó snapshot15470: R15 no nulo, ChType0x2cf frente a FName esperado0x16a, archive_error0. La rama nativa cierra antes del constructor. No es longitud, FString, PackageMap ni PlayerController.
+- Dos revisiones confirmaron la comparación `[RBP+0x5c]` frente a `[R15+0x40]`, la alineación cursor204 y la correlación de sesión. El canal1 está ocupado; los controles compatibles sí continúan.
+- No se cambia Actor:0 ni se reasigna1–4 a2–5 sin conocer esos slots. Se amplía0x5d para vtable `[R15]` y Channels[2..5], identificando clase y huecos antes de corregir.
+- Evidencia: `analysis-actor-bootstrap/agent-payload-reader-probe/runtime-results/decoded-15470.tsv`. No repetir f3b para volver a medir la causa.
+
+
+
+## 56. BaseEngine confirma Voice1; corrección Actor desde2 en implementación
+
+- `BaseEngine.ini:991-993` fija Control0, Voice1 y Actor dinámico. El allocator nativo salta ocupados: primer Actor libre2. Esto explica la colisión real detectada por la sonda al asignar PlayerController a1.
+- Se implementa PC2,GameState3,WorldSettings4,PlayerState5 y remotos/Pawn desde6, propagando enlaces y RPC. `round_handler_component_export(2,…)` es GameState NetGUID y permanece2; no es canal.
+- Cliente f3b instrumentado se conserva para validar viaje posterior. Respaldos servidor `before-actor-channel-allocation-debug/release.exe` (`123ce427…`/`db69f20a…`).
+- La implementación todavía no se despliega ni tiene V. No repetir la prueba hasta instalar el servidor corregido y validar el plan completo.
+
+
+
+## 57. Ampliación vtable/slots instalada antes de corregir canales
+
+- Se instaló `a4f258a5…` con respaldo f3b. La sonda ahora lee vtable `[R15]` y Channels2..5, además del ChType incompatible ya demostrado. No cambia el snapshot.
+- Revisión binaria independiente PASS: guards, REX/disp8, replay, RDI/RFLAGS, tabla bound20/21 entradas, PE/certificado y SEC_IMAGE. Cargo, simulación, determinismo y seis regresiones pasaron.
+- La corrección Rust Actor2-5/remotos/Pawn desde6 sigue en implementación. `probe-f3b-final.bin` quedó archivado y la ruta probe.bin limpia para la prueba posterior.
+- No hay nueva V ni partida corregida todavía. Informe: `analysis-deployments/lote-channel-vtable-probe/INFORME.md`.
+
+
+
+## 58. Corrección Actor desplegada y protocolo UDP completo
+
+- Servidor debug `f640a482…`, release `d30d4ef4…` instalados con respaldos anteriores. PC2,GameState3,WorldSettings4,PlayerState5 y remotos/Pawn desde6. Control0/Voice1 y GameState NetGUID2 conservados.
+- Se reiniciaron los cinco servicios con tareas nuevas: CDN `bash-ddzulzh0`, login `bash-f05dx8hq`, frontal `bash-umouiw5r`, UDP `bash-aml6b6u1`, ping `bash-pcgvtscl`. Todos confirmaron listening.
+- Sonda UDP real: Challenge/ACK/Hello/Login/Netspeed/Join completos, snapshot732. Aperturas2/3/4/5, owner/enlaces/RPC coherentes y RoundHandler canal3 con outer2. `VS_AI round started` registrado.
+- Revisión independiente PASS; `cargo fmt/test/build`, reconstrucción repetida determinista y evidencia en `analysis-deployments/lote-actor-channel-allocation/`.
+- **Pendiente V del usuario:** mapa, draft, spawn, bots, movimiento, habilidad y daño. GitHub se actualizará sólo cuando la función completa esté validada.
+
+
+
+## 59. Actors construidos; pantalla negra en el handshake posterior
+
+- El usuario aceptó VS_AI y reportó pantalla negra con «Conexión en espera» intermitente, sin retorno inmediato al lobby. La sesión `player_id=257` terminó finalmente con `explicit_disconnect`.
+- La sonda final `a5e8acd3…` demuestra que los nueve recorridos del snapshot358 consumieron5852 bits y retornaron del constructor con archive sin error. Canales `2,3,4,5,5,5,2,5,5`; slots2..5 ocupados.
+- La vtable runtime corresponde a ActorChannel tras restar ASLR. Las etiquetas `Unidentified` y los `expected=0` del decoder no prueban otra colisión ni un fallo fatal.
+- No llegaron `ClientHello` ni `JoinBattle`. El bloqueo se desplaza al handshake posterior a los Actors; se investigan en paralelo ACK/tráfico UDP y el gate nativo.
+- Evidencia archivada y límites: `analysis-actor-bootstrap/agent-channel-vtable-runtime/INFORME.md`. No se solicita otra prueba hasta disponer de una corrección respaldada.
+
+
+
+## 60. ACK358 positivo; el cliente no origina ClientHello
+
+- Se decodificaron sin errores los42.969 archivos UDP de la sesión257. El datagrama358 recibió ACK a +408 ms; hubo29 ACK consecutivos iniciales y cero NACK en todo el corpus. Después llegaron `NMT_NetGUIDAssign` para2/3/4/5.
+- No entró ningún bunch Actor: cero ClientHello95, ClientSyncID96, JoinBattle122 o selección. El servidor siguió emitiendo countdowns, FakeAi2=9, SyncDraftState21, Ready y Activated90 a +145 s; el cliente cerró Control reason0 a +295 s.
+- ClientHello95 debe originarlo el cliente en PC/canal2. Had113 sólo se crea tras recibirlo y JoinBattle122 también debe llegar del cliente para el spawn; fabricar Had/JoinBattle en servidor no está respaldado.
+- Próxima medición: temporizador `+0x1a4`, PC local, PlayerState/validez y guardas de `0x14168c060 → 0x1417652e0 → 0x141772d70 → 0x141adebe0`. Validación `PASS files=42969 post=42956 decode_errors=0`, codec vivo9/9 y hashes30/30.
+- Informe y vectores: `analysis-actor-bootstrap/agent-post-actor-handshake/INFORME.md`.
+
+
+
+## 61. Sala preparada: primera entrada VSIA y draft en curso
+
+- Se sustituyó la ruta dedicada incompleta por una adaptación al host Custom5 nativo. `mm_request` prepara `gameWaitRoom` antes de `mm_matched` y `PendingMatch` conserva exactamente esa sala hasta `mm_accept`; OFF sigue dedicado.
+- Build debug `b5903a01…`, release `9f22f470…`; Cargo fmt/test/build y TCP real aislada/postdeploy 3/3. `matches.json` permanece en `0c491cc1…`.
+- **V parcial:** el usuario confirmó que entró y se inició la partida. La captura de esa sesión registra `ls_add → state10 → 20 → 25 → 50 → 70 → 80 → 90` y el héroe1038, superando el corte previo a `state 10` y alcanzando Activated.
+- El aviso «Conexión en espera» aparece intermitentemente durante el draft y también durante la partida, sin impedir ese avance. Queda como problema visual del estado de emparejamiento coexistiendo con el host local; no se cambia código durante la prueba.
+- Siguen pendientes V de spawn/control, bots, movimiento, habilidad y daño; GitHub se actualizará después de validar el combate. Informe: `analysis-deployments/lote-vs-ai-prepared-room/INFORME.md`.
+
+
+
+## 62. VSIA jugable y avisos de lobby corregidos
+
+- El usuario confirmó que la partida y el combate funcionan correctamente. La captura alcanza `state90` y registra el héroe1038. La adaptación usa el host Custom5 nativo con humano+cuatro aliados contra cinco enemigos; no se declara recuperado el dedicado original.
+- `mm_request` prepara `gameWaitRoom` antes de `mm_matched`; `mm_accept` reutiliza esa instancia desde `PendingMatch`. Después se envía `mm_server_full` como segundo mensaje, evitando que el inicio reactive el estado de búsqueda. **V positiva: «Conexión en espera» desapareció.**
+- El aviso de partida personalizada al entrar/volver se rastreó a `custom_ls_info result:1` sin membresía. Se cambió a `result:0` sin `gameWaitRoom`; una sala real conserva su respuesta. TCP comprueba initial/create/info/leave/info sin errores ni salas ficticias.
+- Build final debug `16463d8b…`, release `e4594761…`, fuente `rooms.rs` `30c3a96c…`, lobby `77224115…`, cliente `a4f258a5…`. `matches.json` permanece `0c491cc1…`.
+- Evidencia: `analysis-deployments/lote-vs-ai-prepared-room/`, `lote-vs-ai-clear-after-start/` y `lote-custom-info-no-room/`. El usuario autorizó guardar y publicar la implementación tras la validación.

@@ -14,6 +14,7 @@ pub const MAX_MATCH_DIRECTIVES: usize = 65_536;
 pub enum MatchType {
     Custom,
     VsAi,
+    FakeAi2,
 }
 
 impl MatchType {
@@ -21,7 +22,12 @@ impl MatchType {
         match self {
             Self::Custom => 0,
             Self::VsAi => 3,
+            Self::FakeAi2 => 9,
         }
+    }
+
+    pub const fn is_vs_ai(self) -> bool {
+        matches!(self, Self::VsAi | Self::FakeAi2)
     }
 }
 
@@ -32,8 +38,9 @@ impl TryFrom<i64> for MatchType {
         match value {
             0 => Ok(Self::Custom),
             3 => Ok(Self::VsAi),
+            9 => Ok(Self::FakeAi2),
             _ => Err(format!(
-                "unknown match_type {value}; expected 0 (custom) or 3 (VS_AI)"
+                "unknown match_type {value}; expected 0 (custom), 3 (VS_AI) or 9 (Fake_AI_2)"
             )),
         }
     }

@@ -15,7 +15,7 @@ pub const ROUND_HANDLER_CLASS_PATH: &str = "/Script/Overprime.OPRoundHandlerComp
 pub const ROUND_HANDLER_NAME: &str = "Round Handler";
 pub const LEGACY_NEW_AGORA_MAP_ID: &str = "Legacy_NewAgora";
 pub const HERO_SELECTION_TYPE_NONE: u8 = 0;
-pub const GAME_STATE_ACTOR_CHANNEL_INDEX: u32 = 2;
+pub const GAME_STATE_ACTOR_CHANNEL_INDEX: u32 = 3;
 pub const ROUND_COUNTDOWN_REP_LAYOUT_COMMAND: u32 = 3;
 pub const ROUND_STATUS_REP_LAYOUT_COMMAND: u32 = 4;
 pub const BROADCAST_DEFAULT_SPELL_HANDLE: u32 = 15;
@@ -592,6 +592,7 @@ pub enum RoundHandlerOutput {
 
 #[derive(Clone, Debug)]
 pub struct RoundHandler {
+    game_mode: SelectedGameModeType,
     status: RoundStatus,
     countdown: i32,
     phase_started_at_seconds: f64,
@@ -608,12 +609,14 @@ pub struct RoundHandler {
 impl RoundHandler {
     pub fn new_vs_ai(
         started_at_seconds: f64,
+        game_mode: SelectedGameModeType,
     ) -> Result<(Self, Vec<RoundHandlerOutput>), RoundHandlerError> {
         validate_timestamp(started_at_seconds)?;
         let deadline_seconds = Some(deadline(started_at_seconds, 60)?);
         let next_countdown_at_seconds = Some(deadline(started_at_seconds, 1)?);
         Ok((
             Self {
+                game_mode,
                 status: RoundStatus::Waiting,
                 countdown: 60,
                 phase_started_at_seconds: started_at_seconds,
@@ -630,6 +633,10 @@ impl RoundHandler {
                 RoundHandlerReplicationFields::phase(RoundStatus::Waiting, 60),
             )],
         ))
+    }
+
+    pub const fn game_mode(&self) -> SelectedGameModeType {
+        self.game_mode
     }
 
     pub const fn status(&self) -> RoundStatus {
@@ -711,7 +718,7 @@ impl RoundHandler {
         match self.status {
             RoundStatus::Waiting => {
                 outputs.push(RoundHandlerOutput::Rpc(RoundHandlerRpc::SyncGameModeType(
-                    SelectedGameModeType::VsAi,
+                    self.game_mode,
                 )));
                 outputs.extend(self.properties_transition(
                     now_seconds,

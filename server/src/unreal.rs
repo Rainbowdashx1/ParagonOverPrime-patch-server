@@ -1859,7 +1859,7 @@ pub fn decode_server_acknowledge_possession_content(
 }
 
 pub const HAD_SERVER_REVISION_CHECK_HANDLE: u32 = 113;
-pub const OP_PLAYER_CONTROLLER_ACTOR_CHANNEL_INDEX: u32 = 1;
+pub const OP_PLAYER_CONTROLLER_ACTOR_CHANNEL_INDEX: u32 = 2;
 pub const OP_SERVER_REVISION: &str = "80843";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -2335,7 +2335,7 @@ pub fn decode_had_server_revision_check_bunch(
 
 pub const PLAYER_ID_REP_LAYOUT_COMMAND: u32 = 24;
 pub const PLAYER_UNIQUE_ID_REP_LAYOUT_COMMAND: u32 = 27;
-pub const PLAYER_STATE_ACTOR_CHANNEL_INDEX: u32 = 4;
+pub const PLAYER_STATE_ACTOR_CHANNEL_INDEX: u32 = 5;
 pub const SET_SELECTED_HERO_AND_HERO_SKIN_HANDLE: u32 = 90;
 pub const SET_SELECTED_HERO_SKIN_HANDLE: u32 = 91;
 pub const SET_SELECTED_HERO_HANDLE: u32 = 92;

@@ -477,6 +477,23 @@ const LOBBY_EQUIP_PROBE_PRECONSTRUCTOR_HOOK_VA: u64 = 0x1419174b7;
 const LOBBY_EQUIP_PROBE_PRECONSTRUCTOR_HOOK_ORIGINAL: &[u8; 5] = &[0xe8, 0xa4, 0x1d, 0xbe, 0xff];
 const LOBBY_EQUIP_PROBE_CHANGED_POSITIONS: usize = 575;
 
+const MM_ACCEPT_POPUP_HOOK_OFFSET: usize = 0x19e6065;
+const MM_ACCEPT_POPUP_HOOK_VA: u64 = 0x1419e6a65;
+const MM_ACCEPT_POPUP_CONTINUATION_VA: u64 = 0x1419e6a6a;
+const MM_ACCEPT_POPUP_OPEN_POPUP_OFFSET: usize = 0x19e93f0;
+const MM_ACCEPT_POPUP_OPEN_POPUP_VA: u64 = 0x1419e9df0;
+const MM_ACCEPT_POPUP_STUB_OFFSET: usize = 0x56c7cd;
+const MM_ACCEPT_POPUP_STUB_VA: u64 = 0x14056d1cd;
+const MM_ACCEPT_POPUP_STUB_CAPACITY: usize = 0x33;
+const MM_ACCEPT_POPUP_STUB_LENGTH: usize = 45;
+const MM_ACCEPT_POPUP_CALL_INDEX: usize = 20;
+const MM_ACCEPT_POPUP_REPLAY_INDEX: usize = 35;
+const MM_ACCEPT_POPUP_CONTINUATION_INDEX: usize = 40;
+const MM_ACCEPT_POPUP_ENTRY_ORIGINAL: &[u8; 15] = &[
+    0x48, 0x89, 0x5c, 0x24, 0x08, 0x48, 0x89, 0x74, 0x24, 0x10, 0x57, 0x48, 0x83, 0xec, 0x20,
+];
+const MM_ACCEPT_POPUP_OPEN_POPUP_ORIGINAL: &[u8; 5] = &[0x48, 0x89, 0x5c, 0x24, 0x08];
+
 const RAW_TO_VA_DELTA: u64 = 0x140000a00;
 
 #[cfg(windows)]
@@ -521,6 +538,7 @@ struct Config {
     probe_lobby_skin_equip: bool,
     collection_lifecycle_select: bool,
     skip_onboarding: bool,
+    enable_mm_accept_popup: bool,
 }
 
 fn main() -> ExitCode {
@@ -542,6 +560,7 @@ fn run() -> Result<(), String> {
         return Err("output already exists; pass --overwrite to replace it".into());
     }
     validate_legacy_collection_auto_select(&config)?;
+    validate_mm_accept_popup_mode(&config)?;
     if config.unlock_hero_ownership {
         validate_selective_hero_ownership(&config)?;
         return run_selective_hero_ownership(&config);
@@ -713,6 +732,11 @@ fn run() -> Result<(), String> {
     } else {
         None
     };
+    let mm_accept_popup_offsets = if config.enable_mm_accept_popup {
+        Some(apply_mm_accept_popup_patch(&mut executable)?)
+    } else {
+        None
+    };
 
     if find_occurrences(&executable, &primary).next().is_some()
         || find_occurrences(&executable, &secondary).next().is_some()
@@ -769,6 +793,13 @@ fn run() -> Result<(), String> {
         println!("onboarding_skip_hook_offset=0x{hook_offset:x}");
         println!("onboarding_skip_stub_offset=0x{stub_offset:x}");
     }
+    if let Some((hook_offset, stub_offset)) = mm_accept_popup_offsets {
+        println!("mm_accept_popup_hook_offset=0x{hook_offset:x}");
+        println!("mm_accept_popup_stub_offset=0x{stub_offset:x}");
+        println!("mm_accept_popup_condition=DL==EMMSE_JustMatched(1)");
+        println!("mm_accept_popup_open_popup_va=0x{MM_ACCEPT_POPUP_OPEN_POPUP_VA:x}");
+        println!("mm_accept_popup_acceptance=manual");
+    }
     println!("cdn_url={cdn_url}");
     println!("output={}", config.output.display());
     Ok(())
@@ -805,6 +836,7 @@ fn parse_args() -> Result<Config, String> {
     let mut probe_lobby_skin_equip = false;
     let mut collection_lifecycle_select = false;
     let mut skip_onboarding = false;
+    let mut enable_mm_accept_popup = false;
     let mut arguments = env::args().skip(1);
     while let Some(argument) = arguments.next() {
         match argument.as_str() {
@@ -841,6 +873,7 @@ fn parse_args() -> Result<Config, String> {
             "--probe-lobby-skin-equip" => probe_lobby_skin_equip = true,
             "--collection-lifecycle-select" => collection_lifecycle_select = true,
             "--skip-onboarding" => skip_onboarding = true,
+            "--enable-mm-accept-popup" => enable_mm_accept_popup = true,
             "--install-id-hex" => {
                 install_id_hex = Some(next_value(&mut arguments, "--install-id-hex")?)
             }
@@ -878,6 +911,7 @@ fn parse_args() -> Result<Config, String> {
         probe_lobby_skin_equip,
         collection_lifecycle_select,
         skip_onboarding,
+        enable_mm_accept_popup,
     })
 }
 
@@ -892,7 +926,7 @@ fn next_value(
 
 fn print_help() {
     println!(
-        "patch_client --input ORIGINAL.exe --output PATCHED.exe --cdn-url http://HOST:PORT/ [--guest] [--direct-login] [--local-token] [--multi-instance] [--auto-start] [--install-id [--install-id-hex HEX32]] [--collection-auto-select [--collection-lifecycle-select]] [--skip-onboarding]\n\
+        "patch_client --input ORIGINAL.exe --output PATCHED.exe --cdn-url http://HOST:PORT/ [--guest] [--direct-login] [--local-token] [--multi-instance] [--auto-start] [--install-id [--install-id-hex HEX32]] [--collection-auto-select [--collection-lifecycle-select]] [--skip-onboarding] [--enable-mm-accept-popup]\n\
          patch_client --input CURRENT.exe --output PATCHED.exe --update-collection-auto-select [--collection-lifecycle-select] [--skip-onboarding] [--overwrite]\n\
          patch_client --input TRIPLE.exe --output PATCHED.exe --update-collection-direct-tabs [--overwrite]\n\
          patch_client --input DIRECT_TABS.exe --output PROBE.exe --update-collection-runtime-probe [--overwrite]\n\
@@ -936,6 +970,7 @@ fn print_help() {
          --unlock-custom-draft-skins updates only SHA-256 980f29f04224becb24c7903e7b3e179d97e8db75a5e48313bb6a6d018dac2caf, requires the complete draft-access state and replaces only the two draft skin-population disabled branches with NOPs; HeroGroupID, HeroSkinData, catalog IDs, HasSkin/inventory, card state, skin bans, selection RPC/PlayerState and Karma stay intact; it accepts no other patch option.\n\
          --unlock-lobby-skin-equip updates only SHA-256 d88b86a9d6b7a4da9b668ab054b7bf2fa1fdebed2900d0cb2e854f1478721a10, preserves the complete custom-draft-skins chain and adds only a conditional fallback from zero pending HeroID to the real Collection_Hero HeroID before the existing equip request; nonzero pending, preview SkinID, HasSkin/inventory, zero-ID rejection, request construction and server validation stay intact; it accepts no other patch option.\n\
          --probe-lobby-skin-equip updates only SHA-256 131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e with read-only OPRP0006 records for tab2, Equipment binding/click and handler markers; it reuses the existing .oplog sequence/writer/path, preserves AddBot defaults and every prior patch, and accepts no other patch option.\n\
+         --enable-mm-accept-popup works in original/default mode and invokes MainLobbyComponent.OpenPopup(2) from OnMatchClientDataEvent only for DL=EMMSE_JustMatched(1), before the native Blueprint callback; acceptance remains manual, no logging/probe section is added and selective modes are incompatible.\n\
          UUID version and variant bits are normalized. Use --overwrite to replace an existing output file."
     );
 }
@@ -967,6 +1002,34 @@ fn validate_legacy_collection_auto_select(config: &Config) -> Result<(), String>
     {
         return Err(
             "--legacy-collection-auto-select requires --collection-auto-select and excludes lifecycle, onboarding, auto-start and all selective modes"
+                .into(),
+        );
+    }
+    Ok(())
+}
+
+fn validate_mm_accept_popup_mode(config: &Config) -> Result<(), String> {
+    if !config.enable_mm_accept_popup {
+        return Ok(());
+    }
+    let selective = config.update_collection_auto_select
+        || config.update_collection_direct_tabs
+        || config.update_collection_runtime_probe
+        || config.update_collection_population_probe
+        || config.unlock_collection_heroes
+        || config.unlock_hero_ownership
+        || config.unlock_skin_ownership
+        || config.unlock_karma
+        || config.unlock_skin_emotion_visibility
+        || config.unlock_custom_bot_availability
+        || config.init_custom_bot_defaults
+        || config.unlock_custom_draft_heroes
+        || config.unlock_custom_draft_skins
+        || config.unlock_lobby_skin_equip
+        || config.probe_lobby_skin_equip;
+    if selective {
+        return Err(
+            "--enable-mm-accept-popup is available only in original/default mode and cannot be combined with selective update, unlock or probe options"
                 .into(),
         );
     }
@@ -6577,6 +6640,138 @@ fn verify_branch(
         ));
     }
     Ok(())
+}
+
+fn mm_accept_popup_stub() -> Result<Vec<u8>, String> {
+    let mut stub = Vec::with_capacity(MM_ACCEPT_POPUP_STUB_LENGTH);
+    stub.extend_from_slice(&[
+        0x80, 0xfa, 0x01, 0x75, 0x1e, 0x51, 0x52, 0x41, 0x50, 0x41, 0x51, 0x48, 0x83, 0xec, 0x28,
+        0xba, 0x02, 0x00, 0x00, 0x00,
+    ]);
+    if stub.len() != MM_ACCEPT_POPUP_CALL_INDEX {
+        return Err("MM accept popup call offset mismatch".into());
+    }
+    stub.resize(MM_ACCEPT_POPUP_CALL_INDEX + 5, 0);
+    write_branch(
+        &mut stub,
+        MM_ACCEPT_POPUP_CALL_INDEX,
+        MM_ACCEPT_POPUP_STUB_VA + MM_ACCEPT_POPUP_CALL_INDEX as u64,
+        0xe8,
+        MM_ACCEPT_POPUP_OPEN_POPUP_VA,
+        "MM accept popup OpenPopup call",
+    )?;
+    stub.extend_from_slice(&[
+        0x48, 0x83, 0xc4, 0x28, 0x41, 0x59, 0x41, 0x58, 0x5a, 0x59, 0x48, 0x89, 0x74, 0x24, 0x10,
+    ]);
+    if stub.len() != MM_ACCEPT_POPUP_CONTINUATION_INDEX
+        || stub[3] != 0x75
+        || usize::from(stub[4]) + 5 != MM_ACCEPT_POPUP_REPLAY_INDEX
+    {
+        return Err("MM accept popup replay layout mismatch".into());
+    }
+    stub.resize(MM_ACCEPT_POPUP_CONTINUATION_INDEX + 5, 0);
+    write_branch(
+        &mut stub,
+        MM_ACCEPT_POPUP_CONTINUATION_INDEX,
+        MM_ACCEPT_POPUP_STUB_VA + MM_ACCEPT_POPUP_CONTINUATION_INDEX as u64,
+        0xe9,
+        MM_ACCEPT_POPUP_CONTINUATION_VA,
+        "MM accept popup native continuation",
+    )?;
+    if stub.len() != MM_ACCEPT_POPUP_STUB_LENGTH {
+        return Err("MM accept popup stub length mismatch".into());
+    }
+    let call_target = branch_target(
+        &stub,
+        MM_ACCEPT_POPUP_CALL_INDEX,
+        MM_ACCEPT_POPUP_STUB_VA + MM_ACCEPT_POPUP_CALL_INDEX as u64,
+        0xe8,
+        "MM accept popup OpenPopup call",
+    )?;
+    if call_target != MM_ACCEPT_POPUP_OPEN_POPUP_VA {
+        return Err("MM accept popup OpenPopup target mismatch".into());
+    }
+    let continuation = branch_target(
+        &stub,
+        MM_ACCEPT_POPUP_CONTINUATION_INDEX,
+        MM_ACCEPT_POPUP_STUB_VA + MM_ACCEPT_POPUP_CONTINUATION_INDEX as u64,
+        0xe9,
+        "MM accept popup native continuation",
+    )?;
+    if continuation != MM_ACCEPT_POPUP_CONTINUATION_VA {
+        return Err("MM accept popup continuation target mismatch".into());
+    }
+    Ok(stub)
+}
+
+fn apply_mm_accept_popup_patch(executable: &mut [u8]) -> Result<(usize, usize), String> {
+    if raw_to_va(MM_ACCEPT_POPUP_HOOK_OFFSET) != MM_ACCEPT_POPUP_HOOK_VA
+        || raw_to_va(MM_ACCEPT_POPUP_STUB_OFFSET) != MM_ACCEPT_POPUP_STUB_VA
+        || raw_to_va(MM_ACCEPT_POPUP_OPEN_POPUP_OFFSET) != MM_ACCEPT_POPUP_OPEN_POPUP_VA
+    {
+        return Err("MM accept popup VA/raw mapping mismatch".into());
+    }
+    require_region(
+        executable,
+        MM_ACCEPT_POPUP_HOOK_OFFSET - 5,
+        MM_ACCEPT_POPUP_ENTRY_ORIGINAL,
+        "MM accept popup receiver entry",
+    )?;
+    require_region(
+        executable,
+        MM_ACCEPT_POPUP_OPEN_POPUP_OFFSET,
+        MM_ACCEPT_POPUP_OPEN_POPUP_ORIGINAL,
+        "MM accept popup OpenPopup entry",
+    )?;
+    let cave = executable
+        .get(
+            MM_ACCEPT_POPUP_STUB_OFFSET
+                ..MM_ACCEPT_POPUP_STUB_OFFSET + MM_ACCEPT_POPUP_STUB_CAPACITY,
+        )
+        .ok_or_else(|| "MM accept popup cave is outside the file".to_string())?;
+    if cave.iter().any(|byte| *byte != 0x90) {
+        return Err("MM accept popup cave is not NOP padding".into());
+    }
+
+    let stub = mm_accept_popup_stub()?;
+    write_branch(
+        executable,
+        MM_ACCEPT_POPUP_HOOK_OFFSET,
+        MM_ACCEPT_POPUP_HOOK_VA,
+        0xe9,
+        MM_ACCEPT_POPUP_STUB_VA,
+        "MM accept popup receiver hook",
+    )?;
+    executable[MM_ACCEPT_POPUP_STUB_OFFSET..MM_ACCEPT_POPUP_STUB_OFFSET + stub.len()]
+        .copy_from_slice(&stub);
+
+    verify_branch(
+        executable,
+        MM_ACCEPT_POPUP_HOOK_OFFSET,
+        0xe9,
+        MM_ACCEPT_POPUP_STUB_VA,
+        "MM accept popup receiver hook",
+    )?;
+    require_region(
+        executable,
+        MM_ACCEPT_POPUP_STUB_OFFSET,
+        &stub,
+        "written MM accept popup stub",
+    )?;
+    require_region(
+        executable,
+        MM_ACCEPT_POPUP_STUB_OFFSET + MM_ACCEPT_POPUP_REPLAY_INDEX,
+        &MM_ACCEPT_POPUP_ENTRY_ORIGINAL[5..10],
+        "MM accept popup replayed instruction",
+    )?;
+    if executable[MM_ACCEPT_POPUP_STUB_OFFSET + stub.len()
+        ..MM_ACCEPT_POPUP_STUB_OFFSET + MM_ACCEPT_POPUP_STUB_CAPACITY]
+        .iter()
+        .any(|byte| *byte != 0x90)
+    {
+        return Err("MM accept popup trailing cave fill changed".into());
+    }
+    Ok((MM_ACCEPT_POPUP_HOOK_OFFSET, MM_ACCEPT_POPUP_STUB_OFFSET))
 }
 
 fn apply_auto_start_patch(executable: &mut [u8]) -> Result<usize, String> {

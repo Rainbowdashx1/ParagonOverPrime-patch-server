@@ -30,7 +30,26 @@ Servicios:
 | Unreal UDP | 7777 | Ruta dedicada en desarrollo |
 | Ping UDP | 27760 | Eco de región |
 
-Para detener todos los procesos del servidor:
+### Batalla contra la IA mediante host nativo
+
+Con `OVERPRIME_CUSTOM_STANDALONE=1`, `mm_request` prepara una sala 5v5 y la entrega antes de `mm_matched`. `PendingMatch` conserva esa instancia y `mm_accept` la reutiliza en `custom_ls_gameStart_Not` con `UseDediServer:false`. Después se envía `{"mm_server_full":true}` como mensaje independiente para cancelar el temporizador y limpiar el estado de búsqueda.
+
+La sala contiene un humano y cuatro aliados contra cinco enemigos, con héroes y carriles válidos del catálogo local. El mundo, la posesión, los BehaviorTree, la navegación y el combate se ejecutan en el cliente mediante el host Custom5 nativo; el servidor Rust no declara terminada la autoridad Unreal dedicada original.
+
+`custom_ls_info` devuelve `result:0` cuando no existe membresía, sin crear una sala ni incluir `gameWaitRoom`. Si la sala existe, conserva la respuesta completa. Esto evita el aviso «Ya está participando en una partida personalizada» al iniciar o volver al lobby. La ausencia de «Conexión en espera» y el combate VSIA tienen validación visual del usuario.
+
+### Monitorización en desarrollo
+
+Durante investigación y pruebas manuales, los agentes inician cada servicio como una tarea Bash independiente con `run_in_background=true` y `disable_timeout=true`. La tarea ejecuta directamente `target/debug/overprime-local-server.exe` con los argumentos correspondientes de `start-local.cmd`.
+
+- Una tarea por CDN18080, login19000, frontal19001, Unreal UDP7777 y ping27760.
+- Confirmar la salida `listening`, los listeners y los argumentos; registrar los IDs `bash-…` y PIDs reales en el informe de despliegue y los documentos de estado.
+- Ante un fallo reportado, consultar la salida de la tarea y la captura de esa misma sesión antes de cambiar código. Conservar hora, hashes y minidumps cuando existan.
+- Reiniciar de forma coordinada sólo los procesos propios. Para detener tareas monitorizadas, usar sus IDs exactos y comprobar que los puertos quedan libres.
+- `start-local.cmd` y `stop-server.cmd` quedan como método manual. El comando `start` no se usa como sustituto de la telemetría durante desarrollo.
+- Las pruebas visuales las realiza el usuario; las tareas no ejecutan Paragon ni automatizan su UI.
+
+Para detener manualmente todos los procesos del servidor:
 
 ```bat
 stop-server.cmd
@@ -56,7 +75,7 @@ Los lanzadores seleccionan en este orden:
 
 | Variable | Efecto |
 |---|---|
-| `OVERPRIME_CUSTOM_STANDALONE=1` | Activa Custom standalone con bots explícitos y latch de gamestart |
+| `OVERPRIME_CUSTOM_STANDALONE=1` | Activa el host Custom5 nativo y la adaptación VSIA con sala preparada; conserva el latch Custom |
 | `OVERPRIME_PLAY_TUTORIAL=1` | Conserva progresión normal del tutorial |
 | `OVERPRIME_DRY_RUN=1` | Imprime los lanzamientos en lugar de abrir procesos |
 | `OVERPRIME_SERVER_EXE=RUTA` | Selecciona otro ejecutable del servidor |

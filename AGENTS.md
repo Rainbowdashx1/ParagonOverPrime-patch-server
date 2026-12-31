@@ -59,3 +59,12 @@ Los agentes no editan simultáneamente los documentos compartidos de `docs/`; ca
 - Registrar hashes, hora/corte, procesos, argumentos y resultado en `docs/PROJECT_STATE.md` y `docs/VALIDATION_MATRIX.md`.
 - No declarar una función visual por compilar o responder a una sonda.
 - Ante una regresión, revisar primero capturas recientes, errores del servicio, hashes desplegados y diferencias entre plantilla y binario. Identificar la causa antes de cambiar código.
+
+## Telemetría obligatoria durante desarrollo y pruebas
+
+- Mientras el usuario realiza pruebas manuales, los cinco servicios se inician como tareas Bash independientes con `run_in_background=true` y `disable_timeout=true`, ejecutando directamente el binario con los argumentos de `start-local.cmd`/`docs/ARCHITECTURE.md`.
+- `start-local.cmd` es el método manual del usuario; su comando `start` no sustituye tareas monitorizadas en desarrollo porque separa los procesos de la salida del agente.
+- Crear una tarea por servicio: CDN18080, login19000, frontal19001, UDP7777 y ping27760. Confirmar `listening`, puertos y argumentos; registrar IDs `bash-…`, PIDs reales y resultado en el informe de despliegue y los documentos de estado.
+- Antes de reiniciar, identificar tareas/procesos propios y sus argumentos. Coordinar el reinicio sin dejar listeners duplicados ni detener procesos ajenos.
+- Ante un reporte del usuario, consultar primero la salida de la tarea afectada y las capturas de esa sesión. Correlacionar hora/hash, conservar minidumps cuando existan y separar evidencia de servidor, protocolo y V visual.
+- Para detener servicios monitorizados, usar los IDs de tarea exactos. Los scripts manuales no sustituyen el seguimiento de tareas del orquestador.

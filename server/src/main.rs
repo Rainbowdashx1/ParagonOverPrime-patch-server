@@ -6,7 +6,9 @@ use overprime_local_server::{
     bot_replication::BotPlayerStateSnapshot,
     game::{ClientRpcEvent, GameConnection, HeroSelection, PlayerIdAllocator, RemotePlayer},
     gameplay_capture::{append_pc_gameplay_event, append_skill_gameplay_event},
-    match_directives, overprime, ping, rooms,
+    match_directives::{self, MatchType},
+    overprime, ping, rooms,
+    round_handler::SelectedGameModeType,
     round_match::RoundMatch,
     round_runtime::{
         configured_vs_ai_team_map, drive_vs_ai_round, ensure_vs_ai_bots, fanout_round_outputs,
@@ -163,6 +165,41 @@ fn run() -> Result<(), AppError> {
     Ok(())
 }
 
+pub(crate) fn unique_game_mode(
+    modes: impl Iterator<Item = SelectedGameModeType>,
+) -> Option<SelectedGameModeType> {
+    let mut modes = modes;
+    let first = modes.next()?;
+    modes.all(|mode| mode == first).then_some(first)
+}
+
+pub(crate) fn enforce_unique_round_mode(
+    game_mode: Option<SelectedGameModeType>,
+    round_match: &mut Option<RoundMatch>,
+    vs_ai_bots: &mut Option<Vec<BotPlayerStateSnapshot>>,
+) -> Option<SelectedGameModeType> {
+    if game_mode.is_none() {
+        *round_match = None;
+        *vs_ai_bots = None;
+    }
+    game_mode
+}
+
+fn selected_round_game_mode(
+    games: &HashMap<SocketAddr, GameConnection>,
+) -> Option<SelectedGameModeType> {
+    unique_game_mode(games.values().filter_map(|game| {
+        if !game.joined() || !is_vs_ai_session(game) {
+            return None;
+        }
+        match game.match_directive()?.match_type() {
+            MatchType::VsAi => Some(SelectedGameModeType::VsAi),
+            MatchType::FakeAi2 => Some(SelectedGameModeType::FakeAi2),
+            MatchType::Custom => None,
+        }
+    }))
+}
+
 fn run_udp(config: &Config) -> Result<(), AppError> {
     let socket = UdpSocket::bind(config.bind)
         .map_err(|error| AppError(format!("cannot bind UDP {}: {error}", config.bind)))?;
@@ -240,9 +277,8 @@ fn run_udp(config: &Config) -> Result<(), AppError> {
                 fanout_remote_player_exit(&mut games, expired_peer, &player, "expiry");
             }
         }
-        let has_vs_ai = games
-            .values()
-            .any(|game| game.joined() && is_vs_ai_session(game));
+        let game_mode = selected_round_game_mode(&games);
+        let has_vs_ai = game_mode.is_some();
         if !has_vs_ai {
             round_match = None;
             vs_ai_bots = None;
@@ -255,7 +291,10 @@ fn run_udp(config: &Config) -> Result<(), AppError> {
                     let team_map = configured_vs_ai_team_map(&games, teams)?;
                     let roster =
                         vs_ai_roster(&games, &team_map, vs_ai_bots.as_deref().unwrap_or(&[]))?;
-                    let (round, initial) = RoundMatch::new_vs_ai(now_seconds, roster)
+                    let game_mode = game_mode.ok_or_else(|| {
+                        "VS_AI round requires one consistent game mode".to_string()
+                    })?;
+                    let (round, initial) = RoundMatch::new_vs_ai(now_seconds, roster, game_mode)
                         .map_err(|error| error.to_string())?;
                     let errors = fanout_round_outputs(&mut games, &initial);
                     round_match = Some(round);
@@ -835,7 +874,14 @@ fn run_udp(config: &Config) -> Result<(), AppError> {
                         }
                     }
                     if newly_joined_vs_ai {
-                        if let Some(teams) = &round_teams {
+                        let game_mode = enforce_unique_round_mode(
+                            selected_round_game_mode(&games),
+                            &mut round_match,
+                            &mut vs_ai_bots,
+                        );
+                        if game_mode.is_none() {
+                            eprintln!("UDP VS_AI mixed game modes rejected; round reset");
+                        } else if let Some(teams) = &round_teams {
                             let result = (|| -> Result<(), String> {
                                 ensure_vs_ai_bots(
                                     &mut games,
@@ -850,8 +896,11 @@ fn run_udp(config: &Config) -> Result<(), AppError> {
                                         &team_map,
                                         vs_ai_bots.as_deref().unwrap_or(&[]),
                                     )?;
+                                    let game_mode = game_mode.ok_or_else(|| {
+                                        "VS_AI round requires one consistent game mode".to_string()
+                                    })?;
                                     let (round, initial) =
-                                        RoundMatch::new_vs_ai(now_seconds, roster)
+                                        RoundMatch::new_vs_ai(now_seconds, roster, game_mode)
                                             .map_err(|error| error.to_string())?;
                                     let errors = fanout_round_outputs(&mut games, &initial);
                                     round_match = Some(round);

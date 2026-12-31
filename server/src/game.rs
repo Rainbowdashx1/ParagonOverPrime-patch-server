@@ -24,7 +24,7 @@ use crate::hero_skin_runtime::{
     pawn_plan_for_hero_skin,
 };
 use crate::karma_catalog::{DraftPosition, EMPTY_KARMA_SLOTS, apply_local_karma_selection};
-use crate::match_directives::{MatchDirective, MatchType};
+use crate::match_directives::MatchDirective;
 use crate::movement_dispatch::{MovementDispatchError, MovementDispatcher, ServerMovePackedEvent};
 use crate::movement_replication::TwinblastMovementReplication;
 use crate::movement_rpc::{ClientMoveResponsePacked, DecodeError as MovementRpcDecodeError};
@@ -32,7 +32,7 @@ use crate::movement_runtime::{MovementRuntimeOutcome, SavedMoveTimestampStore};
 use crate::pawn::{OnPossessToBattleStepConfig, PawnPlanStepKind, PawnSpawnPlan};
 use crate::reliable::ReliableChannelReceiver;
 use crate::replicated_movement::{QuantizedMovement, ReplicatedMovement, ReplicatedMovementCodec};
-use crate::round_handler::round_handler_component_export;
+use crate::round_handler::{GAME_STATE_ACTOR_CHANNEL_INDEX, round_handler_component_export};
 use crate::round_match::{RoundMatch, RoundMatchOutput};
 use crate::round_replication::RoundReplication;
 use crate::session_movement::{
@@ -44,7 +44,8 @@ use crate::unreal::{
     ActorContentObject, CLIENT_HELLO_HANDLE, CLIENT_SYNC_ID_HANDLE, ClientHelloParams,
     ClientSyncIdParams, DecodedBunch, DynamicActorSpawnTransform, HadServerRevisionCheckParams,
     Hello, IdentityPacket, JOIN_BATTLE_HANDLE, JoinBattleParams, Login, NetObjectReference,
-    NetText, NetworkName, OP_PLAYER_CONTROLLER_SERIALIZE_INT_MAX,
+    NetText, NetworkName, OP_PLAYER_CONTROLLER_ACTOR_CHANNEL_INDEX,
+    OP_PLAYER_CONTROLLER_SERIALIZE_INT_MAX, PLAYER_STATE_ACTOR_CHANNEL_INDEX,
     POSSESS_TO_MY_CHARACTER_INTERNAL_HANDLE, PacketHeader, PlayerInfoForRejoinedUser,
     PlayerStateReplicationFields, SELECT_HERO_HANDLE, SELECT_HERO_SKIN_HANDLE,
     SELECT_PLAYER_SPELL_HANDLE, SERVER_ACKNOWLEDGE_POSSESSION_HANDLE, SelectPlayerSpellParams,
@@ -82,7 +83,7 @@ const SESSION_IDLE_TIMEOUT_SECONDS: f64 = 30.0;
 const MAX_INITIAL_DATAGRAM_BYTES: usize = 1024;
 const MAX_ACK_HISTORY_ENTRIES: usize = 8;
 const MAX_CLIENT_RPC_CONTENT_BLOCKS: usize = 64;
-const FIRST_REMOTE_ACTOR_CHANNEL: u32 = 5;
+const FIRST_REMOTE_ACTOR_CHANNEL: u32 = 6;
 const INITIAL_BOT_MAPPINGS: BotMappingState = BotMappingState {
     moba_class: false,
     player_state_class: true,
@@ -804,7 +805,7 @@ impl GameConnection {
     }
 
     fn occupied_actor_channels(&self) -> Vec<u32> {
-        let mut result = vec![1, 2, 3, 4];
+        let mut result = vec![1, 2, 3, 4, 5];
         if let Some(pawn) = &self.local_pawn {
             result.push(pawn.plan.config.pawn_channel);
         }
@@ -1775,7 +1776,7 @@ impl GameConnection {
         let bunch = encode_unmapped_reliable_actor_bunch_on_channel(
             &content,
             content_bits,
-            1,
+            OP_PLAYER_CONTROLLER_ACTOR_CHANNEL_INDEX,
             sequence,
             1024,
         )?;
@@ -1986,7 +1987,7 @@ impl GameConnection {
             return false;
         }
         packet.bunches.iter().any(|bunch| {
-            bunch.channel_index == 1
+            bunch.channel_index == OP_PLAYER_CONTROLLER_ACTOR_CHANNEL_INDEX
                 && bunch.reliable
                 && bunch.reliable_sequence == Some(state.client_hello_reliable_sequence)
                 && match decode_client_rpc_bunch(bunch) {
@@ -2823,7 +2824,7 @@ impl GameConnection {
                 }
             }
         }
-        if bunch.channel_index != 1 || !bunch.reliable {
+        if bunch.channel_index != OP_PLAYER_CONTROLLER_ACTOR_CHANNEL_INDEX || !bunch.reliable {
             self.ready_actor_bunches.push(bunch);
             return Ok(());
         }
@@ -2904,7 +2905,8 @@ impl GameConnection {
                 let sequence = bunch.reliable_sequence;
                 self.ready_actor_bunches.push(bunch);
                 Err(format!(
-                    "malformed client RPC on channel 1, reliable sequence {sequence:?}: {error}"
+                    "malformed client RPC on channel {}, reliable sequence {sequence:?}: {error}",
+                    OP_PLAYER_CONTROLLER_ACTOR_CHANNEL_INDEX
                 ))
             }
         }
@@ -3014,7 +3016,7 @@ impl GameConnection {
         let round_handler_enabled = self
             .match_directive
             .as_ref()
-            .is_some_and(|directive| directive.match_type() == MatchType::VsAi);
+            .is_some_and(|directive| directive.match_type().is_vs_ai());
         let actor_bunches = if join_received && self.map_name.as_deref() == Some("LV_Agolith_P") {
             if let Some(bunches) = &self.initial_actor_bunches {
                 Some(bunches.clone())
@@ -3485,7 +3487,7 @@ fn encode_initial_actor_bunches(
         "OP_PlayerControllerBP_C",
     );
     let player_controller = encode_dynamic_actor_bunch(
-        1,
+        OP_PLAYER_CONTROLLER_ACTOR_CHANNEL_INDEX,
         net_guids.controller,
         5,
         15,
@@ -3505,9 +3507,15 @@ fn encode_initial_actor_bunches(
             ROUND_HANDLER_COMPONENT_NET_GUID,
         )?);
     }
-    let game_state =
-        encode_dynamic_actor_bunch(2, 2, 5, 11, &game_state_mappings, reliable_sequence)?;
-    let world_settings = encode_world_settings_bunch(3, reliable_sequence)?;
+    let game_state = encode_dynamic_actor_bunch(
+        GAME_STATE_ACTOR_CHANNEL_INDEX,
+        2,
+        5,
+        11,
+        &game_state_mappings,
+        reliable_sequence,
+    )?;
+    let world_settings = encode_world_settings_bunch(4, reliable_sequence)?;
     let player_state_class = class_reference(
         19,
         21,
@@ -3515,14 +3523,18 @@ fn encode_initial_actor_bunches(
         "OP_PlayerStateBP_C",
     );
     let player_state = encode_dynamic_actor_bunch(
-        4,
+        PLAYER_STATE_ACTOR_CHANNEL_INDEX,
         net_guids.player_state,
         5,
         19,
         &[player_state_class],
         reliable_sequence,
     )?;
-    let player_state_owner = encode_actor_owner_link_bunch(net_guids.controller, 4, 1024)?;
+    let player_state_owner = encode_actor_owner_link_bunch(
+        net_guids.controller,
+        PLAYER_STATE_ACTOR_CHANNEL_INDEX,
+        1024,
+    )?;
     let player_state_fields = encode_player_state_fields_bunch(
         &PlayerStateReplicationFields {
             player_id: Some(identity.player_id.ok_or_else(|| {
@@ -3532,8 +3544,11 @@ fn encode_initial_actor_bunches(
         },
         1024,
     )?;
-    let player_state_link =
-        encode_controller_player_state_link_bunch(net_guids.player_state, 1, 1024)?;
+    let player_state_link = encode_controller_player_state_link_bunch(
+        net_guids.player_state,
+        OP_PLAYER_CONTROLLER_ACTOR_CHANNEL_INDEX,
+        1024,
+    )?;
     let mut bunches = vec![
         player_controller,
         game_state,

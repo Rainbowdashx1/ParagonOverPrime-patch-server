@@ -54,8 +54,9 @@ impl RoundMatch {
     pub fn new_vs_ai(
         started_at_seconds: f64,
         roster: Vec<DraftRosterEntry>,
+        game_mode: crate::round_handler::SelectedGameModeType,
     ) -> Result<(Self, Vec<RoundMatchOutput>), RoundMatchError> {
-        let (handler, outputs) = RoundHandler::new_vs_ai(started_at_seconds)?;
+        let (handler, outputs) = RoundHandler::new_vs_ai(started_at_seconds, game_mode)?;
         Ok((
             Self {
                 handler,
@@ -90,9 +91,7 @@ impl RoundMatch {
         let mut outputs = Vec::new();
         if self.handler.status() != RoundStatus::Waiting {
             outputs.push(RoundMatchOutput::Round(RoundHandlerOutput::Rpc(
-                crate::round_handler::RoundHandlerRpc::SyncGameModeType(
-                    crate::round_handler::SelectedGameModeType::VsAi,
-                ),
+                crate::round_handler::RoundHandlerRpc::SyncGameModeType(self.handler.game_mode()),
             )));
         }
         if let Some(state) = &self.draft_state {

@@ -15,7 +15,7 @@ Parche y servidor local para volver a jugar partidas personalizadas de Overprime
 ### Limitaciones actuales
 
 - No puedes fijar un Aspecto como predeterminado desde el lobby; la selección durante el draft sí funciona.
-- **Batalla contra la IA** todavía tiene el botón Jugar desactivado.
+- **Batalla contra la IA** ya permite entrar y combatir mediante el host nativo local; el servidor Unreal dedicado completo sigue en desarrollo.
 - Los bots ofrecen los seis héroes disponibles en el modo Custom original.
 - Las partidas con varios jugadores por LAN o Internet todavía no están disponibles.
 - El matchmaking y el servidor dedicado completo siguen en desarrollo.
@@ -114,6 +114,8 @@ copy /b /y patch-work\14-current.exe "RUTA\ParagonClient-Win64-Shipping.exe"
 
 Utiliza los comandos tal como están: esta versión está preparada para conectarse al servidor local `127.0.0.1`.
 
+El modo original/default del parcheador también admite `--enable-mm-accept-popup`, que activa `OpenPopup(2)` sólo para `JustMatched` sin incorporar OPRP ni secciones de diagnóstico. La variante limpia está validada offline; la apertura y aceptación visuales actuales corresponden a la cadena ya validada. Detalle: `analysis-deployments/lote-openpopup-clean/`.
+
 ## 3. Inicia el servidor
 
 En `cmd`, dentro de la carpeta descomprimida:
@@ -126,13 +128,30 @@ start-local.cmd
 
 Se abrirán las ventanas del servidor. Déjalas ejecutándose mientras juegas.
 
+### Desarrollo y diagnóstico
+
+Las sesiones de desarrollo con pruebas manuales deben iniciar los cinco servicios como **tareas Bash monitorizadas**, una por servicio, usando `run_in_background=true` y `disable_timeout=true`. Así cada tarea `bash-…` conserva la salida y permite correlacionar errores con las capturas sin automatizar el juego. `start-local.cmd` es el método manual; su comando `start` no proporciona esa telemetría a los agentes.
+
+Antes de reiniciar se registran tareas, PIDs y argumentos; después se confirma `listening` y se documentan los IDs en el informe de despliegue. Consulta la guía completa en [Opciones del servidor](docs/SERVER.md) y las reglas de `AGENTS.md`.
+
 Inicia Overprime y entra en:
 
-1. **Jugar**.
-2. **Partida personalizada**.
-3. Crea una sala en Agolith.
-4. Añade los bots.
-5. Pulsa **Iniciar partida** una vez.
+### Batalla contra la IA
+
+1. **Jugar → Batalla contra la IA**.
+2. Pulsa **Jugar** una vez y **Aceptar** una vez.
+3. En el draft elige héroe y bloquea la selección.
+
+Esta adaptación inicia un host Custom5 nativo con un humano, cuatro aliados y cinco enemigos. `mm_request` prepara la sala antes del emparejamiento; al aceptar se reutiliza la misma sala y después se limpia el estado de búsqueda. No es una afirmación de que el servidor Unreal dedicado original esté terminado.
+
+«Conexión en espera» y el aviso de partida personalizada al entrar o volver al lobby quedaron corregidos y comprobados por el usuario.
+
+### Partida personalizada
+
+1. **Jugar → Partida personalizada**.
+2. Crea una sala en Agolith.
+3. Añade los bots.
+4. Pulsa **Iniciar partida** una vez.
 
 Para cerrar el servidor:
 
