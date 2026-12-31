@@ -1,0 +1,158 @@
+OPENPOPUP CLEAN VALIDATION LOG
+validation_time=2026-12-31T08:37:29-03:00
+repository=C:/Users/Pablo/ParagonOverPrime-patch-server
+source_sha256=51f758d825af6c12e11883b1a0387c6fc865c4fe275ddaca4e2842f3317b03ed
+
+[DEVELOPMENT_FAILURE corrected]
+First popup generation after implementing the builder:
+error: MM accept popup OpenPopup call is outside the buffer
+result=no popup candidate created
+cause=write_branch was called before reserving the five-byte rel32 slot
+fix=reserve CALL_INDEX+5 and CONTINUATION_INDEX+5 before each write_branch
+followup=fmt, release build, A/B generation and every check below rerun on final source
+Initial cargo fmt --check also reported formatting differences in the new code; rustfmt corrected them before the final PASS.
+
+[CARGO_FMT]
+$ cargo fmt --manifest-path server/Cargo.toml --all -- --check
+exit=0 PASS
+
+[CARGO_TEST]
+$ cargo test --offline --locked --manifest-path server/Cargo.toml --target-dir server/target/openpopup-clean/cargo-target
+Compiling overprime-local-server v0.1.0
+Finished test profile [unoptimized + debuginfo] target(s) in 0.34s
+lib: 0 passed; 0 failed
+main: 0 passed; 0 failed
+patch_client: 0 passed; 0 failed
+doc-tests: 0 passed; 0 failed
+exit=0 PASS_ALL_TARGETS_ZERO_UNIT_TESTS
+
+[CARGO_BUILD_RELEASE]
+$ cargo build --release --offline --locked --manifest-path server/Cargo.toml --bin overprime-local-server --bin patch_client --target-dir server/target/openpopup-clean/cargo-target
+Finished release profile [optimized] target(s) in 0.02s
+exit=0 PASS_BOTH_BINARIES
+patch_client.exe SHA-256=e4ce83976f0d41e99d13ea1516e1cc025b84893ba93540a97ca083e99d297ae6
+overprime-local-server.exe SHA-256=e982ca1f4ceedb544d8ef1f2504b7ad9c9c009d3d172114aeb170e1711ca7793
+
+[GENERATION_AND_DETERMINISM]
+original=E:/SteamLibrary/steamapps/common/Overprime/Overprime/Binaries/Win64/ParagonClient-Win64-Shipping.exe.original
+original_sha256=6b1abb00239a9f83625edf8942feaf6940dc80ee7b2aaa9f1f0933242325bde4
+common_args=--cdn-url http://127.0.0.1:18080/ --guest --direct-login --local-token --multi-instance --auto-start --install-id --install-id-hex E8DFB0A34B4447428B6D8FF59B4F9147 --collection-auto-select --collection-lifecycle-select --skip-onboarding --overwrite
+baseline_args=--input ORIGINAL --output baseline.exe COMMON_ARGS
+popup_a_args=--input ORIGINAL --output popup-a.exe COMMON_ARGS --enable-mm-accept-popup
+popup_b_args=--input ORIGINAL --output popup-b.exe COMMON_ARGS --enable-mm-accept-popup
+baseline_sha256=edd9c8da6bbd4f20a1778e71978531373020064afcf8d54f0f451f91dcff1c6c
+popup_a_sha256=054a761c299dfc9ce8cb5f1656bc8de559157b35647c958bd58831ceb29dd9c6
+popup_b_sha256=054a761c299dfc9ce8cb5f1656bc8de559157b35647c958bd58831ceb29dd9c6
+lengths=107000712,107000712,107000712
+$ cmp popup-a.exe popup-b.exe
+exit=0 BYTE_IDENTICAL
+popup log:
+original_sha256=6b1abb00239a9f83625edf8942feaf6940dc80ee7b2aaa9f1f0933242325bde4
+patched_sha256=054a761c299dfc9ce8cb5f1656bc8de559157b35647c958bd58831ceb29dd9c6
+guest_branch_offset=0x1a08f7a
+direct_login_offset=0x1a08f30
+local_token_provider_offset=0x1a3b53c
+local_token_callback_offset=0x1a3b77d
+multi_instance_null_branch_offset=0x80b390
+multi_instance_existing_branch_offset=0x80b39d
+auto_start_call_offset=0x1a1de77
+install_id_getter_offset=0x1c68820
+stable_null_id_branch_offset=0x13b0c04
+install_id=E8DFB0A34B4447428B6D8FF59B4F9147
+collection_auto_select_hook_offset=0x1934525
+collection_auto_select_stub_offset=0x575331
+collection_lifecycle_hook_offset=0x197f890
+collection_lifecycle_stub_offset=0x556608
+onboarding_skip_hook_offset=0x1526d30
+onboarding_skip_stub_offset=0x575410
+mm_accept_popup_hook_offset=0x19e6065
+mm_accept_popup_stub_offset=0x56c7cd
+mm_accept_popup_condition=DL==EMMSE_JustMatched(1)
+mm_accept_popup_open_popup_va=0x1419e9df0
+mm_accept_popup_acceptance=manual
+
+[PREVIOUS_PATCHER_REGRESSION]
+previous_patcher=server/target/release/patch_client.exe
+previous_patcher_sha256=e90507dd53f996f11ee616cfeab74f9079ba129e81b521c7dc76d64abae4818d
+previous_help_does_not_contain_new_flag=true
+$ previous_patcher --input ORIGINAL --output baseline-prepatch.exe COMMON_ARGS
+$ cmp baseline-prepatch.exe baseline.exe
+exit=0 BYTE_IDENTICAL
+both_sha256=edd9c8da6bbd4f20a1778e71978531373020064afcf8d54f0f451f91dcff1c6c
+$ cmp -l baseline.exe popup-a.exe | wc -l
+50
+
+[BINARY_ABI_ASLR_PE_VALIDATOR]
+$ rustc --edition 2024 -O server/target/openpopup-clean/validate.rs -o server/target/openpopup-clean/validate.exe
+$ validate.exe baseline.exe popup-a.exe popup-b.exe
+PE32+ sections=8 image_base=0x140000000 size=107000712 no_oplog_oprev_oplist=PASS
+byte_diff=50 ranges=0x19e6065+5,0x56c7cd+45 trailing_nop=6 all_other_bytes_identical=PASS
+ASLR base=0x7ff692b20000 hook/call/nonmatch/replay/continuation=PASS
+ASLR base=0x2a81e6d0000 hook/call/nonmatch/replay/continuation=PASS
+Win64 entry_rsp%16=8 before_call_rsp%16=0 shadow=32 alignment_pad=8 restored_rsp=PASS
+DL=1 OpenPopup(2)_once; DL!=1 zero_calls; RCX,RDX,R8,R9 saved/restored; replay_before_native_callback=PASS
+native_continuation MOVZX_ESI_DL MOV_RBX_RCX precedes first native CALL; no flag-dependent instruction before SUB=PASS
+OPRP0004/OPRP0006 occurrences=0; protocol/server/auto_accept bytes_added=0
+deterministic_repeat_byte_identical=PASS
+ALL_OPENPOPUP_CLEAN_BINARY_ABI_ASLR_PE_CHECKS_PASSED
+
+[CLI_REJECTIONS]
+Every invocation below used the release patcher built from the final source. Status 1 was required. Unless an existing file was explicitly the subject of the test, no output was created.
+PASS update-collection-auto-select: original/default-only error
+PASS update-collection-direct-tabs: original/default-only error
+PASS update-collection-runtime-probe: original/default-only error
+PASS update-collection-population-probe: original/default-only error
+PASS unlock-collection-heroes: original/default-only error
+PASS unlock-hero-ownership: original/default-only error
+PASS unlock-skin-ownership: original/default-only error
+PASS unlock-karma: original/default-only error
+PASS unlock-skin-emotion-visibility: original/default-only error
+PASS unlock-custom-bot-availability: original/default-only error
+PASS init-custom-bot-defaults: original/default-only error
+PASS unlock-custom-draft-heroes: original/default-only error
+PASS unlock-custom-draft-skins: original/default-only error
+PASS unlock-lobby-skin-equip: original/default-only error
+PASS probe-lobby-skin-equip: original/default-only error
+PASS missing-cdn: missing required --cdn-url
+PASS wrong-base: unexpected input SHA-256 edd9c8da…; expected 6b1abb00…
+PASS already-patched: unexpected input SHA-256 054a761c…; expected 6b1abb00…
+PASS unknown-flag: unknown argument --force-join
+PASS local-token-dependency: --local-token requires --direct-login
+PASS install-id-dependency: --install-id-hex requires --install-id
+PASS existing-output: output already exists; preserved SHA-256 edd9c8da6bbd4f20a1778e71978531373020064afcf8d54f0f451f91dcff1c6c
+PASS same-input-output: input and output must be different files; preserved SHA-256 edd9c8da6bbd4f20a1778e71978531373020064afcf8d54f0f451f91dcff1c6c
+CLI_REJECTIONS_PASSED=23 no_new_output=true
+
+[EXISTING_CHAIN_REGRESSION]
+Each stage was regenerated with the final release patcher and checked against its documented SHA-256.
+PASS 01-local 64f97625534afccb79e562823eb8404f6951f43128dd5b8c38589123ede1d641
+PASS 02-triple 1082d8438c04310c077ecd680bfc0b85f25cc0717d652b9604e7040df91b13d7
+PASS 03-direct-tabs 585d9ccb699e772d67b49871a87f4f8ec9bc5820520df7964b6bdf7c434a8cee
+PASS 04-runtime-probe 52adeea141cee11a099ac10994e647dd34b0bd397fe4b72ec6e83bd6873782c4
+PASS 05-heroes 8c82db7bbe592ef4010619da9683b377eddd4bf4dd1c42ab2768ff6853d8c154
+PASS 06-hero-ownership 0d278cba298d35bcf15aa8bb1443ce4111de995516d7296bff719a57b79cf18e
+PASS 07-skin-ownership 27429f3eb672a090e05af23dc8647d6f65561cc97bae83f07ca67a0621c70d52
+PASS 08-karma cad11569b9b0c910e9cfab9bb7dfb8352e6ea7d5629ac60960b07e8ba38434d4
+PASS 09-content 4dca7d970a8cdf446784beec2e6a8bc7e0722833310d460e45c267df1044bc27
+PASS 10-bot-availability 2340c242af49d6b0acd148c940ef8bef49ed96787efafdb78c89c2f89b5e7f11
+PASS 11-bot-defaults 87f4b44d58381713a27f6f6ddaaaa634ed463cdb4ca4667a39bf4548a46e42d3
+PASS 12-draft-heroes 980f29f04224becb24c7903e7b3e179d97e8db75a5e48313bb6a6d018dac2caf
+PASS 13-draft-skins d88b86a9d6b7a4da9b668ab054b7bf2fa1fdebed2900d0cb2e854f1478721a10
+PASS 14-current 131b0bd11a755248339c14ac31c2f80ef28679fb67d36293027d228cfc56972e
+ALL_14_EXISTING_CHAIN_HASHES_PASSED
+
+[ENVIRONMENT]
+active_service_pids_observed=CDN:18064,front:3700,UDP:11916,ping:10652,login:8760
+services_restarted=false
+paragon_executed=false
+ui_automated=false
+clean_candidate_installed=false
+commit_created=false
+push_performed=false
+
+[CLEANUP]
+$ rm -rf -- server/target/openpopup-clean
+$ test ! -e server/target/openpopup-clean
+exit=0
+original_sha256_after_cleanup=6b1abb00239a9f83625edf8942feaf6940dc80ee7b2aaa9f1f0933242325bde4
+work_removed=true
